@@ -182,6 +182,25 @@ function mdAvaliar() {
         if (c < 7 && mdCor(t[atras * 8 + c + 1]) === cor) v += 3;
       }
     }
+    let mov = 0;
+    if (p === 2 || p === -2) {
+      for (const [dl, dc] of MD_DIRS) { let x = l + dl; let y = c + dc; while (x >= 0 && x < 8 && y >= 0 && y < 8 && !t[x * 8 + y]) { mov += 1; x += dl; y += dc; } }
+      v += Math.min(mov, 9) * 2;
+      if (!mov) v -= 40;
+    } else {
+      const fl = cor === 1 ? l - 1 : l + 1;
+      if (fl >= 0 && fl < 8) { if (c > 0 && !t[fl * 8 + c - 1]) mov += 1; if (c < 7 && !t[fl * 8 + c + 1]) mov += 1; }
+      v += mov * 3;
+      const avanco = cor === 1 ? 7 - l : l;
+      if (avanco >= 4) {
+        let livre = true;
+        for (let k = 1; livre && k <= 7 - avanco; k += 1) {
+          const r = cor === 1 ? l - k : l + k;
+          for (let y = Math.max(0, c - k - 1); y <= Math.min(7, c + k + 1); y += 1) if (mdCor(t[r * 8 + y]) === -cor) { livre = false; break; }
+        }
+        if (livre) v += 25 + avanco * 8;
+      }
+    }
     if (cor === 1) { total += v; materialB += v; } else { total -= v; materialP += v; }
   }
   const soma = materialB + materialP;

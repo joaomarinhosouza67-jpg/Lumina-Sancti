@@ -684,3 +684,80 @@ body.economia-de-dados video { display: none !important; }
 .pergunta-do-site-botoes button:focus-visible { outline: 3px solid #f6dc8a; outline-offset: 2px; }
 .aviso-do-site { position: fixed; left: 50%; bottom: calc(90px + env(safe-area-inset-bottom, 0px)); z-index: 9850; max-width: min(520px, calc(100% - 32px)); padding: 14px 20px; border-radius: 14px; background: linear-gradient(180deg, #1b2254, #0f1438); border: 1.5px solid rgba(240, 207, 122, 0.55); color: #fff8e6; font: 700 0.98rem/1.4 var(--font-text); text-align: center; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5); transform: translate(-50%, 20px); opacity: 0; transition: transform 0.3s ease, opacity 0.3s ease; pointer-events: none; }
 .aviso-do-site.aberto { transform: translate(-50%, 0); opacity: 1; }
+
+.barra-app-lumina { display: none !important; }
+@media (min-width: 1100px) {
+  body.app-novo #navbar .barra-app-lumina { display: flex !important; order: 8; border-color: rgba(240, 207, 122, 0.85); background: linear-gradient(180deg, rgba(240, 207, 122, 0.22), rgba(240, 207, 122, 0.08)); }
+  body.app-novo #navbar .barra-app-lumina .icone { color: #f6dc8a; }
+  body.app-novo #navbar .barra-app-lumina.ativo { background: #fffaf0; color: #1d1303; }
+  body.app-novo.topo-2 #navbar .barra-app-lumina .icone { display: block; }
+}
+.lista-de-musicas { position: fixed; z-index: 2600; width: 330px; max-height: min(560px, calc(100vh - 110px)); display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: linear-gradient(170deg, #1a2152, #0c1030); border: 1.5px solid rgba(240, 207, 122, 0.45); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6); color: #f3ecd8; animation: listaMusicaEntra 0.25s cubic-bezier(0.2, 1.2, 0.4, 1); }
+@keyframes listaMusicaEntra { from { opacity: 0; transform: translateY(-8px) scale(0.97); } to { opacity: 1; transform: none; } }
+.musica-topo { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px 8px; }
+.musica-topo b { font: 700 1.3rem var(--font-title); color: #fff8e6; }
+.musica-liga { padding: 8px 16px; border-radius: 999px; border: 0; background: linear-gradient(180deg, #f6d987, #d9a93a); color: #1d1303; font: 900 0.9rem var(--font-text); cursor: pointer; }
+.musica-liga.ligada { background: rgba(255, 255, 255, 0.1); color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.25); }
+.musica-volume { display: flex; align-items: center; gap: 12px; padding: 4px 18px 12px; font-weight: 700; font-size: 0.88rem; color: rgba(243, 236, 216, 0.75); }
+.musica-volume input { flex: 1; accent-color: #f0cf7a; }
+.musica-lista { overflow-y: auto; padding: 4px 8px 12px; scrollbar-width: thin; }
+.musica-grupo { margin: 10px 10px 4px; color: #f0cf7a; font: 900 0.72rem var(--font-text); letter-spacing: 0.14em; text-transform: uppercase; }
+.musica-item { display: flex; align-items: center; gap: 12px; width: 100%; padding: 9px 10px; border: 0; border-radius: 12px; background: none; color: inherit; text-align: left; cursor: pointer; }
+.musica-item:hover, .musica-item:focus-visible { background: rgba(255, 255, 255, 0.07); outline: none; }
+.musica-item.atual { background: rgba(240, 207, 122, 0.14); }
+.musica-item-icone { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 50%; background: rgba(240, 207, 122, 0.15); color: #f6dc8a; }
+.musica-item-icone svg { width: 16px; height: 16px; }
+.musica-item-icone .ondas { display: flex; align-items: flex-end; gap: 2px; height: 14px; }
+.musica-item-icone .ondas i { width: 3px; background: #f6dc8a; border-radius: 2px; animation: ondaMusica 0.9s ease-in-out infinite; }
+.musica-item-icone .ondas i:nth-child(2) { animation-delay: -0.3s; } .musica-item-icone .ondas i:nth-child(3) { animation-delay: -0.6s; }
+@keyframes ondaMusica { 0%, 100% { height: 4px; } 50% { height: 14px; } }
+.musica-item-textos b { display: block; font-size: 0.95rem; color: #fff8e6; }
+.musica-item-textos small { color: rgba(243, 236, 216, 0.6); font-size: 0.8rem; }
+
+@media (min-width: 1100px) {
+  body.app-novo :is(#view-terco, #view-leitura, #view-exame, #view-intencoes, #view-pedidos, #view-dormir, #view-advento, #view-cursos, #view-oracoes, #view-padroeiro) .container > *:not(.btn-back):not(.pagina-heroi) { max-width: 1100px; margin-left: auto; margin-right: auto; }
+  body.app-novo #view-leitura .leitura-cartao { max-width: 1000px; padding: 40px 48px; border-radius: 24px; }
+  body.app-novo #view-terco .terco-misterios, body.app-novo #view-terco [class*="misterios-grade"] { gap: 18px; }
+  body.app-novo :is(#view-intencoes, #view-pedidos) textarea { min-height: 120px; font-size: 1.05rem; }
+}
+@media (min-width: 1100px) {
+  body.app-novo #leitura-conteudo > * { width: 100%; max-width: 1000px; }
+}
+
+body.app-novo .pagina-heroi.ph-centro .ph-conteudo { justify-content: center; align-items: center; text-align: center; }
+body.app-novo .pagina-heroi.ph-centro .ph-esquerda { align-items: center; }
+body.app-novo .pagina-heroi.ph-centro .ph-esquerda .btn-back { align-self: center; }
+.ph-fundo-cor { inset: 0 !important; background: radial-gradient(ellipse 50% 85% at 50% 30%, color-mix(in srgb, var(--cor-da-pagina, #3f6fd8) 55%, transparent), transparent 70%), radial-gradient(ellipse 90% 60% at 50% 0%, color-mix(in srgb, var(--cor-da-pagina, #3f6fd8) 30%, #0a0e22), #0a0e22 75%); }
+.ph-fundo-cor::after { content: ''; position: absolute; left: 50%; top: 40%; width: 1400px; height: 1400px; margin: -700px 0 0 -700px; background: repeating-conic-gradient(rgba(255, 236, 190, 0.07) 0 3deg, transparent 3deg 14deg); -webkit-mask-image: radial-gradient(circle, #000 0, transparent 45%); mask-image: radial-gradient(circle, #000 0, transparent 45%); }
+.ph-emblema { display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; color: #fff8e4; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--cor-da-pagina, #3f6fd8) 60%, #fff 20%), color-mix(in srgb, var(--cor-da-pagina, #3f6fd8) 80%, #0a0e22)); box-shadow: 0 0 0 4px rgba(255, 236, 180, 0.35), 0 0 50px color-mix(in srgb, var(--cor-da-pagina, #3f6fd8) 60%, transparent); }
+.ph-emblema .icone { width: 46px; height: 46px; }
+body.app-novo .pagina-heroi.ph-tela, body.app-novo .pagina-heroi.ph-tela .ph-conteudo { min-height: 380px; }
+.ph-fundo-tela { inset: 0 !important; }
+.ph-fundo-tela img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: saturate(1.1) brightness(0.7); transform: none; }
+body.app-novo .pagina-heroi.ph-tela::after { background: linear-gradient(90deg, rgba(10, 14, 34, 0.96) 0%, rgba(10, 14, 34, 0.7) 40%, rgba(10, 14, 34, 0.15) 75%), linear-gradient(0deg, var(--bg-color, #0a0e22) 0%, rgba(10, 14, 34, 0) 45%); }
+.ph-fundo-mosaico { inset: 0 !important; overflow: hidden; }
+.ph-mosaico-grade { position: absolute; left: 50%; top: -60px; width: 1800px; display: grid; grid-template-columns: repeat(14, 1fr); gap: 10px; transform: translateX(-50%) rotate(-6deg); opacity: 0.5; }
+.ph-mosaico-grade img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; object-position: 50% 20%; border-radius: 10px; }
+body.app-novo .pagina-heroi.ph-mosaico::after { background: radial-gradient(ellipse 60% 80% at 30% 60%, rgba(10, 14, 34, 0.85), rgba(10, 14, 34, 0.55) 70%), linear-gradient(0deg, var(--bg-color, #0a0e22) 0%, rgba(10, 14, 34, 0) 50%); }
+@media (max-width: 760px) {
+  .ph-emblema { width: 70px; height: 70px; } .ph-emblema .icone { width: 34px; height: 34px; }
+  body.app-novo .pagina-heroi.ph-tela, body.app-novo .pagina-heroi.ph-tela .ph-conteudo { min-height: 260px; }
+}
+
+.advento-roxo-botao { display: inline-flex; align-items: center; gap: 10px; margin-top: 6px; padding: 12px 20px; border-radius: 999px; border: 1.5px solid rgba(214, 188, 250, 0.7); background: linear-gradient(180deg, #8b5cf6, #5b21b6); color: #fff; font: 800 0.98rem var(--font-text); cursor: pointer; box-shadow: 0 10px 24px rgba(91, 33, 182, 0.4); }
+.advento-roxo-botao .icone { width: 20px; height: 20px; }
+.advento-roxo-botao.ligado { background: rgba(255, 255, 255, 0.08); border-color: rgba(240, 207, 122, 0.6); color: #f6dc8a; box-shadow: none; }
+body.app-novo[data-tema="liturgico"][data-cor-liturgica="roxo"] { --roxo: #b794f4; --roxo-forte: #8b5cf6; --roxo-claro: #e9d8fd; }
+body.app-novo[data-tema="liturgico"][data-cor-liturgica="roxo"] .navbar { border-bottom-color: rgba(183, 148, 244, 0.35); }
+body.app-novo[data-tema="liturgico"][data-cor-liturgica="roxo"] #navbar .barra-app-botao { border-color: rgba(183, 148, 244, 0.55); }
+body.app-novo[data-tema="liturgico"][data-cor-liturgica="roxo"] #navbar .barra-app-botao .icone { color: var(--roxo); }
+body.app-novo[data-tema="liturgico"][data-cor-liturgica="roxo"] #navbar .barra-app-botao.ativo { background: var(--roxo-claro); color: #2d1159; border-color: var(--roxo); box-shadow: 0 0 0 3px rgba(183, 148, 244, 0.3); }
+body.app-novo[data-tema="liturgico"][data-cor-liturgica="roxo"] :is(.b1, .vit-botao-ouro, .sh-ouro, .config-acao-ouro, .musica-liga, .pergunta-do-site-sim, .plano-botao-assinar) { background: linear-gradient(180deg, #c4a5fa, #8b5cf6) !important; color: #1e0b3d !important; }
+body.app-novo[data-tema="liturgico"][data-cor-liturgica="roxo"] .chave-visual.ligada { background: linear-gradient(180deg, #c4a5fa, #8b5cf6); }
+body.app-novo[data-tema="liturgico"][data-cor-liturgica="roxo"] :is(.ph-titulo, .sh-nome) { color: #f3ebff; }
+body.app-novo[data-tema="liturgico"][data-cor-liturgica="roxo"] :is(.perfil-secao-titulo, .vit-ver-todos, .config-item .icone, .sh-selo, .caixa small.rotulo) { color: var(--roxo) !important; }
+body.app-novo[data-tema="liturgico"][data-cor-liturgica="roxo"] .ph-quadro, body.app-novo[data-tema="liturgico"][data-cor-liturgica="roxo"] .sh-quadro { box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55), 0 0 0 4px #7c3aed, 0 0 0 7px rgba(214, 188, 250, 0.45); }
+body.app-novo[data-tema="liturgico"][data-cor-liturgica="roxo"] .ph-emblema { background: radial-gradient(circle at 35% 30%, #c4a5fa, #6d28d9); box-shadow: 0 0 0 4px rgba(214, 188, 250, 0.4), 0 0 50px rgba(139, 92, 246, 0.6); }
+body.app-novo[data-tema="liturgico"][data-cor-liturgica="roxo"] .ph-fundo-cor { background: radial-gradient(ellipse 50% 85% at 50% 30%, rgba(139, 92, 246, 0.5), transparent 70%), radial-gradient(ellipse 90% 60% at 50% 0%, #2a1458, #0a0e22 75%); }
+body.app-novo[data-tema="liturgico"][data-cor-liturgica="roxo"] .config-item.ativo { background: rgba(139, 92, 246, 0.2); }
+body.app-novo[data-tema="liturgico"][data-cor-liturgica="roxo"] :is(.vit-poster, .vit-cartao):hover { outline-color: var(--roxo); }

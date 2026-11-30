@@ -228,7 +228,7 @@ const NIVEIS_DOS_TABULEIROS = [
   { id: 4, rotulo: 'Impossível' },
   { id: 5, rotulo: 'Gênio' },
 ];
-const CONFIG_DOS_MOTORES = { 2: { tempo: 450, profundidade: 4, ruido: 40 }, 3: { tempo: 1000, profundidade: 7, ruido: 12 }, 4: { tempo: 3000, ruido: 0 }, 5: { tempo: 7000, ruido: 0 } };
+const CONFIG_DOS_MOTORES = { 2: { tempo: 450, profundidade: 4, ruido: 40 }, 3: { tempo: 1000, profundidade: 7, ruido: 12 }, 4: { tempo: 3500, ruido: 0 }, 5: { tempo: 9000, ruido: 0 } };
 const motoresDosTabuleiros = {};
 
 function pedirAoMotor(arquivo, pedido) {
@@ -862,7 +862,7 @@ function jogoDeXadrez(area) {
     };
     const config = CONFIG_DOS_MOTORES[partida.nivel];
     if (!config) { agendarNoJogo(() => concluir(xadrezMelhorJogada(estado, partida.nivel)), 40); return; }
-    pedirAoMotor('motor-xadrez.js', { tab: estado.tab, vez: estado.vez, roque: estado.roque, ep: estado.ep, meio: estado.meio, tempo: config.tempo, profundidade: config.profundidade, ruido: config.ruido || (estado.jogada <= 6 ? 10 : 0), anteriores: Object.keys(estado.posicoes || {}) }).then((r) => {
+    pedirAoMotor('motor-xadrez.js', { tab: estado.tab, vez: estado.vez, roque: estado.roque, ep: estado.ep, meio: estado.meio, tempo: config.tempo, profundidade: config.profundidade, ruido: config.ruido !== undefined ? config.ruido : (estado.jogada <= 6 ? 10 : 0), anteriores: Object.keys(estado.posicoes || {}) }).then((r) => {
       const legais = xadrezLegais(estado);
       let m = r ? legais.find((x) => x.de === r.de && x.para === r.para && (!r.promocao || (x.promocao || '').toLowerCase() === r.promocao)) : null;
       if (!m) m = xadrezMelhorJogada(estado, 2);

@@ -401,7 +401,7 @@ function jogoDeDamas(area) {
     if (!config || typeof pedirAoMotor !== 'function') { agendarNoJogo(() => concluir(damasMelhorJogada(estado, Math.min(partida.nivel, 2))), 40); return; }
     const chave = (e) => e.tab.map((p) => p || '.').join('') + e.vez;
     const anteriores = (partida.historico || []).map((h) => (h && h.est ? chave(h.est) : null)).filter(Boolean);
-    pedirAoMotor('motor-damas.js', { tab: estado.tab, vez: estado.vez, semCaptura: estado.semCaptura, capturaLivre: !!estado.capturaLivre, tempo: config.tempo, profundidade: config.profundidade ? config.profundidade + 3 : 0, ruido: config.ruido || (partida.historico.length <= 6 ? 10 : 0), anteriores }).then((r) => {
+    pedirAoMotor('motor-damas.js', { tab: estado.tab, vez: estado.vez, semCaptura: estado.semCaptura, capturaLivre: !!estado.capturaLivre, tempo: config.tempo, profundidade: config.profundidade ? config.profundidade + 3 : 0, ruido: config.ruido !== undefined ? config.ruido : (partida.historico.length <= 6 ? 10 : 0), anteriores }).then((r) => {
       const lista = damasJogadas(estado);
       let m = r ? lista.find((x) => x.de === r.de && x.para === r.para && x.capturadas.slice().sort((a, b) => a - b).join() === (r.capturadas || []).join()) : null;
       if (!m) m = damasMelhorJogada(estado, 2);

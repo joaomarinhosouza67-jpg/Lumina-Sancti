@@ -54,6 +54,7 @@ function atualizarBotaoDaConta() {
 }
 
 function pinturaDoAppNovo(id, grande) {
+  if (grande && document.body && document.body.classList.contains('economia-de-dados')) grande = false;
   if (typeof PINTURAS_GUARDADAS !== 'undefined' && PINTURAS_GUARDADAS.has(id)) return grande ? `santos/grande/${id}.webp` : `santos/${id}.webp`;
   return typeof enderecoDaFotoDoSanto === 'function' ? enderecoDaFotoDoSanto(id, grande) || '' : '';
 }
@@ -936,6 +937,33 @@ const PAGINAS_VESTIDAS = {
   'view-suporte': 'dulce-pobres', 'view-sobre': 'joao-paulo-ii',
 };
 
+const ESTILOS_DAS_PAGINAS = {
+  'view-trilhas': ['quadro'], 'view-jogos': ['quadro'], 'view-novenas': ['quadro'],
+  'view-leitura': ['tela'], 'view-oracoes': ['tela'], 'view-cursos': ['tela'], 'view-suporte': ['tela'],
+  'view-terco': ['centro', 'terco', '#3f6fd8'], 'view-intencoes': ['centro', 'vela', '#e08a2c'], 'view-exame': ['centro', 'pomba', '#7a4fd0'],
+  'view-pedidos': ['centro', 'vela', '#d0507a'], 'view-dormir': ['centro', 'estrela', '#3b4aa8'], 'view-advento': ['centro', 'coroa', '#7d3cc4'],
+  'view-ranking': ['centro', 'trofeu', '#d9a93a'], 'view-sobre': ['centro', 'estrela', '#d9a93a'],
+  'view-padroeiro': ['mosaico'], 'view-cenaculos': ['mosaico'], 'view-comunidade': ['mosaico'],
+};
+const MOSAICO_DAS_PAGINAS = ['padre-pio', 'teresinha', 'francisco-assis', 'antonio-padua', 'rita-cassia', 'carlo-acutis', 'joana-darc', 'agostinho', 'jose', 'teresa-calcuta', 'joao-paulo-ii', 'miguel', 'dulce-pobres', 'maximiliano-kolbe', 'bernadete', 'faustina', 'clara-assis', 'tomas-aquino', 'monica', 'sebastiao', 'catarina-sena', 'inacio-loyola', 'bento-nursia', 'cecilia'];
+
+function htmlDoHeroiDaPagina(id, santo) {
+  const [estilo, icone, cor] = ESTILOS_DAS_PAGINAS[id] || ['quadro'];
+  const imagem = pinturaDoAppNovo(santo, true);
+  if (estilo === 'centro') {
+    return { classe: `ph-centro`, cor, html: `<div class="ph-fundo ph-fundo-cor" aria-hidden="true"></div><div class="ph-conteudo"><div class="ph-esquerda"><span class="ph-emblema" aria-hidden="true"><svg class="icone" viewBox="0 0 24 24"><use href="#icone-${icone}"></use></svg></span><h1 class="ph-titulo"></h1></div></div>` };
+  }
+  if (estilo === 'mosaico') {
+    const fotos = MOSAICO_DAS_PAGINAS.map((x) => pinturaDoAppNovo(x)).filter(Boolean);
+    const lista = fotos.concat(fotos).slice(0, 28).map((src) => `<img src="${escaparDoAppNovo(src)}" alt="" decoding="async">`).join('');
+    return { classe: 'ph-mosaico', html: `<div class="ph-fundo ph-fundo-mosaico" aria-hidden="true"><div class="ph-mosaico-grade">${lista}</div></div><div class="ph-conteudo"><div class="ph-esquerda"><h1 class="ph-titulo"></h1></div></div>` };
+  }
+  if (estilo === 'tela') {
+    return { classe: 'ph-tela', html: `<div class="ph-fundo ph-fundo-tela" aria-hidden="true">${imagem ? `<img src="${escaparDoAppNovo(imagem)}" alt="">` : ''}</div><div class="ph-conteudo"><div class="ph-esquerda"><h1 class="ph-titulo"></h1></div></div>` };
+  }
+  return { classe: 'ph-quadro-estilo', html: `<div class="ph-fundo" aria-hidden="true">${imagem ? `<img src="${escaparDoAppNovo(imagem)}" alt="">` : ''}</div><div class="ph-conteudo"><div class="ph-esquerda"><h1 class="ph-titulo"></h1></div>${imagem ? `<figure class="ph-quadro" aria-hidden="true"><img src="${escaparDoAppNovo(imagem)}" alt=""></figure>` : ''}</div>` };
+}
+
 function tituloDaPagina(tela) {
   const candidatos = [...tela.querySelectorAll('.section-title, .trilhas-titulo, h2')].filter((h) => !h.closest('.pagina-heroi') && !h.closest('.vit-fileira') && h.textContent.trim().length > 1);
   return candidatos[0] || null;
@@ -949,9 +977,10 @@ function vestirPagina(id) {
   let heroi = tela.querySelector(':scope > .pagina-heroi');
   if (!heroi) {
     heroi = document.createElement('div');
-    heroi.className = 'pagina-heroi';
-    const imagem = pinturaDoAppNovo(santo, true);
-    heroi.innerHTML = `<div class="ph-fundo" aria-hidden="true">${imagem ? `<img src="${escaparDoAppNovo(imagem)}" alt="">` : ''}</div><div class="ph-conteudo"><div class="ph-esquerda"><h1 class="ph-titulo"></h1></div>${imagem ? `<figure class="ph-quadro" aria-hidden="true"><img src="${escaparDoAppNovo(imagem)}" alt=""></figure>` : ''}</div>`;
+    const feito = htmlDoHeroiDaPagina(id, santo);
+    heroi.className = `pagina-heroi ${feito.classe}`;
+    if (feito.cor) heroi.style.setProperty('--cor-da-pagina', feito.cor);
+    heroi.innerHTML = feito.html;
     tela.prepend(heroi);
   }
   const caixa = heroi.querySelector('.ph-esquerda');
@@ -974,6 +1003,8 @@ function vestirPaginaAtual() {
 }
 
 function iniciarPartesNovasDo141() {
+  iniciarAdventoRoxo();
+  iniciarPartesDo142();
   aplicarNeveDoSite();
   aplicarPreferenciasDoSite();
   iniciarFileirasDasPaginas();
@@ -1110,6 +1141,7 @@ function montarSecaoDasAnimacoes(caixa) {
       if (!b) return;
       const tipo = b.dataset.animacao;
       if (tipo === 'entrada') { try { sessionStorage.setItem('lumina-sancti-rever-entrada', '1'); } catch (erro) { } window.location.reload(); return; }
+      if (tipo === 'advento') alternarAdventoRoxo();
       if (tipo === 'neve') { guardarPreferencia('lumina-sancti-sem-neve', !preferenciaLigada('lumina-sancti-sem-neve')); aplicarNeveDoSite(); }
       if (tipo === 'enfeites') {
         const ligar = !preferenciaLigada('lumina-sancti-sem-enfeites-natal');
@@ -1125,8 +1157,9 @@ function montarSecaoDasAnimacoes(caixa) {
   const neve = preferenciaLigada('lumina-sancti-sem-neve');
   const enfeites = preferenciaLigada('lumina-sancti-sem-enfeites-natal');
   const linha = (tipo, titulo, sub, direita) => `<button type="button" class="ajuste config-chave" data-animacao="${tipo}"><span class="ajuste-textos"><strong>${escaparDoAppNovo(titulo)}</strong><small>${escaparDoAppNovo(sub)}</small></span>${direita}</button>`;
+  const roxo = typeof adventoRoxoDisponivel === 'function' && adventoRoxoDisponivel() ? linha('advento', textoDoAdventoRoxo('titulo'), textoDoAdventoRoxo('sub'), `<span class="chave-visual${typeof temaDoAdventoLigado === 'function' && temaDoAdventoLigado() ? ' ligada' : ''}"></span>`) : '';
   secao.innerHTML = `<h4 class="perfil-secao-titulo">${escaparDoAppNovo(textoDasAnimacoes('titulo'))}</h4>
-    <div class="ajustes-lista">
+    <div class="ajustes-lista">${roxo}
       ${linha('entrada', textoDasAnimacoes('entrada'), textoDasAnimacoes('entradaSub'), `<span class="config-acao-ouro">${escaparDoAppNovo(textoDasAnimacoes('assistir'))}</span>`)}
       ${linha('neve', textoDasAnimacoes('neve'), textoDasAnimacoes('neveSub'), `<span class="chave-visual${neve ? ' ligada' : ''}"></span>`)}
       ${linha('enfeites', textoDasAnimacoes('enfeites'), textoDasAnimacoes('enfeitesSub'), `<span class="chave-visual${enfeites ? ' ligada' : ''}"></span>`)}
@@ -1225,4 +1258,167 @@ function montarSecoesDeConfigMais(caixa) {
       montarSecoesDeConfigMais(caixa);
     });
   });
+}
+
+const TEXTOS_DA_LISTA_DE_MUSICAS = {
+  pt: { titulo: 'Música', tocar: 'Tocar', parar: 'Parar', volume: 'Volume', classicas: 'Clássicas', originais: 'Do Lumina Sancti' },
+  en: { titulo: 'Music', tocar: 'Play', parar: 'Stop', volume: 'Volume', classicas: 'Classical', originais: 'Lumina Sancti originals' },
+  es: { titulo: 'Música', tocar: 'Tocar', parar: 'Parar', volume: 'Volumen', classicas: 'Clásicas', originais: 'De Lumina Sancti' },
+};
+
+function textoDaListaDeMusicas(chave) {
+  const idioma = (typeof idiomaAtual !== 'undefined' && TEXTOS_DA_LISTA_DE_MUSICAS[idiomaAtual]) ? idiomaAtual : 'pt';
+  return TEXTOS_DA_LISTA_DE_MUSICAS[idioma][chave] || TEXTOS_DA_LISTA_DE_MUSICAS.pt[chave];
+}
+
+function tocarFaixaDoTopo(id) {
+  if (typeof musicaDosJogos === 'undefined' || typeof tocarMusicaDosJogos !== 'function') return;
+  try { localStorage.setItem('lumina-sancti-musica-no-site', '1'); } catch (e) { }
+  if (typeof salvarPreferenciasDaMusicaDosJogos === 'function') salvarPreferenciasDaMusicaDosJogos({ ligada: true, faixa: id });
+  musicaDosJogos.ativa = true;
+  if (musicaDosJogos.tocando && typeof pararMusicaDosJogos === 'function') pararMusicaDosJogos();
+  tocarMusicaDosJogos(id);
+  atualizarBotaoDaMusicaDoTopo();
+}
+
+function desenharListaDeMusicas(painel) {
+  if (typeof FAIXAS_DOS_JOGOS === 'undefined') return;
+  const pref = typeof preferenciasDaMusicaDosJogos === 'function' ? preferenciasDaMusicaDosJogos() : { faixa: '', volume: 0.8 };
+  const tocando = typeof musicaDosJogos !== 'undefined' && musicaDosJogos.tocando;
+  const atual = tocando && musicaDosJogos.faixa ? musicaDosJogos.faixa.id : pref.faixa;
+  const classicas = typeof FAIXAS_CLASSICAS_DA_MUSICA !== 'undefined' ? FAIXAS_CLASSICAS_DA_MUSICA : [];
+  const item = (f) => `<button type="button" class="musica-item${f.id === atual ? ' atual' : ''}${f.id === atual && tocando ? ' tocando' : ''}" data-faixa="${escaparDoAppNovo(f.id)}"><span class="musica-item-icone" aria-hidden="true">${f.id === atual && tocando ? '<span class="ondas"><i></i><i></i><i></i></span>' : '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>'}</span><span class="musica-item-textos"><b>${escaparDoAppNovo(typeof textoDoJogo === 'function' ? textoDoJogo(f.nome) : f.nome)}</b><small>${escaparDoAppNovo(f.autor || f.estilo || '')}</small></span></button>`;
+  const grupo = (titulo, lista) => lista.length ? `<p class="musica-grupo">${escaparDoAppNovo(titulo)}</p>${lista.map(item).join('')}` : '';
+  const originais = FAIXAS_DOS_JOGOS.filter((f) => !classicas.includes(f));
+  painel.innerHTML = `<div class="musica-topo"><b>${escaparDoAppNovo(textoDaListaDeMusicas('titulo'))}</b><button type="button" class="musica-liga${tocando ? ' ligada' : ''}" data-musica-liga>${escaparDoAppNovo(textoDaListaDeMusicas(tocando ? 'parar' : 'tocar'))}</button></div>
+    <label class="musica-volume"><span>${escaparDoAppNovo(textoDaListaDeMusicas('volume'))}</span><input type="range" min="0" max="100" value="${Math.round((Number(pref.volume) || 0) * 100)}" data-musica-volume></label>
+    <div class="musica-lista">${grupo(textoDaListaDeMusicas('classicas'), classicas)}${grupo(textoDaListaDeMusicas('originais'), originais)}</div>`;
+}
+
+function fecharListaDeMusicas() {
+  const painel = document.getElementById('lista-de-musicas');
+  if (painel) painel.remove();
+  document.removeEventListener('click', fecharListaAoClicarFora, true);
+}
+
+function fecharListaAoClicarFora(e) {
+  const painel = document.getElementById('lista-de-musicas');
+  if (!painel) return;
+  if (painel.contains(e.target) || e.target.closest('#musica-topo-btn')) return;
+  fecharListaDeMusicas();
+}
+
+function abrirListaDeMusicas(e) {
+  if (e) { e.preventDefault(); e.stopImmediatePropagation(); }
+  if (document.getElementById('lista-de-musicas')) { fecharListaDeMusicas(); return; }
+  const botao = document.getElementById('musica-topo-btn');
+  const painel = document.createElement('div');
+  painel.id = 'lista-de-musicas';
+  painel.className = 'lista-de-musicas';
+  painel.setAttribute('role', 'dialog');
+  desenharListaDeMusicas(painel);
+  document.body.appendChild(painel);
+  if (botao) {
+    const r = botao.getBoundingClientRect();
+    painel.style.top = `${Math.round(r.bottom + 10)}px`;
+    painel.style.right = `${Math.max(10, Math.round(window.innerWidth - r.right - 60))}px`;
+  }
+  painel.addEventListener('click', (ev) => {
+    const faixa = ev.target.closest('[data-faixa]');
+    if (faixa) { tocarFaixaDoTopo(faixa.dataset.faixa); setTimeout(() => desenharListaDeMusicas(painel), 120); return; }
+    if (ev.target.closest('[data-musica-liga]')) { alternarMusicaDoTopo(); setTimeout(() => desenharListaDeMusicas(painel), 120); }
+  });
+  painel.addEventListener('input', (ev) => {
+    if (!ev.target.matches('[data-musica-volume]')) return;
+    const volume = Number(ev.target.value) / 100;
+    if (typeof salvarPreferenciasDaMusicaDosJogos === 'function') salvarPreferenciasDaMusicaDosJogos({ volume });
+    if (typeof musicaDosJogos !== 'undefined' && musicaDosJogos.mestre && typeof volumeDaMusicaDosJogos === 'function') { try { musicaDosJogos.mestre.gain.value = volumeDaMusicaDosJogos(); } catch (erro) { } }
+  });
+  setTimeout(() => document.addEventListener('click', fecharListaAoClicarFora, true), 0);
+  const primeiro = painel.querySelector('.musica-item.atual') || painel.querySelector('.musica-item');
+  if (primeiro) setTimeout(() => primeiro.focus({ preventScroll: true }), 30);
+}
+
+function colocarLuminaNaBarra() {
+  const barra = document.getElementById('barra-app');
+  if (!barra || barra.querySelector('[data-destino="lumina-topo"]')) return;
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'barra-app-botao barra-app-lumina';
+  b.dataset.destino = 'lumina-topo';
+  b.innerHTML = `<svg class="icone" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0 C52 35 65 48 100 50 C65 52 52 65 50 100 C48 65 35 52 0 50 C35 48 48 35 50 0 Z"/></svg><span>Lumina</span>`;
+  b.addEventListener('click', () => {
+    const atalho = document.getElementById('lumina-btn');
+    if (atalho) atalho.click(); else if (typeof mudarDeView === 'function') mudarDeView('view-ia');
+  });
+  barra.appendChild(b);
+}
+
+function iniciarPartesDo142() {
+  if (!document.body.dataset.listaDeMusicas) {
+    document.body.dataset.listaDeMusicas = '1';
+    document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('#musica-topo-btn')) abrirListaDeMusicas(e); }, true);
+  }
+  colocarLuminaNaBarra();
+  if (typeof MutationObserver !== 'undefined') new MutationObserver(() => {
+    const b = document.querySelector('.barra-app-lumina');
+    if (b) b.classList.toggle('ativo', document.body.dataset.vista === 'view-ia');
+  }).observe(document.body, { attributes: true, attributeFilter: ['data-vista'] });
+}
+
+const TEXTOS_DO_ADVENTO_ROXO = {
+  pt: { ligar: 'Deixar o site roxo do Advento', desligar: 'Voltar para o dourado', titulo: 'Tema roxo do Advento', sub: 'Todas as telas ficam roxas, menos o início' },
+  en: { ligar: 'Turn the site Advent purple', desligar: 'Back to gold', titulo: 'Advent purple theme', sub: 'Every screen turns purple, except home' },
+  es: { ligar: 'Poner el sitio morado de Adviento', desligar: 'Volver al dorado', titulo: 'Tema morado de Adviento', sub: 'Todas las pantallas se ponen moradas, menos el inicio' },
+};
+
+function textoDoAdventoRoxo(chave) {
+  const idioma = (typeof idiomaAtual !== 'undefined' && TEXTOS_DO_ADVENTO_ROXO[idiomaAtual]) ? idiomaAtual : 'pt';
+  return TEXTOS_DO_ADVENTO_ROXO[idioma][chave] || TEXTOS_DO_ADVENTO_ROXO.pt[chave];
+}
+
+function adventoRoxoDisponivel() {
+  return typeof estamosNoAdvento === 'function' && estamosNoAdvento() && window.temaAdventoDaEquipe !== false;
+}
+
+function alternarAdventoRoxo() {
+  const ligado = typeof temaDoAdventoLigado === 'function' && temaDoAdventoLigado();
+  try { localStorage.setItem('lumina-sancti-tema-advento', ligado ? '0' : '1'); } catch (e) { }
+  if (typeof aplicarTemaDaPagina === 'function') aplicarTemaDaPagina(document.body.dataset.vista || 'view-home');
+  atualizarBotaoDoAdventoRoxo();
+}
+
+function atualizarBotaoDoAdventoRoxo() {
+  const tela = document.getElementById('view-advento');
+  const heroi = tela ? tela.querySelector(':scope > .pagina-heroi .ph-esquerda') : null;
+  let botao = document.getElementById('advento-roxo-botao');
+  if (!adventoRoxoDisponivel()) { if (botao) botao.remove(); return; }
+  if (!botao && heroi) {
+    botao = document.createElement('button');
+    botao.type = 'button';
+    botao.id = 'advento-roxo-botao';
+    botao.className = 'advento-roxo-botao';
+    botao.addEventListener('click', alternarAdventoRoxo);
+    heroi.appendChild(botao);
+  }
+  if (botao) {
+    const ligado = typeof temaDoAdventoLigado === 'function' && temaDoAdventoLigado();
+    botao.classList.toggle('ligado', ligado);
+    botao.innerHTML = `<svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="#icone-vela"></use></svg><span>${escaparDoAppNovo(textoDoAdventoRoxo(ligado ? 'desligar' : 'ligar'))}</span>`;
+  }
+}
+
+async function lerTemaAdventoDaEquipe() {
+  try {
+    if (typeof supabaseCliente === 'undefined' || !supabaseCliente) return;
+    const { data } = await supabaseCliente.from('app_config').select('value').eq('key', 'tema_advento').maybeSingle();
+    window.temaAdventoDaEquipe = data && data.value === false ? false : true;
+  } catch (e) { window.temaAdventoDaEquipe = true; }
+  if (typeof aplicarTemaDaPagina === 'function') aplicarTemaDaPagina(document.body.dataset.vista || 'view-home');
+  atualizarBotaoDoAdventoRoxo();
+}
+
+function iniciarAdventoRoxo() {
+  if (typeof MutationObserver !== 'undefined') new MutationObserver(() => { if (document.body.dataset.vista === 'view-advento') setTimeout(atualizarBotaoDoAdventoRoxo, 450); }).observe(document.body, { attributes: true, attributeFilter: ['data-vista'] });
+  setTimeout(lerTemaAdventoDaEquipe, 1500);
 }

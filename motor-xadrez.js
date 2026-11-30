@@ -265,14 +265,33 @@ function mxDesfazerNulo() {
   mx.roque = mx.uRoque[k]; mx.ep = mx.uEp[k]; mx.meio = mx.uMeio[k]; mx.lo = mx.uLo[k]; mx.hi = mx.uHi[k];
 }
 
+const MX_LOG = new Float64Array(64);
+for (let x = 1; x < 64; x += 1) MX_LOG[x] = Math.log(x);
 const MX_PASSADO_MG = [0, 5, 10, 15, 25, 45, 70, 0];
 const MX_PASSADO_EG = [0, 10, 18, 30, 50, 85, 130, 0];
 const mxPeoesB = new Int8Array(8);
 const mxPeoesP = new Int8Array(8);
+const mxZonaB = new Uint8Array(64);
+const mxZonaP = new Uint8Array(64);
+let mxAtaquesNaZona = 0;
+const MX_PESO_ATAQUE = [0, 0, 2, 2, 3, 5, 0];
+
+function mxMarcarZona(zona, rei, frente) {
+  zona.fill(0);
+  const lr = rei >> 3; const cr = rei & 7;
+  for (let dl = -1; dl <= 2; dl += 1) {
+    if (dl === 2 && frente === 0) continue;
+    const l = lr + (dl === 2 ? frente * 2 : dl);
+    if (l < 0 || l > 7) continue;
+    for (let dc = -1; dc <= 1; dc += 1) { const c = cr + dc; if (c >= 0 && c <= 7) zona[l * 8 + c] = 1; }
+  }
+}
 
 function mxMobilidade(s, cor, dirs, deslizante) {
   const t = mx.tab;
   const c = MX_CAIXA64[s];
+  const zona = cor > 0 ? mxZonaP : mxZonaB;
+  mxAtaquesNaZona = 0;
   let n = 0;
   for (let i = 0; i < dirs.length; i += 1) {
     let x = c + dirs[i];
@@ -280,6 +299,7 @@ function mxMobilidade(s, cor, dirs, deslizante) {
       const a = MX_CAIXA[x];
       if (a < 0) break;
       const q = t[a];
+      if (zona[a]) mxAtaquesNaZona += 1;
       if (q && (q > 0) === (cor > 0)) break;
       n += 1;
       if (q || !deslizante) break;
@@ -299,6 +319,9 @@ function mxAvaliar() {
     if (p === MX_P) mxPeoesB[s & 7] += 1;
     else if (p === -MX_P) mxPeoesP[s & 7] += 1;
   }
+  mxMarcarZona(mxZonaB, mx.rei[1], -1);
+  mxMarcarZona(mxZonaP, mx.rei[2], 1);
+  let unidadesB = 0; let unidadesP = 0; let atacantesB = 0; let atacantesP = 0;
   for (let s = 0; s < 64; s += 1) {
     const p = t[s];
     if (!p) continue;
@@ -348,9 +371,14 @@ function mxAvaliar() {
       }
       m += escudo;
     }
+    if (tipo >= MX_N && tipo <= MX_Q && mxAtaquesNaZona) {
+      if (cor > 0) { unidadesB += mxAtaquesNaZona * MX_PESO_ATAQUE[tipo]; atacantesB += 1; } else { unidadesP += mxAtaquesNaZona * MX_PESO_ATAQUE[tipo]; atacantesP += 1; }
+    }
     if (tipo !== MX_K) { if (cor > 0) materialB += MX_VALOR_EG[tipo]; else materialP += MX_VALOR_EG[tipo]; }
     if (cor > 0) { mg += m; eg += e; } else { mg -= m; eg -= e; }
   }
+  if (atacantesB >= 2) mg += Math.min(500, (unidadesB * unidadesB * 0.16) | 0);
+  if (atacantesP >= 2) mg -= Math.min(500, (unidadesP * unidadesP * 0.16) | 0);
   if (bispoB >= 2) { mg += 30; eg += 50; }
   if (bispoP >= 2) { mg -= 30; eg -= 50; }
   const f = fase > 24 ? 24 : fase;
@@ -484,8 +512,10 @@ function mxBuscar(prof, alfa, beta, ply, podeNulo) {
       if (tipo === 2 && v <= alfa) return v;
     }
   }
+  let estatico = 0;
+  if (!xeque && !pv) estatico = mxAvaliar();
   if (!raiz && !pv && !xeque) {
-    const parado = mxAvaliar();
+    const parado = estatico;
     if (prof <= 3 && parado - 110 * prof >= beta && Math.abs(beta) < MX_MATE - 200) return parado;
     if (podeNulo && prof >= 3 && parado >= beta && mxTemPecas(mx.vez)) {
       const r = prof >= 7 ? 3 : 2;
@@ -510,12 +540,22 @@ function mxBuscar(prof, alfa, beta, ply, podeNulo) {
     let v;
     const quieto = !(marca & 17);
     const daXeque = mxEmXeque(mx.vez);
+    if (!raiz && !pv && !xeque && !daXeque && quieto && legais > 1 && Math.abs(alfa) < MX_MATE - 200) {
+      if (prof <= 3 && legais > 3 + prof * prof * 2) { mxDesfazer(m); continue; }
+      if (prof <= 2 && estatico + 120 * prof <= alfa) { mxDesfazer(m); continue; }
+    }
     let extra = 0;
     if (raiz && mx.ruido) extra = mx.ruido.get(m) || 0;
     if (legais === 1) v = -mxBuscar(prof - 1, -beta, -alfa, ply + 1, true);
     else {
       let r = 0;
-      if (prof >= 3 && legais > 3 && quieto && !xeque && !daXeque) r = legais > 10 && prof >= 6 ? 2 : 1;
+      if (prof >= 3 && legais > 3 && quieto && !xeque && !daXeque) {
+        r = Math.floor(0.75 + (MX_LOG[Math.min(prof, 63)] * MX_LOG[Math.min(legais, 63)]) / 2.25);
+        if (pv) r -= 1;
+        if (m === mx.matadores[ply * 2] || m === mx.matadores[ply * 2 + 1]) r -= 1;
+        if (r < 1) r = 1;
+        if (r > prof - 2) r = prof - 2;
+      }
       v = -mxBuscar(prof - 1 - r, -alfa - 1, -alfa, ply + 1, true);
       if (v > alfa && r) v = -mxBuscar(prof - 1, -alfa - 1, -alfa, ply + 1, true);
       if (v > alfa && v < beta) v = -mxBuscar(prof - 1, -beta, -alfa, ply + 1, true);
@@ -527,6 +567,7 @@ function mxBuscar(prof, alfa, beta, ply, podeNulo) {
       melhor = v; melhorMov = m;
       if (raiz) mx.melhorDaRaiz = m;
       if (v > alfa) {
+        if (raiz) mx.melhorConfiavel = m;
         alfa = v;
         if (v >= beta) {
           if (quieto) {
@@ -611,6 +652,7 @@ function mxPensar(pedido) {
   if (legais.length === 1) return { mov: melhor, valor: 0, prof: 0, nos: 0 };
   for (let prof = 1; prof <= profMax; prof += 1) {
     mx.melhorDaRaiz = 0;
+    mx.melhorConfiavel = 0;
     let janela = 40;
     let alfa = prof >= 4 ? valor - janela : -MX_INF;
     let beta = prof >= 4 ? valor + janela : MX_INF;
@@ -622,7 +664,7 @@ function mxPensar(pedido) {
       if (v >= beta) { beta = Math.min(MX_INF, beta + janela * 4); janela *= 4; continue; }
       break;
     }
-    if (mx.parou) { if (mx.melhorDaRaiz && profFeita >= 1 && legais.includes(mx.melhorDaRaiz)) melhor = mx.melhorDaRaiz; break; }
+    if (mx.parou) { if (mx.melhorConfiavel && profFeita >= 1 && legais.includes(mx.melhorConfiavel)) melhor = mx.melhorConfiavel; break; }
     if (mx.melhorDaRaiz) melhor = mx.melhorDaRaiz;
     valor = v; profFeita = prof;
     if (Math.abs(v) > MX_MATE - 200 && prof >= 3) break;

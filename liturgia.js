@@ -107,7 +107,22 @@ const PAGINAS_COM_SELO = ['view-trilhas', 'view-terco', 'view-ia', 'view-oracoes
 
 let temaDoSite = 'dourado';
 
+function estamosNoAdvento() {
+  try { const t = tempoLiturgicoAtual(); return !!t && t.nome && t.nome.pt === 'Advento'; } catch (e) { return false; }
+}
+
+function temaDoAdventoLigado() {
+  if (typeof window !== 'undefined' && window.temaAdventoDaEquipe === false) return false;
+  let ligado = false;
+  try { ligado = localStorage.getItem('lumina-sancti-tema-advento') === '1'; } catch (e) { ligado = false; }
+  return ligado && estamosNoAdvento();
+}
+
 function temaParaPagina(idDaPagina) {
+  if (temaDoAdventoLigado()) {
+    if (idDaPagina === 'view-home' && !document.body.classList.contains('catalogo-interno')) return 'dourado';
+    return 'liturgico';
+  }
   if (PAGINAS_QUE_HERDAM.includes(idDaPagina)) return temaDoSite;
   if (idDaPagina === 'view-home') {
     return document.body.classList.contains('catalogo-interno') ? temaDoSite : 'dourado';
