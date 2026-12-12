@@ -908,7 +908,7 @@ function somDaEntradaLumina(ctx, destino, t0, apartirDe) {
         const ponto = pontoDeTinta(x);
         const naTela = ponto && pontoNaTela(ponto.x, ponto.y);
         if (!naTela) continue;
-        lampejos.push({ x: naTela.x, y: naTela.y, ang: -Math.PI / 2 + (Math.random() - 0.5) * 1.3, comp: 90 + Math.random() * 170, larg: 5 + Math.random() * 12, vida: 0, max: 1.1 + Math.random() * 0.9, cor: CORES_DOS_RAIOS[Math.floor(Math.random() * CORES_DOS_RAIOS.length)] });
+        lampejos.push({ x: naTela.x, y: naTela.y, ang: -Math.PI / 2 + (Math.random() - 0.5) * 1.8, comp: 140 + Math.random() * 220, larg: 6 + Math.random() * 16, vida: 0, max: 1.5 + Math.random() * 1.1, giro: (Math.random() - 0.5) * 0.25, cor: CORES_DOS_RAIOS[Math.floor(Math.random() * CORES_DOS_RAIOS.length)] });
       }
     }
 
@@ -940,7 +940,7 @@ function somDaEntradaLumina(ctx, destino, t0, apartirDe) {
       const comp = l.comp * (0.55 + 0.45 * s);
       c2.save();
       c2.translate(l.x, l.y);
-      c2.rotate(l.ang + Math.PI / 2);
+      c2.rotate(l.ang + Math.PI / 2 + l.giro * (l.vida / l.max));
       const g = c2.createLinearGradient(0, 0, 0, -comp);
       const cor = l.cor || CORES_DOS_RAIOS[0];
       const vivo = cor === CORES_DOS_RAIOS[0] ? 1 : 1.5;
@@ -962,6 +962,36 @@ function somDaEntradaLumina(ctx, destino, t0, apartirDe) {
       const g = c2.createRadialGradient(pena.x, pena.y, 0, pena.x, pena.y, raio);
       g.addColorStop(0, `rgba(255, 255, 250, ${forca})`); g.addColorStop(0.18, `rgba(255, 236, 170, ${0.75 * forca})`); g.addColorStop(1, 'rgba(255, 210, 110, 0)');
       c2.fillStyle = g; c2.beginPath(); c2.arc(pena.x, pena.y, raio, 0, 6.29); c2.fill();
+    }
+    const gloria = suave(T.escrito - 0.7, T.brilha + 0.3, t) * (1 - 0.6 * suave(T.branco - 0.4, T.branco, t));
+    if (gloria > 0) {
+      const centroG = pontoNaTela(escrita.caixa.x + escrita.caixa.width / 2, escrita.caixa.y + escrita.caixa.height * 0.55) || { x: w / 2, y: h / 2 };
+      const esquerdaG = pontoNaTela(escrita.caixa.x, escrita.caixa.y + escrita.caixa.height / 2);
+      const meiaG = esquerdaG ? Math.abs(centroG.x - esquerdaG.x) : w * 0.35;
+      const raios = 40;
+      c2.save();
+      c2.translate(centroG.x, centroG.y);
+      c2.scale(1, 0.62);
+      c2.rotate(t * 0.1);
+      for (let i = 0; i < raios; i += 1) {
+        const a = (i / raios) * Math.PI * 2;
+        const longo = i % 2 === 0;
+        const comp = meiaG * (longo ? 1.55 : 1.15) * (0.92 + 0.12 * Math.sin(t * 1.3 + i * 1.7));
+        const largura = (longo ? 0.055 : 0.035);
+        const g = c2.createRadialGradient(0, 0, meiaG * 0.18, 0, 0, comp);
+        g.addColorStop(0, `rgba(255, 246, 214, ${0.2 * gloria})`);
+        g.addColorStop(0.55, `rgba(255, 222, 150, ${0.09 * gloria})`);
+        g.addColorStop(1, 'rgba(255, 210, 120, 0)');
+        c2.fillStyle = g;
+        c2.beginPath();
+        c2.moveTo(Math.cos(a - largura * 0.3) * meiaG * 0.2, Math.sin(a - largura * 0.3) * meiaG * 0.2);
+        c2.lineTo(Math.cos(a - largura) * comp, Math.sin(a - largura) * comp);
+        c2.lineTo(Math.cos(a + largura) * comp, Math.sin(a + largura) * comp);
+        c2.lineTo(Math.cos(a + largura * 0.3) * meiaG * 0.2, Math.sin(a + largura * 0.3) * meiaG * 0.2);
+        c2.closePath();
+        c2.fill();
+      }
+      c2.restore();
     }
     if (k > 0) {
       const centro = pontoNaTela(escrita.caixa.x + escrita.caixa.width / 2, escrita.caixa.y + escrita.caixa.height / 2) || { x: w / 2, y: h / 2 };

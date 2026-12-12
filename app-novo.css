@@ -662,7 +662,6 @@ body.app-novo.vendo-config #view-perfil .config-entrando { animation: configEntr
 @keyframes configEntra { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
 body[data-vista="view-licao"] .montanhas-de-neve, body[data-vista="view-perfis"] .montanhas-de-neve, body[data-vista="view-cenaculo"] .montanhas-de-neve, body[data-vista="view-ia"] .montanhas-de-neve, body[data-vista="view-auth"] .montanhas-de-neve { display: none !important; }
-body.app-novo.no-app .montanhas-de-neve { margin-bottom: 70px; }
 
 body.economia-de-dados video { display: none !important; }
 .config-versao { flex: none; color: #f6dc8a; font-weight: 900; }
@@ -761,3 +760,25 @@ body.app-novo[data-tema="liturgico"][data-cor-liturgica="roxo"] .ph-emblema { ba
 body.app-novo[data-tema="liturgico"][data-cor-liturgica="roxo"] .ph-fundo-cor { background: radial-gradient(ellipse 50% 85% at 50% 30%, rgba(139, 92, 246, 0.5), transparent 70%), radial-gradient(ellipse 90% 60% at 50% 0%, #2a1458, #0a0e22 75%); }
 body.app-novo[data-tema="liturgico"][data-cor-liturgica="roxo"] .config-item.ativo { background: rgba(139, 92, 246, 0.2); }
 body.app-novo[data-tema="liturgico"][data-cor-liturgica="roxo"] :is(.vit-poster, .vit-cartao):hover { outline-color: var(--roxo); }
+
+body.natal .navbar::after, body.natal .navbar::before { display: none !important; }
+.pisca-pisca { position: absolute; left: 0; right: 0; bottom: -22px; height: 26px; pointer-events: none; z-index: 2; }
+.pisca-fio { position: absolute; left: 0; top: 0; width: 100%; height: 14px; overflow: visible; }
+.pisca-pisca i { position: absolute; top: 6px; width: 9px; height: 13px; margin-left: -4.5px; border-radius: 50% 50% 46% 46% / 40% 40% 60% 60%; background: radial-gradient(circle at 40% 35%, #fff 0, color-mix(in srgb, var(--c) 55%, #fff) 22%, var(--c) 60%, color-mix(in srgb, var(--c) 60%, #000) 100%); box-shadow: 0 0 8px 2px color-mix(in srgb, var(--c) 75%, transparent), 0 0 18px 4px color-mix(in srgb, var(--c) 35%, transparent); transform: rotate(var(--r)); transform-origin: 50% -4px; animation: lampadaPisca 1.8s ease-in-out infinite, lampadaCor 9s linear infinite; animation-delay: var(--d), calc(var(--d) * -3); }
+.pisca-pisca i::before { content: ''; position: absolute; left: 1.5px; top: -4px; width: 6px; height: 5px; border-radius: 1.5px; background: linear-gradient(#3b4a3f, #1d2a21); }
+@keyframes lampadaPisca { 0%, 100% { opacity: 1; } 45% { opacity: 1; } 55% { opacity: 0.28; } 85% { opacity: 0.28; } }
+@keyframes lampadaCor { from { filter: hue-rotate(0deg) saturate(1.2); } to { filter: hue-rotate(360deg) saturate(1.2); } }
+.montanhas-de-neve { position: relative; }
+body.natal .montanhas-de-neve { height: auto !important; background: none !important; margin-top: 30px; margin-bottom: 0; line-height: 0; }
+.montanhas-svg { display: block; width: 100%; height: 130px; }
+.bola-arvore { fill: var(--c); filter: drop-shadow(0 0 3px var(--c)); animation: bolaArvorePisca 1.6s ease-in-out infinite; animation-delay: var(--d); }
+@keyframes bolaArvorePisca { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+.estrela-arvore { filter: drop-shadow(0 0 4px #ffd36b); animation: estrelaArvore 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes estrelaArvore { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+@media (prefers-reduced-motion: reduce) { .pisca-pisca i, .bola-arvore, .estrela-arvore { animation: none; } }
+@media (max-width: 760px) { .montanhas-svg { height: 90px; } .pisca-pisca i { width: 7px; height: 10px; margin-left: -3.5px; } }
+
+body.natal .montanhas-de-neve { background: linear-gradient(#dfe7f8, #dfe7f8) bottom / 100% var(--sobra-neve, 0px) no-repeat !important; }
+
+.arvore-neve { position: absolute; bottom: calc(var(--sobra-neve, 0px) + 26px); width: calc(46px * var(--t, 1)); height: calc(69px * var(--t, 1)); margin-left: calc(-23px * var(--t, 1)); overflow: visible; filter: drop-shadow(0 4px 4px rgba(10, 20, 50, 0.35)); }
+@media (max-width: 760px) { .arvore-neve { bottom: calc(var(--sobra-neve, 0px) + 16px); width: calc(32px * var(--t, 1)); height: calc(48px * var(--t, 1)); margin-left: calc(-16px * var(--t, 1)); } }

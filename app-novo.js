@@ -1003,6 +1003,7 @@ function vestirPaginaAtual() {
 }
 
 function iniciarPartesNovasDo141() {
+  setTimeout(iniciarPartesDo144, 0);
   iniciarAdventoRoxo();
   iniciarPartesDo142();
   aplicarNeveDoSite();
@@ -1421,4 +1422,68 @@ async function lerTemaAdventoDaEquipe() {
 function iniciarAdventoRoxo() {
   if (typeof MutationObserver !== 'undefined') new MutationObserver(() => { if (document.body.dataset.vista === 'view-advento') setTimeout(atualizarBotaoDoAdventoRoxo, 450); }).observe(document.body, { attributes: true, attributeFilter: ['data-vista'] });
   setTimeout(lerTemaAdventoDaEquipe, 1500);
+}
+
+const CORES_DO_PISCA = ['#ff4d5e', '#ffd36b', '#4ee38a', '#5fb6ff', '#ff8ae0', '#ffa94d'];
+
+function montarPiscaPisca() {
+  const barra = document.getElementById('navbar');
+  if (!barra) return;
+  let pisca = document.getElementById('pisca-pisca');
+  if (!document.body.classList.contains('natal')) { if (pisca) pisca.remove(); return; }
+  const largura = Math.max(320, barra.getBoundingClientRect().width || window.innerWidth);
+  const total = Math.max(8, Math.round(largura / 46));
+  if (pisca && Number(pisca.dataset.total) === total) return;
+  if (!pisca) {
+    pisca = document.createElement('div');
+    pisca.id = 'pisca-pisca';
+    pisca.className = 'pisca-pisca';
+    pisca.setAttribute('aria-hidden', 'true');
+    barra.appendChild(pisca);
+  }
+  pisca.dataset.total = String(total);
+  const passo = 100 / total;
+  let fio = '';
+  let lampadas = '';
+  for (let i = 0; i < total; i += 1) {
+    const x0 = i * passo;
+    const x1 = x0 + passo;
+    fio += `${i === 0 ? `M${x0} 2` : ''} Q${(x0 + x1) / 2} 12 ${x1} 2`;
+    const x = x0 + passo / 2;
+    const cor = CORES_DO_PISCA[i % CORES_DO_PISCA.length];
+    const atraso = ((i % 2) * 0.8 + (i % 3) * 0.37).toFixed(2);
+    const giro = (i * 47) % 360;
+    lampadas += `<i style="left:${x.toFixed(3)}%;--c:${cor};--d:${atraso}s;--g:${giro}deg;--r:${(i % 2 ? 6 : -6)}deg"></i>`;
+  }
+  pisca.innerHTML = `<svg class="pisca-fio" viewBox="0 0 100 14" preserveAspectRatio="none"><path d="${fio}" fill="none" stroke="#1d3324" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg>${lampadas}`;
+}
+
+const ARVORES_DA_MONTANHA = [[8, 1], [13.5, 0.75], [44, 0.9], [71, 1.1], [76.5, 0.8], [91, 0.95]];
+
+function htmlDaArvore(k) {
+  const bolas = [[20, 18], [13, 29], [27, 28], [17, 39], [29, 41], [10, 44], [22, 47]].map(([x, y], j) => `<circle class="bola-arvore" cx="${x}" cy="${y}" r="2.1" style="--c:${CORES_DO_PISCA[(j + k) % CORES_DO_PISCA.length]};--d:${((j * 0.29 + k * 0.21) % 1.6).toFixed(2)}s"/>`).join('');
+  return `<svg class="arvore-neve" viewBox="0 0 40 60" style="left:${ARVORES_DA_MONTANHA[k][0]}%;--t:${ARVORES_DA_MONTANHA[k][1]}" aria-hidden="true"><rect x="17" y="50" width="6" height="9" rx="1" fill="#5a3a22"/><path d="M20 8 L34 30 H28 L37 50 H3 L12 30 H6 Z" fill="#23663f"/><path d="M20 8 L27 19 Q20 22 13 19 Z M10 31 Q20 35 30 31 L28 30 H12 Z M5 50 Q20 54 35 50 L34 48 H6 Z" fill="#fbfdff"/><path class="estrela-arvore" d="M20 1 l1.7 3.7 4 .4 -3 2.7 .9 3.9 -3.6 -2.1 -3.6 2.1 .9 -3.9 -3 -2.7 4 -.4z" fill="#ffd36b"/>${bolas}</svg>`;
+}
+
+function htmlDasMontanhas() {
+  const arvores = ARVORES_DA_MONTANHA.map((_, k) => htmlDaArvore(k)).join('');
+  return `<svg class="montanhas-svg" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="neve-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d4def4"/></linearGradient><linearGradient id="neve-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8eefb"/><stop offset="1" stop-color="#a9b9de"/></linearGradient></defs><path d="M0 120V58l90-30 80 22 110-36 120 32 90-20 140 34 120-40 110 30 120-26 110 28 110-20v86z" fill="url(#neve-b)" opacity=".8"/><path d="M0 120V84c60-14 120-18 190-8s130 12 200-2 140-16 210-2 130 14 200 2 140-14 210-2 120 10 190 4v44z" fill="url(#neve-a)"/></svg>${arvores}`;
+}
+
+function montarMontanhasNoFim() {
+  const caixa = document.getElementById('montanhas-de-neve');
+  if (!caixa) return;
+  if (!caixa.dataset.svg) { caixa.dataset.svg = '1'; caixa.innerHTML = htmlDasMontanhas(); }
+  const sobra = parseFloat(getComputedStyle(document.body).paddingBottom) || 0;
+  caixa.style.marginBottom = sobra ? `${-sobra}px` : '';
+  caixa.style.paddingBottom = sobra ? `${sobra}px` : '';
+  caixa.style.setProperty('--sobra-neve', `${sobra + 2}px`);
+}
+
+let relogioDoPisca = null;
+function iniciarPartesDo144() {
+  montarPiscaPisca();
+  montarMontanhasNoFim();
+  window.addEventListener('resize', () => { clearTimeout(relogioDoPisca); relogioDoPisca = setTimeout(() => { montarPiscaPisca(); montarMontanhasNoFim(); }, 200); });
+  setTimeout(montarMontanhasNoFim, 1500);
 }
