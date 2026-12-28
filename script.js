@@ -4686,6 +4686,8 @@ function showDetail(id) {
           if (luminaInput) {
             luminaInput.value = tr('Me conte sobre {nome}.', { nome: textoDoSanto(santo).nome });
             luminaInput.focus();
+            const enviar = document.getElementById('lumina-enviar');
+            if (enviar && !enviar.disabled) enviar.click();
           }
         }, 300);
       });

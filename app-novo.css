@@ -782,3 +782,6 @@ body.natal .montanhas-de-neve { background: linear-gradient(#dfe7f8, #dfe7f8) bo
 
 .arvore-neve { position: absolute; bottom: calc(var(--sobra-neve, 0px) + 26px); width: calc(46px * var(--t, 1)); height: calc(69px * var(--t, 1)); margin-left: calc(-23px * var(--t, 1)); overflow: visible; filter: drop-shadow(0 4px 4px rgba(10, 20, 50, 0.35)); }
 @media (max-width: 760px) { .arvore-neve { bottom: calc(var(--sobra-neve, 0px) + 16px); width: calc(32px * var(--t, 1)); height: calc(48px * var(--t, 1)); margin-left: calc(-16px * var(--t, 1)); } }
+body.app-novo #view-jogos.jogando > .pagina-heroi, body.app-novo #view-jogos.jogando > .pagina-fileiras { display: none !important; }
+body.app-novo.santo-novo #view-detail .bio-article > .btn-ask-ai { margin: 0 0 12px; }
+.bio-article > .btn-ask-ai { margin: 6px 8px 6px 0; }

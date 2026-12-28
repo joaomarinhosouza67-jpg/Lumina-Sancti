@@ -1082,6 +1082,16 @@ function colocarFileirasNaPagina(id) {
   if (lugar.dataset.html !== html) { lugar.innerHTML = html; lugar.dataset.html = html; }
 }
 
+function marcarJogoAberto() {
+  const tela = document.getElementById('view-jogos');
+  const lugar = document.getElementById('jogos-container');
+  if (!tela || !lugar) return;
+  const aberto = lugar.childElementCount > 0 && !lugar.querySelector('.jogos-grade');
+  if (aberto === tela.classList.contains('jogando')) return;
+  tela.classList.toggle('jogando', aberto);
+  if (aberto) window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
 function colocarFileirasNaPaginaAtual() {
   const vista = document.body.dataset.vista || '';
   if (vista !== 'view-jogos' && vista !== 'view-trilhas') return;
@@ -1090,6 +1100,9 @@ function colocarFileirasNaPaginaAtual() {
 }
 
 function iniciarFileirasDasPaginas() {
+  const jogos = document.getElementById('jogos-container');
+  if (jogos && typeof MutationObserver !== 'undefined') new MutationObserver(marcarJogoAberto).observe(jogos, { childList: true });
+  marcarJogoAberto();
   if (typeof MutationObserver !== 'undefined') new MutationObserver(colocarFileirasNaPaginaAtual).observe(document.body, { attributes: true, attributeFilter: ['data-vista'] });
   colocarFileirasNaPaginaAtual();
 }
