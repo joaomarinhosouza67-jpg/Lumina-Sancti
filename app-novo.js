@@ -901,6 +901,8 @@ function iniciarPartesNovasDo140() {
   if (epocaDeNatal() && preferenciaLigada('lumina-sancti-sem-enfeites-natal')) document.body.classList.add('natal');
   if (typeof iconeCoracao === 'function') {
     iconeCoracao = function (preenchido) { return preenchido ? MARCADOR_CHEIO : MARCADOR_VAZIO; };
+    document.querySelectorAll('.btn-favorito').forEach((b) => { b.innerHTML = iconeCoracao(b.classList.contains('favorito-ativo')); });
+    document.querySelectorAll('[data-filter="favoritos"] > svg').forEach((svg) => { svg.outerHTML = MARCADOR_VAZIO.replace('<svg ', '<svg class="icone" '); });
   }
   if (typeof showDetail === 'function' && !showDetail.doApp140) {
     const original = showDetail;
