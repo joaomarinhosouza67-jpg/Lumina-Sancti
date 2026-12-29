@@ -50,7 +50,7 @@ function desenharEscolhaParaDormir() {
   const lugar = document.getElementById('dormir-conteudo');
   if (!lugar) return;
   const santos = santosParaDormir();
-  const foto = (santo) => (typeof enderecoDaFotoDoSanto === 'function' ? enderecoDaFotoDoSanto(santo.id) : '');
+  const foto = (santo) => (typeof fotoGuardadaDoSanto === 'function' ? fotoGuardadaDoSanto(santo.id) : typeof enderecoDaFotoDoSanto === 'function' ? enderecoDaFotoDoSanto(santo.id) : '');
   lugar.className = 'dormir-tela escolha';
   lugar.innerHTML = `${ceuDoDormir()}
     <div class="dormir-miolo">
@@ -122,7 +122,7 @@ function desenharHistoriaParaDormir() {
   const lugar = document.getElementById('dormir-conteudo');
   if (!lugar || !estadoDoDormir.santo) return;
   const santo = estadoDoDormir.santo;
-  const foto = typeof enderecoDaFotoDoSanto === 'function' ? enderecoDaFotoDoSanto(santo.id) : '';
+  const foto = typeof fotoGuardadaDoSanto === 'function' ? fotoGuardadaDoSanto(santo.id) : typeof enderecoDaFotoDoSanto === 'function' ? enderecoDaFotoDoSanto(santo.id) : '';
   lugar.className = 'dormir-tela contando';
   lugar.innerHTML = `${ceuDoDormir()}
     <div class="dormir-escuro" aria-hidden="true"></div>

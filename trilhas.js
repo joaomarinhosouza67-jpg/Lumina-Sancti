@@ -1871,6 +1871,7 @@ function renderizarTrilhas() {
   lista.querySelectorAll('.no-bau[data-bau-licao]').forEach((botao) => {
     botao.addEventListener('click', () => { if (typeof tocarNoBauDaTrilha === 'function') tocarNoBauDaTrilha(botao); });
   });
+  if (typeof desenharBausEsperando === 'function') desenharBausEsperando(trilhas, estado);
   if (typeof carregarBausDaTrilha === 'function') carregarBausDaTrilha();
   lista.querySelectorAll('.trilha-abrir').forEach((botao) => {
     botao.addEventListener('click', () => {

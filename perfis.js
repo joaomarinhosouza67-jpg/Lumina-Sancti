@@ -537,12 +537,28 @@ async function carregarContaEspecial() {
   }
 }
 
+let vigiaDosPerfis = null;
+
+function esperarAte(promessa, prazo) {
+  return Promise.race([promessa, new Promise((pronto) => setTimeout(pronto, prazo))]);
+}
+
+function mostrarCarregandoOsPerfis(grade) {
+  grade.innerHTML = '<p class="perfis-carregando">Carregando perfis...</p>';
+  clearTimeout(vigiaDosPerfis);
+  vigiaDosPerfis = setTimeout(() => {
+    if (!grade.querySelector('.perfis-carregando')) return;
+    grade.innerHTML = '<div class="perfis-demora"><p>Está demorando mais que o normal.</p><button type="button" class="perfis-gerenciar">Tentar de novo</button></div>';
+    grade.querySelector('button').addEventListener('click', () => location.reload());
+  }, 12000);
+}
+
 async function carregarMembrosDaConta() {
   const assinatura = typeof carregarAssinaturaSemFalhar === 'function' ? carregarAssinaturaSemFalhar() : null;
   const { data, error } = await supabaseCliente.rpc('list_profiles');
   if (error) throw error;
   membrosDaConta = (data || []).map(membroDoPerfil);
-  await Promise.all([anexarFotos(membrosDaConta), assinatura, carregarContaEspecial()]);
+  await esperarAte(Promise.all([anexarFotos(membrosDaConta), assinatura, carregarContaEspecial()]), 7000);
   return membrosDaConta;
 }
 
@@ -585,7 +601,7 @@ async function renderizarSelecaoDePerfis(jaCarregados) {
   if (titulo) titulo.textContent = perfisEmModoEdicao ? 'Gerencie os perfis' : 'Quem vai aprender agora?';
   grade.classList.toggle('editando', perfisEmModoEdicao);
 
-  if (!jaCarregados) grade.innerHTML = '<p class="perfis-carregando">Carregando perfis...</p>';
+  if (!jaCarregados) mostrarCarregandoOsPerfis(grade);
   try {
     if (!jaCarregados) await carregarMembrosDaConta();
   } catch (e) {
@@ -772,7 +788,7 @@ function abrirPerfisJaNaEntrada() {
   const titulo = tela.querySelector('.perfis-titulo');
   if (titulo) titulo.textContent = 'Quem vai aprender agora?';
   const grade = document.getElementById('perfis-grade');
-  if (grade) grade.innerHTML = '<p class="perfis-carregando">Carregando perfis...</p>';
+  if (grade) mostrarCarregandoOsPerfis(grade);
   const gerenciar = document.getElementById('perfis-gerenciar');
   if (gerenciar) gerenciar.style.display = 'none';
 }

@@ -1,4 +1,4 @@
-const CACHE_NOME = 'lumina-sancti-1.40.7';
+const CACHE_NOME = 'lumina-sancti-1.40.8';
 const CACHE_DO_WIDGET = 'lumina-widget';
 const ETIQUETA_DO_WIDGET = 'lumina-dia';
 const ARQUIVOS_ESSENCIAIS = [
@@ -36,6 +36,11 @@ const ARQUIVOS_ESSENCIAIS = [
   './fim-da-missao.js',
   './pedidos.js',
   './baus.js',
+  './baus/madeira.webp',
+  './baus/prata.webp',
+  './baus/ouro.webp',
+  './baus/safira.webp',
+  './baus/ametista.webp',
   './ligas.js',
   './advento-dados.js',
   './advento.js',

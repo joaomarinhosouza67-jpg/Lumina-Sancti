@@ -154,7 +154,7 @@ async function mostrarListaDoSuporte() {
     <div class="suporte-vazio">
       <span class="suporte-vazio-icone">${iconeDoSuporte('conversa')}</span>
       <p>${tr('Você ainda não mandou nenhuma mensagem.')}</p>
-      <p class="suporte-vazio-sub">${tr('Toque em "Nova conversa" para escrever para a equipe. Você pode abrir uma conversa para cada assunto.')}</p>
+      <p class="suporte-vazio-sub">${tr('Toque em "Nova conversa". A Lumina responde na hora e, se precisar, você chama a equipe.')}</p>
     </div>`}
     <p class="suporte-email">${tr('Prefere e-mail?')} <a href="mailto:suporte@luminasancti.com">suporte@luminasancti.com</a></p>`;
   lugar.querySelector('#suporte-nova').addEventListener('click', mostrarNovaConversaDoSuporte);
@@ -181,7 +181,8 @@ function mostrarNovaConversaDoSuporte() {
       <label class="suporte-rotulo" for="suporte-texto">${tr('Sua mensagem')}</label>
       <textarea id="suporte-texto" class="suporte-campo" maxlength="2000" rows="5" placeholder="${escaparDoSuporte(tr('Conte com detalhes o que aconteceu. Se for um erro, diga em que tela você estava.'))}"></textarea>
       <small class="suporte-contador" id="suporte-contador">0 / 2000</small>
-      <button type="button" class="licao-botao" id="suporte-enviar-nova" disabled>${iconeDoSuporte('enviar')}<span>${tr('Enviar para a equipe')}</span></button>
+      <p class="suporte-ia-aviso" id="suporte-ia-aviso">${iconeDoSuporte('estrela')}<span>${tr('A Lumina responde na hora. Se precisar, você chama a equipe.')}</span></p>
+      <button type="button" class="licao-botao" id="suporte-enviar-nova" disabled>${iconeDoSuporte('enviar')}<span>${tr('Enviar')}</span></button>
       <p class="suporte-aviso" id="suporte-aviso" aria-live="polite"></p>
     </div>`;
   const texto = lugar.querySelector('#suporte-texto');
@@ -201,7 +202,9 @@ function mostrarNovaConversaDoSuporte() {
       });
       atualizar();
       const rotulo = enviar.querySelector('span');
-      if (rotulo) rotulo.textContent = tr(TEMAS_SEM_ATENDIMENTO.includes(temaEscolhidoNoSuporte) ? 'Enviar para a equipe' : 'Enviar');
+      const soEquipe = TEMAS_SEM_ATENDIMENTO.includes(temaEscolhidoNoSuporte);
+      if (rotulo) rotulo.textContent = tr(soEquipe ? 'Enviar para a equipe' : 'Enviar');
+      lugar.querySelector('#suporte-ia-aviso').hidden = soEquipe;
       if (!texto.value) texto.focus();
     });
   });

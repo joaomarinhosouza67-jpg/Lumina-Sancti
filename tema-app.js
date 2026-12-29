@@ -7,7 +7,8 @@ const TEXTOS_DO_TEMA = {
     terco: 'Terço', oracoes: 'Orações', novenas: 'Novenas', leitura: 'Evangelho', exame: 'Exame', pedidos: 'Pedidos', intencoes: 'Intenções', dormir: 'Para dormir', tercoLongo: 'Santo Terço', exameLongo: 'Exame de consciência',
     cenaculos: 'Cenáculos', comunidade: 'Comunidade', conta: 'Minha conta', perfis: 'Trocar de perfil', plano: 'Meu plano', config: 'Configurações', clara: 'Aparência clara', modoTv: 'Modo TV', descobrir: 'Descobrir',
     santos: 'Todos os santos', salvos: 'Salvos', padroeiro: 'Meu padroeiro', cursos: 'Cursos', ligas: 'Ligas', advento: 'Advento', quiz: 'Quiz dos Santos', ajuda: 'Ajuda', suporte: 'Fale com a equipe', sobre: 'Sobre o Lumina Sancti',
-    instalar: 'Instalar o aplicativo', sairTv: 'Sair do modo TV', pesquisar: 'Pesquisar', entrar: 'Entrar'
+    instalar: 'Instalar o aplicativo', sairTv: 'Sair do modo TV', pesquisar: 'Pesquisar', entrar: 'Entrar',
+    santosAba: 'Santos', verTodos: 'Ver todos', verTodosN: 'Ver todos os {n} santos', frase: 'Frase do dia', planos: 'Planos', modoAjuda: 'Modo ajuda', feliNatal: 'Feliz Natal', natalAte: 'O Natal continua até o dia 6 de janeiro.', rezarFamilia: 'Rezar em família', proximo: 'Próximo', sair: 'Sair', comecar: 'Entendi', anterior: 'Voltar', avancar: 'Avançar', ligasTitulo: 'Ligas', seuRank: 'Seu rank', verRank: 'Ver em 3D', todasLigas: 'Todas as ligas', aPartir: 'a partir de {n} de Fé', comoSubir: 'Como subir', comoSubirTexto: 'Cada missão das trilhas dá Fé. Quanto mais Fé, mais alto o seu rank.', fazerMissao: 'Fazer uma missão', conquistada: 'Conquistada', bloqueada: 'Ainda falta', grupoOracao: 'Oração', grupoMais: 'Mais'
   },
   en: {
     hoje: 'Today', trilhas: 'Paths', rezar: 'Pray', jogar: 'Play', juntos: 'Together', lumina: 'Lumina', voce: 'You', bomDia: 'Good morning', boaTarde: 'Good afternoon', boaNoite: 'Good evening', visitante: 'pilgrim',
@@ -17,7 +18,8 @@ const TEXTOS_DO_TEMA = {
     terco: 'Rosary', oracoes: 'Prayers', novenas: 'Novenas', leitura: 'Gospel', exame: 'Examen', pedidos: 'Requests', intencoes: 'Intentions', dormir: 'Bedtime', tercoLongo: 'Holy Rosary', exameLongo: 'Examination of conscience',
     cenaculos: 'Cenacles', comunidade: 'Community', conta: 'My account', perfis: 'Switch profile', plano: 'My plan', config: 'Settings', clara: 'Light appearance', modoTv: 'TV mode', descobrir: 'Discover',
     santos: 'All saints', salvos: 'Saved', padroeiro: 'My patron', cursos: 'Courses', ligas: 'Leagues', advento: 'Advent', quiz: 'Saints quiz', ajuda: 'Help', suporte: 'Contact the team', sobre: 'About Lumina Sancti',
-    instalar: 'Install the app', sairTv: 'Leave TV mode', pesquisar: 'Search', entrar: 'Sign in'
+    instalar: 'Install the app', sairTv: 'Leave TV mode', pesquisar: 'Search', entrar: 'Sign in',
+    santosAba: 'Saints', verTodos: 'See all', verTodosN: 'See all {n} saints', frase: 'Quote of the day', planos: 'Plans', modoAjuda: 'Help mode', feliNatal: 'Merry Christmas', natalAte: 'Christmas goes on until January 6.', rezarFamilia: 'Pray as a family', proximo: 'Next', sair: 'Close', comecar: 'Got it', anterior: 'Back', avancar: 'Forward', ligasTitulo: 'Leagues', seuRank: 'Your rank', verRank: 'See in 3D', todasLigas: 'All leagues', aPartir: 'from {n} Faith', comoSubir: 'How to climb', comoSubirTexto: 'Every path mission gives Faith. The more Faith, the higher your rank.', fazerMissao: 'Do a mission', conquistada: 'Earned', bloqueada: 'Not yet', grupoOracao: 'Prayer', grupoMais: 'More'
   },
   es: {
     hoje: 'Hoy', trilhas: 'Rutas', rezar: 'Rezar', jogar: 'Jugar', juntos: 'Juntos', lumina: 'Lumina', voce: 'Tú', bomDia: 'Buenos días', boaTarde: 'Buenas tardes', boaNoite: 'Buenas noches', visitante: 'peregrino',
@@ -27,7 +29,8 @@ const TEXTOS_DO_TEMA = {
     terco: 'Rosario', oracoes: 'Oraciones', novenas: 'Novenas', leitura: 'Evangelio', exame: 'Examen', pedidos: 'Peticiones', intencoes: 'Intenciones', dormir: 'Para dormir', tercoLongo: 'Santo Rosario', exameLongo: 'Examen de conciencia',
     cenaculos: 'Cenáculos', comunidade: 'Comunidad', conta: 'Mi cuenta', perfis: 'Cambiar de perfil', plano: 'Mi plan', config: 'Ajustes', clara: 'Apariencia clara', modoTv: 'Modo TV', descobrir: 'Descubrir',
     santos: 'Todos los santos', salvos: 'Guardados', padroeiro: 'Mi patrono', cursos: 'Cursos', ligas: 'Ligas', advento: 'Adviento', quiz: 'Quiz de los santos', ajuda: 'Ayuda', suporte: 'Habla con el equipo', sobre: 'Sobre Lumina Sancti',
-    instalar: 'Instalar la aplicación', sairTv: 'Salir del modo TV', pesquisar: 'Buscar', entrar: 'Entrar'
+    instalar: 'Instalar la aplicación', sairTv: 'Salir del modo TV', pesquisar: 'Buscar', entrar: 'Entrar',
+    santosAba: 'Santos', verTodos: 'Ver todos', verTodosN: 'Ver los {n} santos', frase: 'Frase del día', planos: 'Planes', modoAjuda: 'Modo ayuda', feliNatal: 'Feliz Navidad', natalAte: 'La Navidad sigue hasta el 6 de enero.', rezarFamilia: 'Rezar en familia', proximo: 'Siguiente', sair: 'Salir', comecar: 'Entendido', anterior: 'Atrás', avancar: 'Avanzar', ligasTitulo: 'Ligas', seuRank: 'Tu rango', verRank: 'Ver en 3D', todasLigas: 'Todas las ligas', aPartir: 'desde {n} de Fe', comoSubir: 'Cómo subir', comoSubirTexto: 'Cada misión de las rutas da Fe. Cuanta más Fe, más alto tu rango.', fazerMissao: 'Hacer una misión', conquistada: 'Conseguida', bloqueada: 'Falta', grupoOracao: 'Oración', grupoMais: 'Más'
   }
 };
 
@@ -59,6 +62,8 @@ const ICONES_DO_TEMA = {
   tv: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="m8 2 4 4 4-4"/>',
   baixar: '<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/>',
   calendario: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  santos: '<ellipse cx="12" cy="4" rx="5" ry="1.8"/><circle cx="12" cy="11.5" r="3.5"/><path d="M5 22a7 7 0 0 1 14 0"/>',
+  boia: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m5.6 5.6 3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/>',
   taca: '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4a4 4 0 0 0 4 4M16 6h4a4 4 0 0 1-4 4M12 13v4M8 21h8M10 17h4v4h-4z"/>'
 };
 
@@ -244,7 +249,8 @@ function cartaoDeNatal() {
   const mes = hoje.getMonth() + 1;
   const dia = hoje.getDate();
   if (!(mes === 12 && dia >= 25) && !(mes === 1 && dia <= 6)) return '';
-  return `<section class="tema-cartao tema-natal"><b>${escDoTema(txtDoTema('natal'))}</b>${escDoTema(txtDoTema('natalTexto'))}</section>`;
+  const foto = typeof fotoGuardadaDoSanto === 'function' ? fotoGuardadaDoSanto('sagrada-familia', true) : '';
+  return `<section class="tema-natalzao">${foto ? `<img src="${escDoTema(foto)}" alt="" loading="lazy">` : ''}<span class="neve-topo" aria-hidden="true"></span><div><small>${escDoTema(txtDoTema('natal'))}</small><b>${escDoTema(txtDoTema('feliNatal'))}</b><p>${escDoTema(txtDoTema('natalTexto'))} ${escDoTema(txtDoTema('natalAte'))}</p><button type="button" class="tema-botao" data-tema="view:view-tema-rezar">${escDoTema(txtDoTema('rezarFamilia'))}</button></div></section>`;
 }
 
 function avatarDoTema(classe) {
@@ -266,6 +272,76 @@ function cabecalhoDeHoje() {
     <button type="button" class="tema-voce" data-tema="view:view-tema-voce" aria-label="${escDoTema(txtDoTema('voce'))}">${avatarDoTema()}</button></header>`;
 }
 
+const PASSOS_DA_AJUDA = {
+  pt: [['view-home', 'Hoje', 'O seu dia: o santo, a frase, o que rezar e de onde continuar.'], ['nav:trilhas', 'Trilhas', 'Aprenda a vida dos santos em missões curtas, ganhe Fé, medalhas e baús.'], ['view:view-tema-rezar', 'Rezar', 'Terço, orações, novenas, Evangelho, exame e diário.'], ['nav:jogos', 'Jogar', 'Xadrez e damas contra a Lumina e joguinhos para a família.'], ['nav:cenaculos', 'Juntos', 'Cenáculos para conversar e a Comunidade para comemorar juntos.'], ['view:view-ia', 'Lumina', 'Pergunte à Lumina o que quiser sobre os santos e a fé.'], ['view:view-tema-voce', 'Você', 'Sua conta, perfis, configurações, ajuda e a equipe.']],
+  en: [['view-home', 'Today', 'Your day: the saint, the quote, what to pray and where to continue.'], ['nav:trilhas', 'Paths', 'Learn the saints in short missions and earn Faith, medals and chests.'], ['view:view-tema-rezar', 'Pray', 'Rosary, prayers, novenas, Gospel, examen and journal.'], ['nav:jogos', 'Play', 'Chess and checkers against Lumina and games for the family.'], ['nav:cenaculos', 'Together', 'Cenacles to chat and the Community to celebrate together.'], ['view:view-ia', 'Lumina', 'Ask Lumina anything about the saints and the faith.'], ['view:view-tema-voce', 'You', 'Your account, profiles, settings, help and the team.']],
+  es: [['view-home', 'Hoy', 'Tu día: el santo, la frase, qué rezar y dónde seguir.'], ['nav:trilhas', 'Rutas', 'Aprende la vida de los santos en misiones cortas y gana Fe, medallas y cofres.'], ['view:view-tema-rezar', 'Rezar', 'Rosario, oraciones, novenas, Evangelio, examen y diario.'], ['nav:jogos', 'Jugar', 'Ajedrez y damas contra Lumina y juegos para la familia.'], ['nav:cenaculos', 'Juntos', 'Cenáculos para conversar y la Comunidad para celebrar juntos.'], ['view:view-ia', 'Lumina', 'Pregunta a Lumina lo que quieras sobre los santos y la fe.'], ['view:view-tema-voce', 'Tú', 'Tu cuenta, perfiles, ajustes, ayuda y el equipo.']]
+};
+
+function alvoDaAjuda(acao) {
+  const candidatos = Array.from(document.querySelectorAll(`#tema-abas [data-tema="${acao}"], #tema-lumina[data-tema="${acao}"], .tema-tela [data-tema="${acao}"]`));
+  return candidatos.find((e) => e.getClientRects().length > 0) || null;
+}
+
+function mostrarPassoDaAjuda(n) {
+  document.querySelectorAll('.tema-ajuda').forEach((e) => e.remove());
+  const idioma = (typeof idiomaAtual !== 'undefined' && PASSOS_DA_AJUDA[idiomaAtual]) ? idiomaAtual : 'pt';
+  const passos = PASSOS_DA_AJUDA[idioma].filter((p) => alvoDaAjuda(p[0]));
+  if (n >= passos.length || n < 0) return;
+  const [acao, titulo, texto] = passos[n];
+  const r = alvoDaAjuda(acao).getBoundingClientRect();
+  const caixa = document.createElement('div');
+  caixa.className = 'tema-ajuda';
+  caixa.setAttribute('role', 'dialog');
+  caixa.setAttribute('aria-modal', 'true');
+  const ultimo = n === passos.length - 1;
+  caixa.innerHTML = `<i class="foco" style="left:${r.left - 6}px;top:${r.top - 6}px;width:${r.width + 12}px;height:${r.height + 12}px"></i><div class="balao"><small>${n + 1} / ${passos.length}</small><b>${escDoTema(titulo)}</b><p>${escDoTema(texto)}</p><span><button type="button" data-ajuda="fim">${escDoTema(txtDoTema('sair'))}</button><button type="button" class="tema-botao" data-ajuda="${ultimo ? 'fim' : n + 1}">${escDoTema(txtDoTema(ultimo ? 'comecar' : 'proximo'))}</button></span></div>`;
+  document.body.appendChild(caixa);
+  const balao = caixa.querySelector('.balao');
+  const altura = balao.offsetHeight;
+  const largura = balao.offsetWidth;
+  const aoLado = window.innerWidth >= 1000 && r.right < 300;
+  const esquerda = aoLado ? r.right + 20 : Math.min(window.innerWidth - largura - 14, Math.max(14, r.left + r.width / 2 - largura / 2));
+  const topo = aoLado ? Math.min(window.innerHeight - altura - 14, Math.max(14, r.top - 20)) : (r.top > window.innerHeight / 2 ? r.top - altura - 18 : r.bottom + 18);
+  balao.style.left = `${esquerda}px`;
+  balao.style.top = `${topo}px`;
+}
+
+function abrirModoAjuda() {
+  mudarDeView('view-home');
+  window.scrollTo(0, 0);
+  setTimeout(() => mostrarPassoDaAjuda(0), 500);
+}
+
+function rolavelDoTema(html) {
+  return `<div class="tema-rola"><button type="button" class="tema-seta esq" data-tema="rolar:-1" aria-label="${escDoTema(txtDoTema('anterior'))}">${svgDoTema('seta')}</button>${html}<button type="button" class="tema-seta dir" data-tema="rolar:1" aria-label="${escDoTema(txtDoTema('avancar'))}">${svgDoTema('seta')}</button></div>`;
+}
+
+function santosComFoto() {
+  if (typeof santosData === 'undefined') return [];
+  return santosData.filter((s) => typeof fotoGuardadaDoSanto === 'function' && fotoGuardadaDoSanto(s.id, true));
+}
+
+function santosDeHoje() {
+  const lista = santosComFoto();
+  if (!lista.length) return '';
+  const hoje = new Date();
+  const dia = Math.floor((hoje - new Date(hoje.getFullYear(), 0, 0)) / 86400000);
+  const escolhidos = Array.from({ length: Math.min(12, lista.length) }, (_, i) => lista[(dia * 12 + i) % lista.length].id);
+  const total = typeof santosData !== 'undefined' ? santosData.length : lista.length;
+  return `<div class="tema-titulo-linha"><h2 class="tema-titulo">${escDoTema(txtDoTema('santosAba'))}</h2><button type="button" data-tema="catalogo">${escDoTema(txtDoTema('verTodos'))}</button></div>
+  ${rolavelDoTema(`<div class="tema-trilho santos">${escolhidos.map((id) => `<button type="button" class="tema-santo" data-tema="santo:${escDoTema(id)}">${fotoDoTema(id, true)}<p>${escDoTema(nomeDoSantoDoTema(id))}</p></button>`).join('')}<button type="button" class="tema-santo todos" data-tema="catalogo">${svgDoTema('santos')}<p>${escDoTema(txtDoTema('verTodosN', { n: total }))}</p></button></div>`)}`;
+}
+
+function fraseDeHoje() {
+  if (typeof fraseDoDia !== 'function' || typeof FRASES_DOS_SANTOS === 'undefined') return '';
+  const f = fraseDoDia();
+  if (!f || !f.x) return '';
+  const texto = typeof noIdioma === 'function' ? noIdioma(f.x) : (Array.isArray(f.x) ? f.x[0] : f.x);
+  const nome = f.santo ? nomeDoSantoDoTema(f.santo) : '';
+  return `<section class="tema-cartao tema-frase"><small>${escDoTema(txtDoTema('frase'))}</small><blockquote translate="no">${escDoTema(texto)}</blockquote>${nome ? `<button type="button" data-tema="santo:${escDoTema(f.santo)}">${fotoDoTema(f.santo)}<span>${escDoTema(nome)}</span></button>` : ''}</section>`;
+}
+
 function htmlDeHoje() {
   const doDia = temaNovo.doDia && santoDoTema(temaNovo.doDia) ? temaNovo.doDia : '';
   const historias = [doDia].concat(HISTORIAS_DO_TEMA).filter((id, i, a) => id && a.indexOf(id) === i && santoDoTema(id)).slice(0, 9);
@@ -276,14 +352,16 @@ function htmlDeHoje() {
   if (doDia) itens.push(['santo', 'estrela', nomeDoSantoDoTema(doDia), `santo:${doDia}`, txtDoTema('santoDoDia')]);
   const n = itens.filter((i) => feitos.includes(i[0])).length;
   return `${cabecalhoDeHoje()}
-  <div class="tema-historias">${historias.map((id) => `<button type="button" class="tema-historia ${vistos.includes(id) ? 'vista' : ''}" data-tema="historia:${id}"><i>${fotoDoTema(id)}</i><span>${escDoTema(nomeDoSantoDoTema(id).replace(/^(São|Santo|Santa|Beato|Beata|A|O) /, ''))}</span></button>`).join('')}</div>
+  ${rolavelDoTema(`<div class="tema-historias">${historias.map((id) => `<button type="button" class="tema-historia ${vistos.includes(id) ? 'vista' : ''}" data-tema="historia:${id}"><i>${fotoDoTema(id)}</i><span>${escDoTema(nomeDoSantoDoTema(id).replace(/^(São|Santo|Santa|Beato|Beata|A|O) /, ''))}</span></button>`).join('')}<button type="button" class="tema-historia todos" data-tema="catalogo"><i><b>${svgDoTema('santos')}</b></i><span>${escDoTema(txtDoTema('verTodos'))}</span></button></div>`)}
+  ${cartaoDeNatal()}
   <section class="tema-cartao"><div class="tema-dia"><svg class="tema-anel" viewBox="0 0 56 56" aria-hidden="true"><circle class="f" cx="28" cy="28" r="22"/><circle class="v" cx="28" cy="28" r="22" style="stroke-dashoffset:${138 - (138 * n) / itens.length}"/></svg><div><b>${escDoTema(txtDoTema('seuDia'))}</b><span>${escDoTema(txtDoTema('deTotal', { n, total: itens.length }))}</span></div></div>
     ${itens.map((i) => `<div class="tema-item ${feitos.includes(i[0]) ? 'feito' : ''}"><button type="button" class="tema-item-abrir" data-tema="${escDoTema(i[3])}" data-dia="${i[0]}"><span class="tema-ic">${svgDoTema(i[1])}</span><p>${escDoTema(i[2])}${i[4] ? `<small>${escDoTema(i[4])}</small>` : ''}</p></button><button type="button" class="tema-marca" data-tema="marcar:${i[0]}" aria-pressed="${feitos.includes(i[0])}" aria-label="${escDoTema(i[2])}">${svgDoTema('ok')}</button></div>`).join('')}
   </section>
   ${anoNovoDoTema()}
   <h2 class="tema-titulo">${escDoTema(txtDoTema('continuar'))}</h2>
-  <div class="tema-trilho">${trilha ? `<button type="button" class="tema-cont" data-tema="trilha:${escDoTema(trilha.slug)}">${fotoDoTema(trilha.santo, true)}<p>${escDoTema(trilha.nome)}<span class="tema-barra"><i style="width:${Math.round(trilha.parte * 100)}%"></i></span></p></button>` : ''}<button type="button" class="tema-cont" data-tema="jogo:xadrez"><img src="capas/xadrez-larga.webp" alt="" loading="lazy"><p>${escDoTema(txtDoTema('xadrez'))}</p></button>${doDia ? `<button type="button" class="tema-cont" data-tema="santo:${doDia}">${fotoDoTema(doDia, true)}<p>${escDoTema(nomeDoSantoDoTema(doDia))}</p></button>` : ''}</div>
-  ${cartaoDeNatal()}`;
+  ${rolavelDoTema(`<div class="tema-trilho">${trilha ? `<button type="button" class="tema-cont" data-tema="trilha:${escDoTema(trilha.slug)}">${fotoDoTema(trilha.santo, true)}<p>${escDoTema(trilha.nome)}<span class="tema-barra"><i style="width:${Math.round(trilha.parte * 100)}%"></i></span></p></button>` : ''}<button type="button" class="tema-cont" data-tema="jogo:xadrez"><img src="capas/xadrez-larga.webp" alt="" loading="lazy"><p>${escDoTema(txtDoTema('xadrez'))}</p></button>${doDia ? `<button type="button" class="tema-cont" data-tema="santo:${doDia}">${fotoDoTema(doDia, true)}<p>${escDoTema(nomeDoSantoDoTema(doDia))}</p></button>` : ''}</div>`)}
+  ${fraseDeHoje()}
+  ${santosDeHoje()}`;
 }
 
 function blocoDoTema(acao, icone, chave, cor) {
@@ -317,12 +395,12 @@ function htmlDeVoce() {
   <h2 class="tema-titulo">${escDoTema(txtDoTema('descobrir'))}</h2>
   <div class="tema-grupo">${linhaDoTema('catalogo', 'estrela', 'santos')}${linhaDoTema('salvos', 'salvar', 'salvos')}${linhaDoTema('view:view-ranking', 'taca', 'ligas')}${linhaDoTema('nav:quiz', 'ajuda', 'quiz')}${linhaDoTema('nav:cursos', 'livro', 'cursos')}${linhaDoTema('nav:padroeiro', 'coracao', 'padroeiro')}${linhaDoTema('nav:advento', 'calendario', 'advento')}</div>
   <h2 class="tema-titulo">${escDoTema(txtDoTema('ajuda'))}</h2>
-  <div class="tema-grupo">${linhaDoTema('nav:suporte', 'ajuda', 'suporte')}${linhaDoTema('nav:sobre', 'estrela', 'sobre')}${linhaDoTema('nav:instalar', 'baixar', 'instalar')}</div>`;
+  <div class="tema-grupo">${linhaDoTema('ajuda', 'boia', 'modoAjuda')}${linhaDoTema('nav:suporte', 'ajuda', 'suporte')}${linhaDoTema('nav:sobre', 'estrela', 'sobre')}${linhaDoTema('nav:instalar', 'baixar', 'instalar')}</div>`;
 }
 
 function htmlDaDireita() {
   const doDia = temaNovo.doDia && santoDoTema(temaNovo.doDia) ? temaNovo.doDia : '';
-  return `${cartaoDaOfensiva()}${doDia ? `<section class="tema-cartao"><b>${escDoTema(txtDoTema('santoDoDia'))}</b><button type="button" class="tema-cont cheio" data-tema="santo:${doDia}">${fotoDoTema(doDia, true)}<p>${escDoTema(nomeDoSantoDoTema(doDia))}</p></button></section>` : ''}${cartaoDeNatal()}`;
+  return `${cartaoDaOfensiva()}${doDia ? `<section class="tema-cartao"><b>${escDoTema(txtDoTema('santoDoDia'))}</b><button type="button" class="tema-cont cheio" data-tema="santo:${doDia}">${fotoDoTema(doDia, true)}<p>${escDoTema(nomeDoSantoDoTema(doDia))}</p></button></section>` : ''}`;
 }
 
 function pintarNoTema(id, html) {
@@ -332,10 +410,28 @@ function pintarNoTema(id, html) {
   alvo.innerHTML = html;
 }
 
+const EXTRAS_DO_MENU = [
+  ['descobrir', [['salvos', 'salvos', 'salvar'], ['ligas', 'view:view-ranking', 'taca'], ['quiz', 'nav:quiz', 'ajuda'], ['cursos', 'nav:cursos', 'livro'], ['padroeiro', 'nav:padroeiro', 'coracao']]],
+  ['grupoOracao', [['terco', 'nav:terco', 'terco'], ['oracoes', 'nav:oracoes', 'pomba'], ['novenas', 'nav:novenas', 'vela'], ['leitura', 'nav:leitura', 'livro']]],
+  ['grupoMais', [['planos', 'nav:planos', 'joia'], ['modoAjuda', 'ajuda', 'boia'], ['suporte', 'nav:suporte', 'pena'], ['sobre', 'nav:sobre', 'estrela']]]
+];
+
+const EXTRA_DA_VISTA = { 'view-ranking': 'ligas', 'view-terco': 'terco', 'view-oracoes': 'oracoes', 'view-novenas': 'novenas', 'view-leitura': 'leitura', 'view-planos': 'planos', 'view-cursos': 'cursos', 'view-padroeiro': 'padroeiro', 'view-suporte': 'suporte', 'view-sobre': 'sobre' };
+
+function fichaDoMenu() {
+  const m = membroDoTema();
+  if (!m) return '';
+  return `<button type="button" class="so-pc tema-ficha" data-tema="view:view-tema-voce">${avatarDoTema()}<span><b>${escDoTema(String(m.nome || '').split(' ')[0])}</b><small>${fogoDoTema()}${ofensivaDoTema()} ${svgDoTema('estrela', 'ouro')}${Number(m.fe) || 0}</small></span></button>`;
+}
+
 function desenharAbasDoTema(vista) {
-  const atual = ABA_DA_VISTA[vista] || '';
+  const catalogo = vista === 'view-home' && document.body.classList.contains('catalogo-interno');
+  const atual = catalogo ? 'santosAba' : EXTRA_DA_VISTA[vista] || ABA_DA_VISTA[vista] || '';
   const botao = (nome, acao, icone, classe) => `<button type="button" class="${classe || ''} ${atual === nome ? 'ativa' : ''}" data-tema="${acao}" ${atual === nome ? 'aria-current="page"' : ''}><i>${svgDoTema(icone)}</i><span>${escDoTema(txtDoTema(nome))}</span></button>`;
-  pintarNoTema('tema-abas', `<span class="tema-marca-pc">${svgDoTema('estrela')}Lumina Sancti</span>${ABAS_DO_TEMA.map((a) => botao(a[0], a[1], a[2])).join('')}${botao('lumina', 'view:view-ia', 'estrela', 'so-pc')}${botao('voce', 'view:view-tema-voce', 'pessoa', 'so-pc')}`);
+  const noCelular = EXTRA_DA_VISTA[vista] && window.innerWidth < 1000 ? ABA_DA_VISTA[vista] : '';
+  const abas = ABAS_DO_TEMA.map((a) => botao(a[0], a[1], a[2], noCelular === a[0] ? 'ativa' : '') + (a[0] === 'trilhas' ? botao('santosAba', 'catalogo', 'santos', 'so-pc') : '')).join('');
+  const extras = EXTRAS_DO_MENU.map(([titulo, itens]) => `<span class="tema-divisa">${escDoTema(txtDoTema(titulo))}</span>${itens.map((a) => botao(a[0], a[1], a[2], 'so-pc extra')).join('')}`).join('');
+  pintarNoTema('tema-abas', `<span class="tema-marca-pc">${svgDoTema('estrela')}Lumina Sancti</span>${abas}${botao('lumina', 'view:view-ia', 'estrela', 'so-pc')}${botao('voce', 'view:view-tema-voce', 'pessoa', 'so-pc')}${extras}${fichaDoMenu()}`);
 }
 
 function colocarAlternadorJuntos(vista) {
@@ -345,6 +441,41 @@ function colocarAlternadorJuntos(vista) {
   let seg = tela.querySelector(':scope > .tema-seg');
   if (!seg) { seg = document.createElement('div'); seg.className = 'tema-seg'; tela.prepend(seg); }
   seg.innerHTML = [['view-cenaculos', 'cenaculos'], ['view-comunidade', 'comunidade']].map((x) => `<button type="button" class="${vista === x[0] ? 'ativa' : ''}" data-tema="nav:${x[1]}">${escDoTema(txtDoTema(x[1]))}</button>`).join('');
+}
+
+function cartaoDoMeuRank(m) {
+  const fe = Number(m.fe) || 0;
+  const cargo = typeof meuCargoNaLiga === 'function' ? meuCargoNaLiga() : null;
+  const pos = posicoesDaPessoa(fe, cargo)[0];
+  const parte = Math.round((pos.progresso === undefined ? 1 : pos.progresso) * 100);
+  return `<section class="tema-cartao tema-rank tema-rank-extra" style="--liga:${pos.liga.cor};--liga-clara:${pos.liga.claro}">
+    <button type="button" class="tema-rank-emblema" data-liga-fe="${fe}" data-liga-cargo="${escDoTema(cargo || '')}" aria-label="${escDoTema(txtDoTema('verRank'))}"><span class="raios" aria-hidden="true"></span>${emblemaDaLiga(pos.indice, { pedestal: false })}</button>
+    <div><small>${escDoTema(txtDoTema('seuRank'))}</small><b translate="no">${escDoTema(nomeDaDivisao(pos))}</b><span class="tema-rank-fe">${svgDoTema('estrela', 'ouro')}${numeroDaLiga(fe)}</span></div>
+    <div class="tema-rank-passo"><span class="tema-rank-barra"><i style="width:${parte}%"></i></span><p>${escDoTema(proximoPassoDaLiga(pos))}</p></div></section>`;
+}
+
+function galeriaDasLigas(m) {
+  const fe = Number(m.fe) || 0;
+  const minha = posicaoNaLiga(fe).indice;
+  const itens = LIGAS_DA_FE.map((liga, i) => ({ liga, i })).filter((x) => !x.liga.secreto || fe >= x.liga.minimo);
+  return `<div class="tema-rank-extra"><h2 class="tema-titulo">${escDoTema(txtDoTema('todasLigas'))}</h2>
+    <div class="tema-ligas">${itens.map(({ liga, i }) => `<div class="tema-liga ${i === minha ? 'atual' : ''} ${fe < liga.minimo ? 'bloqueada' : ''}" style="--liga:${liga.cor};--i:${i}">${emblemaDaLiga(i, { pedestal: false })}<b>${escDoTema(textoDaLiga(liga.nome))}</b><span>${escDoTema(txtDoTema('aPartir', { n: numeroDaLiga(liga.minimo) }))}</span></div>`).join('')}</div>
+    <section class="tema-cartao tema-como"><b>${escDoTema(txtDoTema('comoSubir'))}</b><p>${escDoTema(txtDoTema('comoSubirTexto'))}</p><button type="button" class="tema-botao" data-rank="missao">${escDoTema(txtDoTema('fazerMissao'))}</button></section></div>`;
+}
+
+function arrumarLigasDoTema() {
+  const lista = document.getElementById('ranking-lista');
+  const m = membroDoTema();
+  if (!lista || !m || !document.body.classList.contains('tema-app') || typeof posicoesDaPessoa !== 'function') return;
+  if (!lista.children.length || lista.querySelector('.tema-rank-extra, .perfis-carregando')) return;
+  lista.insertAdjacentHTML('afterbegin', cartaoDoMeuRank(m));
+  lista.insertAdjacentHTML('beforeend', galeriaDasLigas(m));
+}
+
+function montarCabecalhoDasLigas() {
+  const caixa = document.querySelector('#view-ranking .ranking-container');
+  if (!caixa || caixa.querySelector('.tema-cab')) return;
+  caixa.insertAdjacentHTML('afterbegin', `<header class="tema-cab tema-cab-ligas"><button type="button" class="tema-redondo tema-voltar" data-rank="voltar" aria-label="${escDoTema(txtDoTema('anterior'))}">${svgDoTema('seta')}</button><h1>${escDoTema(txtDoTema('ligasTitulo'))}</h1></header>`);
 }
 
 function desenharTelaDoTema() {
@@ -358,6 +489,9 @@ function desenharTelaDoTema() {
   if (vista === 'view-tema-voce') pintarNoTema('view-tema-voce', htmlDeVoce());
   pintarNoTema('tema-direita', htmlDaDireita());
   colocarAlternadorJuntos(vista);
+  const montanhas = document.getElementById('montanhas-de-neve');
+  if (montanhas && montanhas !== montanhas.parentElement.lastElementChild) montanhas.parentElement.appendChild(montanhas);
+  if (vista === 'view-ranking') { montarCabecalhoDasLigas(); arrumarLigasDoTema(); }
 }
 
 function abrirHistoriaDoTema(id) {
@@ -426,7 +560,8 @@ function fazerNoTema(acao) {
   else if (tipo === 'perfil') { if (typeof carregarPaginaDePerfil === 'function') { document.body.classList.remove('vendo-config'); mudarDeView('view-perfil'); carregarPaginaDePerfil(); } }
   else if (tipo === 'perfis') { if (typeof abrirPerfisJaNaEntrada === 'function') abrirPerfisJaNaEntrada(); }
   else if (tipo === 'config') { if (typeof abrirConfiguracoesNovas === 'function') abrirConfiguracoesNovas(); }
-  else if (tipo === 'catalogo') mudarDeView('view-home', { catalogoInterno: true });
+  else if (tipo === 'catalogo') { mudarDeView('view-home', { catalogoInterno: true }); window.scrollTo(0, 0); desenharTelaDoTema(); }
+  else if (tipo === 'ajuda') abrirModoAjuda();
   else if (tipo === 'cor') {
     const claro = !document.body.classList.contains('tema-claro');
     document.body.classList.toggle('tema-claro', claro);
@@ -447,7 +582,7 @@ function montarPartesDoTema() {
   if (!principal || !inicio) return false;
   inicio.insertAdjacentHTML('afterbegin', '<div id="tema-hoje" class="tema-tela"></div>');
   principal.insertAdjacentHTML('beforeend', '<section id="view-tema-rezar" class="view tema-tela"></section><section id="view-tema-voce" class="view tema-tela"></section>');
-  document.body.insertAdjacentHTML('beforeend', `<nav id="tema-abas" aria-label="Lumina Sancti"></nav><aside id="tema-direita"></aside><button type="button" id="tema-lumina" data-tema="view:view-ia" aria-label="Lumina">${svgDoTema('estrela')}</button>`);
+  document.body.insertAdjacentHTML('beforeend', `<nav id="tema-abas" aria-label="Lumina Sancti"></nav><aside id="tema-direita"></aside><button type="button" id="tema-lumina" data-tema="view:view-ia" aria-label="Lumina">${svgDoTema('estrela')}</button><div id="tema-luzes" aria-hidden="true">${'<i></i>'.repeat(48)}</div>`);
   return true;
 }
 
@@ -469,13 +604,39 @@ function iniciarTemaNovo() {
   document.addEventListener('click', (e) => {
     const alvo = e.target.closest('[data-tema]');
     if (!alvo || !alvo.closest('.tema-tela, #tema-abas, #tema-direita, #tema-lumina, .tema-story, .tema-seg')) return;
+    if (alvo.dataset.tema.startsWith('rolar:')) {
+      const fila = alvo.parentElement.querySelector('.tema-historias, .tema-trilho');
+      if (fila) fila.scrollBy({ left: Number(alvo.dataset.tema.split(':')[1]) * Math.max(240, fila.clientWidth * 0.8), behavior: 'smooth' });
+      return;
+    }
     if (alvo.dataset.dia) marcarNoMeuDia(alvo.dataset.dia, false);
     fazerNoTema(alvo.dataset.tema);
   });
   document.addEventListener('animationend', (e) => { if (e.animationName === 'tema-tempo' && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) fecharHistoriaDoTema(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fecharHistoriaDoTema(); });
-  new MutationObserver(() => { desenharTelaDoTema(); setTimeout(desenharTelaDoTema, 600); }).observe(document.body, { attributes: true, attributeFilter: ['data-vista'] });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { fecharHistoriaDoTema(); document.querySelectorAll('.tema-ajuda').forEach((a) => a.remove()); } });
+  document.addEventListener('click', (e) => {
+    const alvo = e.target.closest('[data-ajuda]');
+    if (!alvo) return;
+    if (alvo.dataset.ajuda === 'fim') document.querySelectorAll('.tema-ajuda').forEach((a) => a.remove());
+    else mostrarPassoDaAjuda(Number(alvo.dataset.ajuda));
+  });
+  let fimDaEntrada = 0;
+  const animarEntrada = () => {
+    document.body.classList.add('tema-entrando');
+    clearTimeout(fimDaEntrada);
+    fimDaEntrada = setTimeout(() => document.body.classList.remove('tema-entrando'), 1100);
+  };
+  new MutationObserver(() => { animarEntrada(); desenharTelaDoTema(); setTimeout(desenharTelaDoTema, 600); }).observe(document.body, { attributes: true, attributeFilter: ['data-vista'] });
+  animarEntrada();
   document.addEventListener('lumina-idioma', () => { temaNovo.ultimoHtml = {}; setTimeout(desenharTelaDoTema, 50); });
+  const listaDoRanking = document.getElementById('ranking-lista');
+  if (listaDoRanking) new MutationObserver(arrumarLigasDoTema).observe(listaDoRanking, { childList: true });
+  document.addEventListener('click', (e) => {
+    const alvo = e.target.closest('[data-rank]');
+    if (!alvo) return;
+    if (alvo.dataset.rank === 'voltar') mudarDeView('view-tema-voce');
+    else if (typeof abrirTrilhas === 'function') abrirTrilhas();
+  });
   carregarSantoDoDiaDoTema();
   desenharTelaDoTema();
   [800, 2500, 6000].forEach((ms) => setTimeout(desenharTelaDoTema, ms));
