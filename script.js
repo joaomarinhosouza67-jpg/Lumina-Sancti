@@ -4395,7 +4395,7 @@ function renderGrid(filter = 'todos') {
   }
 
   if (filter === 'favoritos' && filtrados.length === 0) {
-    cardsGrid.innerHTML = `<p class="not-found-msg" style="grid-column: 1 / -1;">Você ainda não tem santos favoritos. Toque no coração de um cartão para guardá-lo aqui.</p>`;
+    cardsGrid.innerHTML = `<p class="not-found-msg" style="grid-column: 1 / -1;">Você ainda não tem santos favoritos. Toque no marcador de um cartão para guardá-lo aqui.</p>`;
     return;
   }
 

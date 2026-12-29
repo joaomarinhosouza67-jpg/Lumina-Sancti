@@ -211,3 +211,70 @@ body.tema-app.tema-claro #view-perfil .config-menu-lateral, body.tema-app.tema-c
 body.tema-app.tema-claro #view-perfil .config-menu-lateral .config-item, body.tema-app.tema-claro #view-perfil .config-menu-lateral .config-titulo, body.tema-app.tema-claro #view-perfil .config-menu-lateral h2, body.tema-app.tema-claro #view-perfil .config-menu-lateral h3 { color: #1f1b2e !important; -webkit-text-fill-color: #1f1b2e !important; }
 body.tema-app.tema-claro #view-perfil .config-menu-lateral .config-item .icone, body.tema-app.tema-claro #view-perfil .config-menu-lateral .config-ponto { color: #9a6c14 !important; }
 body.tema-app.tema-claro #view-perfil .config-menu-lateral .config-item.ativo { background: #f0c96a !important; }
+
+body.tema-app.tema-claro #view-ia .lumina-pronta { background: #fff !important; border: 1px solid rgba(31, 27, 46, 0.1) !important; box-shadow: var(--shadow-md) !important; }
+body.tema-app.tema-claro #view-ia .lumina-pronta > span:last-child { color: #1f1b2e !important; -webkit-text-fill-color: #1f1b2e !important; }
+body.tema-app.tema-claro #view-ia .lumina-input-row { background: #fff !important; border: 1.5px solid rgba(154, 108, 20, 0.4) !important; box-shadow: var(--shadow-md) !important; }
+body.tema-app.tema-claro #view-ia .lumina-input { color: #1f1b2e !important; -webkit-text-fill-color: #1f1b2e !important; }
+body.tema-app.tema-claro #view-ia .lumina-input::placeholder { color: #6b667d !important; -webkit-text-fill-color: #6b667d !important; }
+body.tema-app.tema-claro #view-ia .lumina-input-row button:not(.btn-lumina-enviar) { color: #7d560c !important; }
+body.tema-app.tema-claro #view-ia .lumina-mensagem:not(.lumina-mensagem-pergunta) { background: #fff !important; border: 1px solid rgba(31, 27, 46, 0.1) !important; color: #1f1b2e !important; box-shadow: var(--shadow-md) !important; }
+body.tema-app.tema-claro #view-ia .lumina-mensagem:not(.lumina-mensagem-pergunta) :is(p, li, strong, em, h3, h4, span) { color: #1f1b2e !important; -webkit-text-fill-color: #1f1b2e !important; }
+body.tema-app.tema-claro #view-ia .lumina-acao { color: #7d560c !important; border-color: rgba(31, 27, 46, 0.14) !important; }
+@media (max-width: 1023px) {
+  body.tema-app.tema-claro .lumina-historico-caixa { background: #f6f1e4 !important; border-color: rgba(31, 27, 46, 0.1) !important; }
+  body.tema-app.tema-claro .lumina-historico-caixa :is(strong, span, small, p, button, h3) { color: #1f1b2e !important; -webkit-text-fill-color: #1f1b2e !important; }
+  body.tema-app.tema-claro .lumina-historico-item { background: #fff !important; border-color: rgba(31, 27, 46, 0.1) !important; }
+  body.tema-app.tema-claro .lumina-historico-item.atual { background: #f6ecd0 !important; border-color: #e2c983 !important; }
+}
+
+body.tema-app.tema-claro.vendo-config #view-perfil .perfil-secao { background: #fff !important; border: 1px solid rgba(31, 27, 46, 0.1) !important; box-shadow: var(--shadow-md) !important; }
+body.tema-app.tema-claro.vendo-config #view-perfil :is(.perfil-secao, .meu-perfil-form, .ajustes-cartao) { --text-main: #1f1b2e; --text-muted: #6b667d; --primary-color: #9a6c14; --primary-dark: #7d560c; --secondary-color: #efe6d0; --linha: rgba(31, 27, 46, 0.1); --bg-alt: #ffffff; color: #1f1b2e; }
+body.tema-app.tema-claro.vendo-config #view-perfil .perfil-secao :is(h3, h4, h5, label, strong, .ajuste-textos strong) { color: #1f1b2e !important; -webkit-text-fill-color: #1f1b2e !important; }
+body.tema-app.tema-claro.vendo-config #view-perfil .perfil-secao :is(p, small, .ajuste-textos small) { color: #6b667d !important; -webkit-text-fill-color: #6b667d !important; }
+body.tema-app.tema-claro.vendo-config #view-perfil .perfil-secao .perfil-secao-titulo { color: #7d560c !important; -webkit-text-fill-color: #7d560c !important; }
+body.tema-app.tema-claro.vendo-config #view-perfil .perfil-secao :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) { background: #f8f4e8 !important; border: 1px solid rgba(31, 27, 46, 0.14) !important; color: #1f1b2e !important; -webkit-text-fill-color: #1f1b2e !important; }
+body.tema-app.tema-claro.vendo-config #view-perfil .perfil-secao .filter-btn.active { color: #1d1303 !important; -webkit-text-fill-color: #1d1303 !important; }
+body.tema-app.tema-claro.vendo-config #view-perfil .perfil-secao .ajuste-icone { background: #f6ecd0 !important; color: #7d560c !important; border-color: #ead9a8 !important; }
+body.tema-app.tema-claro.vendo-config #view-perfil .perfil-secao .perfil-zona-perigo { border-color: rgba(31, 27, 46, 0.1) !important; }
+body.tema-app.tema-claro.vendo-config #view-perfil .perfil-secao .perfil-zona-perigo h3 { color: #b3261e !important; -webkit-text-fill-color: #b3261e !important; }
+body.tema-app.tema-claro.vendo-config #view-perfil .perfil-secao .btn-excluir-conta { color: #b3261e !important; -webkit-text-fill-color: #b3261e !important; border-color: #b3261e !important; }
+@media (max-width: 999px) {
+  body.tema-app.tema-claro #view-perfil .config-menu-lateral, body.tema-app.tema-claro .config-menu-lateral { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+}
+
+body.tema-app.tema-claro #view-trilhas :is(.trilhas-perfil, .trilhas-stats .stat, .liga-cartao, .desafios-cartao, .desafio, .mochila-cartao, .trilhas-medalhas-cartao, .trilha-banner, .trilha-bloco .trilha-banner) { background: #fff !important; border-color: rgba(31, 27, 46, 0.1) !important; box-shadow: var(--shadow-md) !important; }
+body.tema-app.tema-claro #view-trilhas .desafio { background: #f8f4e8 !important; box-shadow: none !important; }
+body.tema-app.tema-claro #view-trilhas .trilha-bloco .trilha-banner { background: linear-gradient(160deg, rgba(var(--cor-santo-rgb, 154, 108, 20), 0.16), #fff 62%) !important; border-color: rgba(var(--cor-santo-rgb, 154, 108, 20), 0.45) !important; }
+body.tema-app.tema-claro #view-trilhas .continuar-cartao { background: linear-gradient(160deg, rgba(var(--cor-santo-rgb, 154, 108, 20), 0.18), #fff 62%) !important; border-color: rgba(var(--cor-santo-rgb, 154, 108, 20), 0.45) !important; box-shadow: var(--shadow-md) !important; }
+body.tema-app.tema-claro #view-trilhas :is(.trilhas-perfil, .trilhas-stats .stat, .liga-cartao, .desafios-cartao, .mochila-cartao, .trilhas-medalhas-cartao, .continuar-cartao, .trilha-banner) :is(strong, h3, h4, small, span:not(.avatar):not([class*="icone"]):not([class*="barra"])) { color: #1f1b2e !important; -webkit-text-fill-color: #1f1b2e !important; text-shadow: none !important; }
+body.tema-app.tema-claro #view-trilhas :is(.liga-cartao small, .liga-cartao-textos span, .continuar-textos small, .continuar-textos span, .continuar-resumo, .trilhas-stats .stat span:not(.stat-valor):not([class*="icone"]), .desafio .desafio-numero, .trilha-virtude, .trilha-progresso span) { color: #6b667d !important; -webkit-text-fill-color: #6b667d !important; }
+body.tema-app.tema-claro #view-trilhas :is(.desafios-conta, .desafios-premio-conta, .trilhas-medalhas-conta, .mochila-itens, .trilhas-ver-medalhas, .trilha-ler, .trilha-abrir, .desafio .desafio-fe, .desafios-abrir) { color: #7d560c !important; -webkit-text-fill-color: #7d560c !important; }
+body.tema-app.tema-claro #view-trilhas :is(.trilha-abrir span, .desafio-fe *, .desafios-abrir *) { color: #7d560c !important; -webkit-text-fill-color: #7d560c !important; }
+body.tema-app.tema-claro #view-trilhas .trilhas-stats .stat-fe .stat-valor { color: #9a6c14 !important; -webkit-text-fill-color: #9a6c14 !important; }
+body.tema-app.tema-claro #view-trilhas .trilhas-stats .stat-ofensiva .stat-valor { color: #c2560c !important; -webkit-text-fill-color: #c2560c !important; }
+body.tema-app.tema-claro #view-trilhas .trilhas-stats .stat-santidade .stat-valor { color: #1f6fa8 !important; -webkit-text-fill-color: #1f6fa8 !important; }
+body.tema-app.tema-claro #view-trilhas .trilhas-stats .stat-santidade .stat-icone { background: #e3f1fb !important; color: #1f6fa8 !important; }
+body.tema-app.tema-claro #view-trilhas :is(.trilhas-ver-medalhas, .mochila-itens, .trilha-abrir, .trilhas-acao:not(#trilhas-abrir-ranking)) { background-color: #f8f4e8 !important; border-color: #e2c983 !important; }
+body.tema-app.tema-claro #view-trilhas :is(.desafio-barra, .continuar-barra, .liga-cartao-barra, .trilha-progresso-barra, .stat-barra) { background: #ece4cf !important; }
+body.tema-app.tema-claro #view-trilhas .no-licao .no-rotulo { background: #fff !important; color: #1f1b2e !important; -webkit-text-fill-color: #1f1b2e !important; border-color: rgba(31, 27, 46, 0.12) !important; box-shadow: var(--shadow-md) !important; text-shadow: none !important; }
+body.tema-app.tema-claro #view-trilhas .no-licao.bloqueada .no-rotulo { color: #6b667d !important; -webkit-text-fill-color: #6b667d !important; }
+body.tema-app.tema-claro #view-trilhas .no-licao.bloqueada .no-circulo, body.tema-app.tema-claro #view-trilhas .no-insignia:not(.conquistada) .no-circulo { background: #ece5d2 !important; color: #9a93a8 !important; box-shadow: 0 6px 0 #d6ccb0 !important; }
+body.tema-app.tema-claro #view-trilhas .vit-cartao { background-color: #7a5410 !important; }
+body.tema-app.tema-claro.vendo-config #view-perfil .perfil-secao .filter-btn.active { background: linear-gradient(180deg, #fff1c2, #e2b552 60%, #c89a3a) !important; border-color: #e2b552 !important; }
+body.tema-app.tema-claro #view-trilhas .trilhas-stats .stat-fe .stat-icone, body.tema-app.tema-claro #view-trilhas .trilhas-stats .stat-fe .stat-icone * { color: #9a6c14 !important; -webkit-text-fill-color: #9a6c14 !important; }
+body.tema-app.tema-claro #view-trilhas .trilhas-stats .stat-ofensiva .stat-icone { background: #fdeadb !important; color: #c2560c !important; }
+body.tema-app.tema-claro #view-trilhas .desafio .desafio-icone { background: #f6ecd0 !important; color: #7d560c !important; opacity: 1 !important; }
+body.tema-app.tema-claro #view-trilhas .no-insignia .no-rotulo { background: #fff !important; color: #6b667d !important; -webkit-text-fill-color: #6b667d !important; border-color: rgba(31, 27, 46, 0.12) !important; box-shadow: var(--shadow-md) !important; }
+body.tema-app.tema-claro #view-trilhas .no-insignia.conquistada .no-rotulo { color: #7d560c !important; -webkit-text-fill-color: #7d560c !important; }
+body.tema-app.tema-claro #view-perfil :is(.perfil-acao, .perfil-estatistica) { background: #fff !important; border: 1px solid rgba(31, 27, 46, 0.1) !important; box-shadow: var(--shadow-md) !important; }
+body.tema-app.tema-claro #view-perfil .perfil-acao, body.tema-app.tema-claro #view-perfil .perfil-acao :is(span, strong) { color: #7d560c !important; -webkit-text-fill-color: #7d560c !important; }
+body.tema-app.tema-claro #view-perfil .perfil-estatistica { color: #1f1b2e !important; }
+body.tema-app.tema-claro #view-perfil .perfil-estatistica :is(strong, b) { color: #1f1b2e !important; -webkit-text-fill-color: #1f1b2e !important; }
+body.tema-app.tema-claro #view-perfil .perfil-estatistica :is(small, .perfil-estatistica-detalhe, .perfil-estatistica-textos span) { color: #6b667d !important; -webkit-text-fill-color: #6b667d !important; }
+body.tema-app.tema-claro #view-perfil .meu-perfil-insignia:not(.conquistada) { background: #ece5d2 !important; border-color: rgba(31, 27, 46, 0.08) !important; color: #6b667d !important; opacity: 1 !important; filter: none !important; }
+body.tema-app.tema-claro #view-perfil .meu-perfil-insignia:not(.conquistada) * { color: #6b667d !important; -webkit-text-fill-color: #6b667d !important; opacity: 1 !important; }
+body.tema-app.tema-claro .vit-seta { color: #7d560c !important; }
+body.tema-app.tema-claro .vit-seta-esq { background: linear-gradient(90deg, rgba(246, 241, 228, 0.96), rgba(246, 241, 228, 0)) !important; }
+body.tema-app.tema-claro .vit-seta-dir { background: linear-gradient(270deg, rgba(246, 241, 228, 0.96), rgba(246, 241, 228, 0)) !important; }
+body.tema-app #view-trilhas .trilhas-lateral { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }

@@ -941,7 +941,7 @@ function blocoDosMeusSantos() {
         <div class="favoritos-faixa">
           ${favoritos.map((s) => `<button type="button" class="favorito-mini" data-abrir-santo="${s.id}"><span class="favorito-mini-foto">${foto(s.id)}</span><span class="favorito-mini-nome" translate="no">${nome(s)}</span></button>`).join('')}
         </div>` : `
-        <p class="meus-santos-vazio">Toque no coração de um santo para guardá-lo aqui.</p>`}
+        <p class="meus-santos-vazio">Toque no marcador de um santo para guardá-lo aqui.</p>`}
         ${blocoDosSantosPessoais(achar, nome, foto)}
         ${blocoDoAlbum()}
         ${blocoDoPassaporte()}

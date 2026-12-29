@@ -123,7 +123,7 @@ function desenharColunaDireita() {
   document.body.classList.toggle('com-menu-lateral', VISTAS_COM_MENU_LATERAL.includes(vista));
   const coluna = document.getElementById('coluna-direita');
   if (!coluna) return;
-  const mostrar = telaDeComputadorLarga() && VISTAS_COM_COLUNA_DIREITA.includes(vista) && !document.body.classList.contains('modo-kids');
+  const mostrar = telaDeComputadorLarga() && VISTAS_COM_COLUNA_DIREITA.includes(vista) && !document.body.classList.contains('modo-kids') && !document.body.classList.contains('tema-app');
   document.body.classList.toggle('com-coluna-direita', mostrar);
   devolverPecasDasTrilhas();
   if (!mostrar) { coluna.hidden = true; return; }

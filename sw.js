@@ -1,4 +1,4 @@
-const CACHE_NOME = 'lumina-sancti-1.40.6';
+const CACHE_NOME = 'lumina-sancti-1.40.7';
 const CACHE_DO_WIDGET = 'lumina-widget';
 const ETIQUETA_DO_WIDGET = 'lumina-dia';
 const ARQUIVOS_ESSENCIAIS = [
