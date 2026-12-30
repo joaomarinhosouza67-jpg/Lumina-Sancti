@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.luminasancti.app",
+      "sha256_cert_fingerprints": [
+        "6F:DC:F4:92:53:65:AD:91:20:47:EA:7E:D9:38:DB:4E:5F:FB:70:CA:3A:B1:E5:9E:75:13:7E:91:16:55:70:DD",
+        "F5:70:62:D6:A2:6F:62:C5:4A:92:30:FF:5F:A9:47:45:5C:3C:ED:1B:C8:87:8A:2D:4F:6F:E0:18:F6:43:F9:4C"
+      ]
+    }
+  }
+]
