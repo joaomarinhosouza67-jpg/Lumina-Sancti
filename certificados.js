@@ -111,8 +111,37 @@ function certificadoSvg(dados) {
 </svg>`;
 }
 
+function nomeDaTrilhaDoCertificado(ref) {
+  const santo = typeof santosData !== 'undefined' ? santosData.find((s) => s.id === ref) : null;
+  if (santo) return typeof textoDoSanto === 'function' ? textoDoSanto(santo).nome : santo.nome;
+  const trilha = typeof trilhasEmUso === 'function' ? trilhasEmUso().find((t) => t.slug === ref || t.santoId === ref) : null;
+  if (!trilha) return String(ref || '');
+  return String(trilha.santo || trilha.titulo || ref).replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+}
+
+function trilhasConcluidasParaCertificado() {
+  try {
+    if (typeof modoConta !== 'function' || !modoConta()) return [];
+    const estado = carregarProgressoTrilhas();
+    return trilhasEmUso().filter((t) => t.licoes && t.licoes.length && trilhaConcluida(t, estado)).map((t) => t.slug);
+  } catch (e) {
+    return [];
+  }
+}
+
 function dadosDoCertificado(c) {
   if (!c) return null;
+  if (c.tipo === 'trilha') {
+    return {
+      tipo: 'trilha',
+      nome: c.nome || '',
+      linha: trDoCertificado('concluiu a trilha'),
+      destaque: nomeDaTrilhaDoCertificado(c.referencia),
+      extra: '',
+      data: c.emitido_em,
+      codigo: c.codigo || '',
+    };
+  }
   const curso = c.tipo === 'curso';
   const n = Number(c.titulo) || 0;
   return {
@@ -172,6 +201,7 @@ async function carregarCertificados(pid, dono) {
   if (dono) {
     const faltam = [];
     if (todasAsTrilhasConcluidas() && !lista.some((c) => c.tipo === 'todas_trilhas')) faltam.push(['todas_trilhas', 'todas']);
+    trilhasConcluidasParaCertificado().forEach((ref) => { if (!lista.some((c) => c.tipo === 'trilha' && c.referencia === ref)) faltam.push(['trilha', ref]); });
     cursosConcluidosConhecidos().forEach((id) => { if (!lista.some((c) => c.tipo === 'curso' && String(c.referencia) === id)) faltam.push(['curso', id]); });
     for (const [tipo, ref] of faltam) {
       try {
@@ -187,7 +217,7 @@ async function carregarCertificados(pid, dono) {
 
 function cartaoDoCertificado(pid, c, i) {
   const d = dadosDoCertificado(c);
-  const rotulo = d.tipo === 'curso' ? trDoCertificado('Curso') : trDoCertificado('Todas as trilhas');
+  const rotulo = d.tipo === 'curso' ? trDoCertificado('Curso') : trDoCertificado(d.tipo === 'trilha' ? 'Trilha' : 'Todas as trilhas');
   return `<button type="button" class="certificado-cartao tipo-${d.tipo}" data-certificado-pid="${escaparDoCertificado(pid)}" data-certificado-indice="${i}">
       <span class="certificado-mini" aria-hidden="true">${certificadoSvg(d)}</span>
       <span class="certificado-cartao-textos"><small>${escaparDoCertificado(rotulo)}</small><strong>${escaparDoCertificado(d.destaque)}</strong><em>${escaparDoCertificado(dataDoCertificado(d.data))}</em></span>

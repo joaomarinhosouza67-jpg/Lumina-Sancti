@@ -639,3 +639,23 @@ body.tema-app.tema-app .album-capa .album-capa-titulo { color: #ffe7a8 !importan
 body.tema-app .passaporte-capa small, body.tema-app .passaporte-capa p, body.tema-app .passaporte-capa span { color: #efe6cc !important; }
 body.tema-app.tema-app .tela-carregando .tela-carregando-texto { font-size: 1.02rem; font-style: normal; font-weight: 700; }
 @media (max-width: 640px) { body.tema-app .cenaculo-janela:has(.album-livro) { padding: 0; align-items: stretch; } }
+body.tema-app.tema-claro .virtude-topo { background: linear-gradient(135deg, #1cb0f6, #2f6fe0) !important; border: 0 !important; border-radius: 20px; box-shadow: 0 5px 0 #1d4fae; }
+body.tema-app.tema-claro .virtude-topo :is(small, strong, em) { color: #fff !important; -webkit-text-fill-color: #fff !important; background: none !important; }
+body.tema-app.tema-claro .virtude-acao { min-height: 60px; border: 2px solid #e6dcc2; border-radius: 16px; background: #fff; box-shadow: 0 4px 0 #e6dcc2; color: #1c1830; font-weight: 700; }
+body.tema-app.tema-claro .virtude-acao .virtude-check { border-color: #58cc02; width: 32px; height: 32px; }
+body.tema-app.tema-claro .virtude-acao.feita { background: #e9f9dc; border-color: #58cc02; box-shadow: 0 4px 0 #3f9600; }
+body.tema-app.tema-claro .virtude-acao.feita .virtude-check { background: #58cc02; color: #fff; }
+body.tema-app.tema-claro .virtude-familia { border: 2px solid #e6dcc2; border-radius: 18px; background: #fff; }
+body.tema-app.tema-claro .virtude-familia-topo :is(strong, small), body.tema-app.tema-claro .virtude-pessoas :is(span, b, em) { color: #1c1830 !important; -webkit-text-fill-color: #1c1830 !important; background: none !important; }
+body.tema-app.tema-claro .virtude-barra { height: 14px; border-radius: 999px; background: #ece4cf; }
+body.tema-app.tema-claro .virtude-barra > span { background: linear-gradient(90deg, #58cc02, #8ee000); }
+body.tema-app.tema-claro .santo-pessoal { border: 2px solid #e6dcc2; border-radius: 20px; background: #fff; box-shadow: 0 5px 0 #e6dcc2; }
+body.tema-app.tema-claro .santo-pessoal small { color: #8a5a0f; }
+body.tema-app.tema-claro .santo-pessoal-vazio { background: linear-gradient(160deg, #ff8fb1, #e85a8c); border: 0; box-shadow: 0 5px 0 #b83a68; }
+body.tema-app.tema-claro .santo-pessoal-vazio :is(small, span) { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+body.tema-app.tema-claro .santo-pessoal-vazio input[type='date'] { background: #fff; color: #1c1830; border: 0; border-radius: 12px; min-height: 44px; color-scheme: light; }
+body.tema-app .carimbo .carimbo-anel { border-color: rgba(93, 74, 42, 0.6); background: #fffaf0; }
+body.tema-app .carimbo .carimbo-cidade { color: #6b5532; }
+body.tema-app .carimbo .carimbo-pais { color: #8a6d3b; }
+body.tema-app .carimbo.ganho .carimbo-anel { border-color: #a8741f; background: radial-gradient(circle, #ffe9a6, #fff6d8 70%); }
+body.tema-app .certificado-cartao-textos small { color: #8a5a0f !important; }
