@@ -1502,3 +1502,52 @@ function iniciarPartesDo144() {
   window.addEventListener('resize', () => { clearTimeout(relogioDoPisca); relogioDoPisca = setTimeout(() => { montarPiscaPisca(); montarMontanhasNoFim(); }, 200); });
   setTimeout(montarMontanhasNoFim, 1500);
 }
+
+function porLumiNaEntrada() {
+  if (typeof htmlDoPersonagem !== 'function' || !document.body.classList.contains('app-novo')) return;
+  [['#view-perfis .perfis-container', '.perfis-titulo'], ['#view-auth .auth-marca', '.auth-estrela']].forEach(([onde, antesDe]) => {
+    const caixa = document.querySelector(onde);
+    if (!caixa || caixa.querySelector('.entrada-lumi')) return;
+    const lumi = document.createElement('div');
+    lumi.className = 'entrada-lumi';
+    lumi.setAttribute('aria-hidden', 'true');
+    lumi.innerHTML = htmlDoPersonagem('lumi');
+    caixa.insertBefore(lumi, caixa.querySelector(antesDe));
+  });
+}
+
+(() => {
+  if (typeof document === 'undefined' || typeof MutationObserver === 'undefined') return;
+  const ligar = () => {
+    new MutationObserver(porLumiNaEntrada).observe(document.body, { attributes: true, attributeFilter: ['data-vista', 'class'] });
+    setTimeout(porLumiNaEntrada, 0);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ligar);
+  else ligar();
+})();
+
+const CHAVE_ULTIMO_ACESSO = 'lumina-sancti-ultimo-acesso';
+
+function guardarUltimoAcesso(jeito) {
+  try { localStorage.setItem(CHAVE_ULTIMO_ACESSO, jeito); } catch (e) { return; }
+}
+
+function abrirEntradaDoLogin() {
+  const tela = document.getElementById('view-auth');
+  if (!tela) return;
+  let ultimo = '';
+  try { ultimo = localStorage.getItem(CHAVE_ULTIMO_ACESSO) || ''; } catch (e) { ultimo = ''; }
+  tela.querySelectorAll('.auth-ultimo').forEach((selo) => { selo.hidden = selo.dataset.acesso !== ultimo; });
+  tela.classList.toggle('com-google', typeof LOGIN_COM_GOOGLE_ATIVO !== 'undefined' && LOGIN_COM_GOOGLE_ATIVO);
+  tela.classList.add('entrada-aberta');
+}
+
+function ligarEntradaDoLogin() {
+  const ligar = (id, acao) => { const botao = document.getElementById(id); if (botao) botao.addEventListener('click', acao); };
+  ligar('auth-com-email', () => document.getElementById('view-auth').classList.remove('entrada-aberta'));
+  ligar('auth-voltar-entrada', () => { mostrarFormularioDeLogin('entrar'); abrirEntradaDoLogin(); });
+  ligar('auth-entrada-privacidade', () => { if (typeof abrirPrivacidade === 'function') abrirPrivacidade(); });
+  ligar('auth-entrada-termos', () => { if (typeof abrirTermosDaAssinatura === 'function') abrirTermosDaAssinatura(); });
+}
+
+ligarEntradaDoLogin();

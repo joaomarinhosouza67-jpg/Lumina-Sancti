@@ -2521,8 +2521,7 @@ let promessaDaSessaoDoAparelho = null;
 
 function marcarVistaAtiva() {
   const ativa = document.querySelector('.view.active');
-  const id = ativa ? ativa.id : '';
-  if (document.body.dataset.vista !== id) document.body.dataset.vista = id;
+  if (ativa && document.body.dataset.vista !== ativa.id) document.body.dataset.vista = ativa.id;
 }
 
 (() => {
@@ -2629,6 +2628,12 @@ async function iniciarAutenticacao() {
   atualizarInterfaceDeConta();
   verificarCadastroCompleto();
   if (sessaoAtual) guardarDadosDoSiteNoAparelho();
+  mostrarContasSalvas();
+  if (sessaoAtual) lembrarConta(sessaoAtual);
+  conferirAparelho();
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) conferirAparelho();
+  });
 
   supabaseCliente.auth.onAuthStateChange((evento, sessao) => {
     if (evento === 'SIGNED_OUT' && sessaoAtual && !window.__saidaPedida && typeof enviarErroDoSite === 'function') enviarErroDoSite('Saiu da conta sem pedir', 'sessao');
@@ -2636,7 +2641,11 @@ async function iniciarAutenticacao() {
     sessaoAtual = sessao;
     atualizarInterfaceDeConta();
     verificarCadastroCompleto();
-    if (sessao && evento === 'SIGNED_IN') guardarDadosDoSiteNoAparelho();
+    if (sessao && evento === 'SIGNED_IN') {
+      guardarDadosDoSiteNoAparelho();
+      lembrarConta(sessao);
+      setTimeout(conferirAparelho, 0);
+    }
   });
 }
 
@@ -2657,6 +2666,147 @@ function idDaInstalacao() {
   }
 }
 
+const CHAVE_CONTAS_SALVAS = 'lumina-sancti-contas';
+let conferenciaDoAparelho = { quem: null, quando: 0 };
+
+function contasSalvas() {
+  try {
+    const lista = JSON.parse(localStorage.getItem(CHAVE_CONTAS_SALVAS) || '[]');
+    return Array.isArray(lista) ? lista.filter((c) => c && typeof c.email === 'string').slice(0, 5) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function guardarContasSalvas(lista) {
+  try {
+    localStorage.setItem(CHAVE_CONTAS_SALVAS, JSON.stringify(lista.slice(0, 5)));
+  } catch (e) {
+  }
+}
+
+function lembrarConta(sessao) {
+  const usuario = sessao && sessao.user;
+  if (!usuario || !usuario.email) return;
+  const dados = usuario.user_metadata || {};
+  const nome = String(dados.nome || dados.full_name || dados.name || '').slice(0, 60);
+  guardarContasSalvas([{ email: usuario.email, nome }, ...contasSalvas().filter((c) => c.email !== usuario.email)]);
+  mostrarContasSalvas();
+}
+
+function esquecerConta(email) {
+  guardarContasSalvas(contasSalvas().filter((c) => c.email !== email));
+  mostrarContasSalvas();
+}
+
+function mostrarContasSalvas() {
+  const formulario = document.getElementById('auth-form-entrar');
+  if (!formulario) return;
+  let caixa = document.getElementById('contas-salvas');
+  if (!caixa) {
+    caixa = document.createElement('div');
+    caixa.id = 'contas-salvas';
+    caixa.className = 'contas-salvas';
+    formulario.prepend(caixa);
+    caixa.addEventListener('click', (evento) => {
+      const tirar = evento.target.closest('[data-esquecer]');
+      if (tirar) {
+        esquecerConta(tirar.dataset.esquecer);
+        return;
+      }
+      const usar = evento.target.closest('[data-usar]');
+      if (!usar) return;
+      document.getElementById('entrar-email').value = usar.dataset.usar;
+      document.getElementById('entrar-senha').focus();
+    });
+  }
+  const lista = contasSalvas();
+  caixa.hidden = !lista.length;
+  caixa.textContent = '';
+  if (!lista.length) return;
+  const titulo = document.createElement('p');
+  titulo.textContent = 'Contas neste aparelho';
+  caixa.appendChild(titulo);
+  lista.forEach((conta) => {
+    const linha = document.createElement('div');
+    linha.className = 'conta-salva';
+    const usar = document.createElement('button');
+    usar.type = 'button';
+    usar.className = 'conta-salva-usar';
+    usar.dataset.usar = conta.email;
+    usar.setAttribute('translate', 'no');
+    const letra = document.createElement('i');
+    letra.textContent = (conta.nome || conta.email).charAt(0).toUpperCase();
+    const textos = document.createElement('span');
+    const nome = document.createElement('strong');
+    nome.textContent = conta.nome || conta.email;
+    textos.appendChild(nome);
+    if (conta.nome) {
+      const email = document.createElement('small');
+      email.textContent = conta.email;
+      textos.appendChild(email);
+    }
+    usar.append(letra, textos);
+    const tirar = document.createElement('button');
+    tirar.type = 'button';
+    tirar.className = 'conta-salva-tirar';
+    tirar.dataset.esquecer = conta.email;
+    tirar.setAttribute('aria-label', 'Esquecer esta conta');
+    tirar.textContent = '×';
+    linha.append(usar, tirar);
+    caixa.appendChild(linha);
+  });
+}
+
+function mostrarAparelhoBloqueado(dados) {
+  let tela = document.getElementById('aparelho-bloqueado');
+  if (!tela) {
+    tela = document.createElement('div');
+    tela.id = 'aparelho-bloqueado';
+    tela.className = 'aparelho-bloqueado';
+    tela.setAttribute('role', 'alertdialog');
+    document.body.appendChild(tela);
+  }
+  tela.textContent = '';
+  const caixa = document.createElement('div');
+  const linha = (etiqueta, texto) => {
+    const item = document.createElement(etiqueta);
+    item.textContent = texto;
+    caixa.appendChild(item);
+  };
+  linha('h2', 'Este aparelho foi bloqueado');
+  linha('p', 'A equipe do Lumina Sancti bloqueou o acesso neste aparelho.');
+  if (dados.motivo) linha('p', tr('Motivo: {motivo}', { motivo: dados.motivo }));
+  if (dados.fim) linha('p', tr('Vale até {data}.', { data: new Date(dados.fim).toLocaleDateString() }));
+  linha('p', 'Se achar que foi um engano, escreva para suporte@luminasancti.com.');
+  tela.appendChild(caixa);
+}
+
+async function conferirAparelho(forcar) {
+  if (!supabaseCliente) return false;
+  const quem = (sessaoAtual && sessaoAtual.user && sessaoAtual.user.id) || 'visitante';
+  if (!forcar && conferenciaDoAparelho.quem === quem && Date.now() - conferenciaDoAparelho.quando < 600000) return false;
+  conferenciaDoAparelho = { quem, quando: Date.now() };
+  try {
+    const { data, error } = await supabaseCliente.rpc('aparelho_conferir', { _install_id: idDaInstalacao() });
+    if (error || !data) return false;
+    if (!data.banido) {
+      const tela = document.getElementById('aparelho-bloqueado');
+      if (tela) tela.remove();
+      return false;
+    }
+    mostrarAparelhoBloqueado(data);
+    window.__saidaPedida = true;
+    try {
+      await supabaseCliente.auth.signOut({ scope: 'local' });
+    } catch (e) {
+    }
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
 async function aparelhoJaTemConta(instalacao) {
   try {
     const { data, error } = await supabaseCliente.rpc('install_status', { _install_id: instalacao });
@@ -2673,6 +2823,7 @@ async function entrarComGoogle() {
     if (feedback) feedback.textContent = 'Contas ainda não configuradas neste site.';
     return;
   }
+  if (typeof guardarUltimoAcesso === 'function') guardarUltimoAcesso('google');
   const { error } = await supabaseCliente.auth.signInWithOAuth({
     provider: 'google',
     options: {
@@ -2853,6 +3004,7 @@ async function cadastrosFechados() {
 
 function irParaLogin() {
   mostrarFormularioDeLogin('entrar');
+  if (typeof abrirEntradaDoLogin === 'function') abrirEntradaDoLogin();
   mudarDeView('view-auth');
 }
 
@@ -2954,6 +3106,8 @@ function atualizarTitulosDoLogin() {
 
 function mostrarFormularioDeLogin(nome) {
   formularioDeLoginAtual = nome;
+  const telaDeEntrada = document.getElementById('view-auth');
+  if (telaDeEntrada) telaDeEntrada.classList.remove('entrada-aberta');
   Object.entries(FORMULARIOS_DE_LOGIN).forEach(([chave, id]) => {
     const formulario = document.getElementById(id);
     if (formulario) formulario.style.display = chave === nome ? 'flex' : 'none';
@@ -2961,7 +3115,7 @@ function mostrarFormularioDeLogin(nome) {
   const comAbas = nome === 'entrar' || nome === 'cadastrar';
   const abas = document.getElementById('auth-tabs');
   if (abas) abas.style.display = comAbas ? '' : 'none';
-  ['auth-google', 'auth-divisor'].forEach((id) => {
+  ['auth-google', 'auth-google-aviso', 'auth-divisor'].forEach((id) => {
     const elemento = document.getElementById(id);
     if (elemento) elemento.style.display = comAbas && LOGIN_COM_GOOGLE_ATIVO ? '' : 'none';
   });
@@ -3067,6 +3221,7 @@ function iniciarPaginaDeAutenticacao() {
       return;
     }
     avisoDeLogin('');
+    if (typeof guardarUltimoAcesso === 'function') guardarUltimoAcesso('email');
     irDepoisDeEntrar();
   });
 
@@ -3092,6 +3247,7 @@ function iniciarPaginaDeAutenticacao() {
       return;
     }
     const instalacao = idDaInstalacao();
+    if (await conferirAparelho(true)) return;
     if (await aparelhoJaTemConta(instalacao)) {
       avisoDeLogin('Este aparelho já tem uma conta do Lumina Sancti. Entre com ela na aba Entrar.', 'erro');
       return;
@@ -3222,7 +3378,7 @@ function iniciarPaginaDeAutenticacao() {
 
 async function carregarPaginaDePerfil() {
   const feedback = document.getElementById('perfil-feedback');
-  if (!supabaseCliente || !sessaoAtual) { mudarDeView('view-auth'); return; }
+  if (!supabaseCliente || !sessaoAtual) { irParaLogin(); return; }
 
   document.getElementById('perfil-email').textContent = sessaoAtual.user.email;
   const dadosDaConta = sessaoAtual.user.user_metadata || {};
@@ -3287,6 +3443,7 @@ function iniciarPaginaDePerfil() {
         return;
       }
       if (!resp.ok || !dados?.sucesso) throw new Error('falha');
+      esquecerConta(sessaoDados.session?.user?.email);
       await supabaseCliente.auth.signOut();
       mudarDeView('view-home');
     } catch (e) {
@@ -6258,6 +6415,8 @@ function iniciarContaGooglePlanosEApp() {
   if (google) {
     google.hidden = !LOGIN_COM_GOOGLE_ATIVO;
     if (divisor) divisor.hidden = !LOGIN_COM_GOOGLE_ATIVO;
+    const aviso = document.getElementById('auth-google-aviso');
+    if (aviso) aviso.hidden = !LOGIN_COM_GOOGLE_ATIVO;
     google.addEventListener('click', entrarComGoogle);
   }
   avisarErroDoGoogle();

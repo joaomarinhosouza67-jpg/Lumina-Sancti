@@ -36,8 +36,6 @@ function desenhoDaLumiNaFigurinha(x, y, escala, rosto, extras, giro) {
     </g>`;
 }
 
-const BRACO = (d, mao) => `<path d="${d}" fill="none" stroke="#c9a232" stroke-width="5.5" stroke-linecap="round"/><circle cx="${mao[0]}" cy="${mao[1]}" r="5" fill="#ecc95c" stroke="#b8912a" stroke-width="1.2"/>`;
-
 function brilhinho(x, y, r, cor) {
   return `<path d="M${x} ${y - r} C${x + r * 0.15} ${y - r * 0.15} ${x + r * 0.15} ${y - r * 0.15} ${x + r} ${y} C${x + r * 0.15} ${y + r * 0.15} ${x + r * 0.15} ${y + r * 0.15} ${x} ${y + r} C${x - r * 0.15} ${y + r * 0.15} ${x - r * 0.15} ${y + r * 0.15} ${x - r} ${y} C${x - r * 0.15} ${y - r * 0.15} ${x - r * 0.15} ${y - r * 0.15} ${x} ${y - r} Z" fill="${cor || '#ffd76a'}"/>`;
 }
@@ -59,9 +57,7 @@ const FIGURINHAS_DO_LUMINA = [
     id: 'luminaAmem',
     rotulo: ['Amém', 'Amen', 'Amén'],
     desenho: () => desenhoDaLumiNaFigurinha(32, 6, 0.8, 'fechado', {
-      frente: `${BRACO('M28 72 Q40 90 53 94', [53, 94])}${BRACO('M92 72 Q80 90 67 94', [67, 94])}
-        <ellipse cx="56.5" cy="92" rx="5.2" ry="11" transform="rotate(16 56.5 92)" fill="#ecc95c" stroke="#b8912a" stroke-width="1.4"/>
-        <ellipse cx="63.5" cy="92" rx="5.2" ry="11" transform="rotate(-16 63.5 92)" fill="#ecc95c" stroke="#b8912a" stroke-width="1.4"/>`,
+      frente: '',
     }) + brilhinho(28, 30, 9) + brilhinho(134, 40, 7) + brilhinho(124, 14, 5, '#fff3c4'),
   },
   {
@@ -76,7 +72,7 @@ const FIGURINHAS_DO_LUMINA = [
       <rect x="57" y="54" width="26" height="58" rx="5" fill="#fff6dd" stroke="#d6b77a" stroke-width="2.4"/>
       <path d="M57 62 C62 66 66 60 70 64 C74 68 78 60 83 64" fill="none" stroke="#f0d9a6" stroke-width="3" stroke-linecap="round"/>
       <rect x="50" y="110" width="40" height="8" rx="4" fill="#d9ad4a" stroke="#a87422" stroke-width="1.6"/>
-      ${desenhoDaLumiNaFigurinha(92, 58, 0.46, 'fechado', { frente: `${BRACO('M28 72 Q40 90 53 94', [53, 94])}${BRACO('M92 72 Q80 90 67 94', [67, 94])}` })}
+      ${desenhoDaLumiNaFigurinha(92, 58, 0.46, 'fechado', { frente: `` })}
       ${brilhinho(30, 40, 7)}${brilhinho(130, 30, 6, '#fff3c4')}`,
   },
   {
@@ -99,7 +95,7 @@ const FIGURINHAS_DO_LUMINA = [
     id: 'luminaGloria',
     rotulo: ['Glória a Deus!', 'Glory to God!', '¡Gloria a Dios!'],
     desenho: () => desenhoDaLumiNaFigurinha(34, 14, 0.76, 'feliz', {
-      atras: `${BRACO('M24 58 Q10 46 12 30', [12, 28])}${BRACO('M96 58 Q110 46 108 30', [108, 28])}`,
+      atras: ``,
     }, -6) + brilhinho(24, 24, 10) + brilhinho(138, 22, 9) + brilhinho(20, 92, 6, '#fff3c4') + brilhinho(142, 88, 7, '#fff3c4')
       + '<circle cx="40" cy="12" r="3" fill="#7aa6ec"/><circle cx="120" cy="104" r="3" fill="#f29bb2"/><circle cx="30" cy="110" r="2.6" fill="#7fb35a"/><circle cx="130" cy="58" r="2.6" fill="#f29bb2"/>',
   },
@@ -145,7 +141,7 @@ const FIGURINHAS_DO_LUMINA = [
     id: 'luminaObrigado',
     rotulo: ['Obrigado!', 'Thank you!', '¡Gracias!'],
     desenho: () => desenhoDaLumiNaFigurinha(30, 4, 0.82, 'feliz', {
-      frente: `${BRACO('M24 72 Q36 92 46 98', [46, 98])}${BRACO('M96 72 Q84 92 74 98', [74, 98])}
+      frente: `
         <path d="M60 116 C40 100 34 90 40 82 C45 75 55 76 60 84 C65 76 75 75 80 82 C86 90 80 100 60 116 Z" fill="#e2546a" stroke="#a8273d" stroke-width="2.4" stroke-linejoin="round"/>
         <path d="M46 86 C48 82 52 82 54 84" fill="none" stroke="#ffd0d8" stroke-width="2.4" stroke-linecap="round"/>`,
     }) + brilhinho(24, 26, 8) + brilhinho(136, 34, 7),
@@ -165,15 +161,15 @@ const FIGURINHAS_DO_LUMINA = [
     id: 'luminaKkk',
     rotulo: ['Kkkk', 'Haha', 'Jajaja'],
     desenho: () => desenhoDaLumiNaFigurinha(30, 6, 0.82, 'rindo', {
-      atras: `${BRACO('M22 70 Q10 82 14 96', [14, 98])}${BRACO('M98 70 Q110 82 106 96', [106, 98])}`,
+      atras: ``,
     }, 12) + '<path d="M18 30 l8 6 M14 44 l9 2 M142 28 l-8 6 M146 42 l-9 2" stroke="#d9ad4a" stroke-width="3" stroke-linecap="round"/>',
   },
   {
     id: 'luminaFicaComDeus',
     rotulo: ['Fica com Deus', 'Go with God', 'Ve con Dios'],
     desenho: () => desenhoDaLumiNaFigurinha(26, 10, 0.8, 'piscando', {
-      atras: `${BRACO('M98 60 Q114 48 112 32', [112, 29])}`,
-      frente: `${BRACO('M22 72 Q14 82 16 94', [16, 96])}`,
+      atras: ``,
+      frente: '',
     }) + '<path d="M128 22 q6 6 0 12 M136 16 q10 10 0 22" fill="none" stroke="#d9ad4a" stroke-width="3" stroke-linecap="round"/>'
       + '<path d="M30 20 V40 M23 27 H37" stroke="#d9ad4a" stroke-width="4" stroke-linecap="round"/>',
   },

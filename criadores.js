@@ -124,3 +124,64 @@ if (typeof document !== 'undefined' && typeof MutationObserver !== 'undefined') 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', observar);
   else observar();
 }
+
+function perfilDoCriadorAgora() {
+  return typeof membroAtivo !== 'undefined' && membroAtivo ? membroAtivo.id : null;
+}
+
+function recarregarCriadores() {
+  document.querySelectorAll('.selo-criador, .capa-criador-chuva').forEach((x) => x.remove());
+  document.querySelectorAll('.capa-criador').forEach((x) => x.classList.remove('capa-criador'));
+  document.querySelectorAll('[data-criador-visto]').forEach((x) => x.removeAttribute('data-criador-visto'));
+  criadoresDoLumina.lista.clear();
+  criadoresDoLumina.pedido = null;
+  return carregarCriadores();
+}
+
+let perfilDasChavesPedido = null;
+
+async function desenharChavesDoCriador() {
+  const lugar = document.querySelector('#view-perfil .meu-perfil-conta');
+  const perfil = perfilDoCriadorAgora();
+  const antigas = document.getElementById('chaves-do-criador');
+  if (antigas && antigas.dataset.perfil !== perfil) antigas.remove();
+  if (!lugar || !perfil || perfilDasChavesPedido === perfil || typeof supabaseCliente === 'undefined' || !supabaseCliente || document.getElementById('chaves-do-criador')) return;
+  perfilDasChavesPedido = perfil;
+  const { data, error } = await supabaseCliente.rpc('criador_chaves', { _pid: perfil });
+  if (error || !data || typeof data.selo !== 'boolean' || document.getElementById('chaves-do-criador')) return;
+  const caixa = document.createElement('div');
+  caixa.id = 'chaves-do-criador';
+  caixa.className = 'ajustes-cartao chaves-do-criador';
+  caixa.dataset.perfil = perfil;
+  const linha = (nome, texto) => `<button type="button" role="switch" data-chave="${nome}" aria-checked="false"><span>${trDoCriador(texto)}</span><i></i></button>`;
+  caixa.innerHTML = linha('selo', 'Mostrar meu selo de criador') + linha('invisivel', 'Ficar invisível para os outros');
+  const titulo = lugar.querySelector('.perfil-secao-titulo');
+  if (titulo) titulo.after(caixa);
+  else lugar.prepend(caixa);
+  const pintar = (valores) => caixa.querySelectorAll('[data-chave]').forEach((b) => b.setAttribute('aria-checked', String(!!valores[b.dataset.chave])));
+  let atual = data;
+  pintar(atual);
+  caixa.addEventListener('click', async (e) => {
+    const botao = e.target.closest('[data-chave]');
+    if (!botao || botao.disabled) return;
+    botao.disabled = true;
+    const pedido = { _pid: perfil };
+    pedido[`_${botao.dataset.chave}`] = !atual[botao.dataset.chave];
+    const resposta = await supabaseCliente.rpc('criador_chaves', pedido);
+    botao.disabled = false;
+    if (resposta.error || !resposta.data) return;
+    atual = resposta.data;
+    pintar(atual);
+    recarregarCriadores();
+  });
+}
+
+function esquecerChavesSemBotoes() {
+  if (!document.getElementById('chaves-do-criador') && document.body.dataset.vista !== 'view-perfil') perfilDasChavesPedido = null;
+}
+
+if (typeof document !== 'undefined' && typeof MutationObserver !== 'undefined') {
+  const ligarChaves = () => new MutationObserver(() => { if (document.body.dataset.vista === 'view-perfil') setTimeout(desenharChavesDoCriador, 300); else esquecerChavesSemBotoes(); }).observe(document.body, { attributes: true, attributeFilter: ['data-vista', 'class'] });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ligarChaves);
+  else ligarChaves();
+}

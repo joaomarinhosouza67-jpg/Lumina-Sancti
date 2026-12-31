@@ -439,6 +439,7 @@ function colocarAlternadorJuntos(vista) {
   const tela = document.getElementById(vista);
   if (!tela) return;
   let seg = tela.querySelector(':scope > .tema-seg');
+  if (semCenaculosNaConta()) { if (seg) seg.remove(); return; }
   if (!seg) { seg = document.createElement('div'); seg.className = 'tema-seg'; tela.prepend(seg); }
   seg.innerHTML = [['view-cenaculos', 'cenaculos'], ['view-comunidade', 'comunidade']].map((x) => `<button type="button" class="${vista === x[0] ? 'ativa' : ''}" data-tema="nav:${x[1]}">${escDoTema(txtDoTema(x[1]))}</button>`).join('');
 }
@@ -538,9 +539,20 @@ function clicarNoMenuDoTema(id) {
   if (botao) botao.click();
 }
 
+function semCenaculosNaConta() {
+  return typeof contaLogada === 'function' && contaLogada() && typeof cenaculosLiberados !== 'undefined' && !cenaculosLiberados;
+}
+
+function abrirJuntos() {
+  const abrir = () => clicarNoMenuDoTema(semCenaculosNaConta() ? 'comunidade' : 'cenaculos');
+  if (semCenaculosNaConta() && !cenaculosConferidos && typeof atualizarSituacaoDaConta === 'function') atualizarSituacaoDaConta().then(abrir);
+  else abrir();
+}
+
 function fazerNoTema(acao) {
   const [tipo, valor] = String(acao).split(':');
-  if (tipo === 'view-home') mudarDeView('view-home');
+  if (acao === 'nav:cenaculos') abrirJuntos();
+  else if (tipo === 'view-home') mudarDeView('view-home');
   else if (tipo === 'view') { if (valor === 'view-ranking') { const b = document.querySelector('.barra-app-botao[data-destino="ranking"]'); if (b) b.click(); else mudarDeView(valor); } else mudarDeView(valor); }
   else if (tipo === 'nav') clicarNoMenuDoTema(valor);
   else if (tipo === 'santo') { fecharHistoriaDoTema(); if (typeof showDetail === 'function') showDetail(valor); }

@@ -252,26 +252,6 @@ function desenhoDaLumi() {
       <g class="lumi-corpo-todo">
         <circle class="lumi-aura" cx="60" cy="64" r="58" fill="url(#${id}-aura)"/>
         <g class="lumi-giro">
-        <g class="lumi-perna lumi-perna-esq">
-          <path class="lumi-contorno" d="M52 96 L47 118"/>
-          <path class="lumi-membro" d="M52 96 L47 118"/>
-          <ellipse cx="44" cy="120.5" rx="7" ry="4"/>
-        </g>
-        <g class="lumi-perna lumi-perna-dir">
-          <path class="lumi-contorno" d="M68 96 L73 118"/>
-          <path class="lumi-membro" d="M68 96 L73 118"/>
-          <ellipse cx="76" cy="120.5" rx="7" ry="4"/>
-        </g>
-        <g class="lumi-braco lumi-braco-esq">
-          <path class="lumi-contorno" d="M20 70 Q13 77 13 87"/>
-          <path class="lumi-membro" d="M20 70 Q13 77 13 87"/>
-          <circle cx="13" cy="89.5" r="5"/>
-        </g>
-        <g class="lumi-braco lumi-braco-dir">
-          <path class="lumi-contorno" d="M100 70 Q107 77 107 87"/>
-          <path class="lumi-membro" d="M100 70 Q107 77 107 87"/>
-          <circle cx="107" cy="89.5" r="5"/>
-        </g>
         <g class="lumi-tronco">
         <path class="lumi-corpo-borda" d="M60 5 C71 34 89 52 115 64 C89 76 71 92 60 115 C49 92 31 76 5 64 C31 52 49 34 60 5 Z"/>
         <path class="lumi-corpo" fill="url(#${id}-corpo)" d="M60 5 C71 34 89 52 115 64 C89 76 71 92 60 115 C49 92 31 76 5 64 C31 52 49 34 60 5 Z"/>

@@ -1369,6 +1369,196 @@ const TRILHAS_EXTRAS_DO_APP = {
       descricao: 'El joven que llamaba a la Eucaristía su autopista hacia el Cielo.',
     },
   },
+  'historia-igreja': {
+    pt: {
+      virtude: 'Amor à Igreja',
+      medalha: 'Igreja',
+      descricao: 'De Pentecostes até hoje: a família de Jesus pelo mundo.',
+    },
+    en: {
+      virtude: 'Love for the Church',
+      medalha: 'Church',
+      medalhaCompleta: 'Medal of the Church',
+      descricao: 'From Pentecost to today: the family of Jesus around the world.',
+    },
+    es: {
+      virtude: 'Amor a la Iglesia',
+      medalha: 'Iglesia',
+      medalhaCompleta: 'Medalla de la Iglesia',
+      descricao: 'De Pentecostés hasta hoy: la familia de Jesús por el mundo.',
+    },
+  },
+  'miguel': {
+    pt: {
+      virtude: 'Coragem',
+      medalha: 'Coragem',
+      descricao: 'O arcanjo que pergunta: quem é como Deus?',
+    },
+    en: {
+      virtude: 'Courage',
+      medalha: 'Courage',
+      medalhaCompleta: 'Medal of Courage',
+      descricao: 'The archangel who asks: who is like God?',
+    },
+    es: {
+      virtude: 'Valentía',
+      medalha: 'Valentía',
+      medalhaCompleta: 'Medalla de la Valentía',
+      descricao: 'El arcángel que pregunta: ¿quién como Dios?',
+    },
+  },
+  'pedro-paulo-apostolos': {
+    pt: {
+      virtude: 'Fidelidade',
+      medalha: 'Fidelidade',
+      descricao: 'O pescador e o perseguidor que se tornaram colunas da Igreja.',
+    },
+    en: {
+      virtude: 'Faithfulness',
+      medalha: 'Faithfulness',
+      medalhaCompleta: 'Medal of Faithfulness',
+      descricao: 'The fisherman and the persecutor who became pillars of the Church.',
+    },
+    es: {
+      virtude: 'Fidelidad',
+      medalha: 'Fidelidad',
+      medalhaCompleta: 'Medalla de la Fidelidad',
+      descricao: 'El pescador y el perseguidor que fueron columnas de la Iglesia.',
+    },
+  },
+  'agostinho': {
+    pt: {
+      virtude: 'Busca da verdade',
+      medalha: 'Verdade',
+      descricao: 'O coração inquieto que procurou a verdade e encontrou Deus.',
+    },
+    en: {
+      virtude: 'Search for truth',
+      medalha: 'Truth',
+      medalhaCompleta: 'Medal of Truth',
+      descricao: 'The restless heart that sought the truth and found God.',
+    },
+    es: {
+      virtude: 'Búsqueda de la verdad',
+      medalha: 'Verdad',
+      medalhaCompleta: 'Medalla de la Verdad',
+      descricao: 'El corazón inquieto que buscó la verdad y encontró a Dios.',
+    },
+  },
+  'jorge': {
+    pt: {
+      virtude: 'Bravura',
+      medalha: 'Bravura',
+      descricao: 'O soldado mártir que mostra que o bem vence o mal.',
+    },
+    en: {
+      virtude: 'Bravery',
+      medalha: 'Bravery',
+      medalhaCompleta: 'Medal of Bravery',
+      descricao: 'The soldier martyr who shows that good defeats evil.',
+    },
+    es: {
+      virtude: 'Bravura',
+      medalha: 'Bravura',
+      medalhaCompleta: 'Medalla de la Bravura',
+      descricao: 'El soldado mártir que muestra que el bien vence al mal.',
+    },
+  },
+  'frei-galvao': {
+    pt: {
+      virtude: 'Paz e caridade',
+      medalha: 'Caridade',
+      descricao: 'O primeiro santo nascido no Brasil, homem de paz e de caridade.',
+    },
+    en: {
+      virtude: 'Peace and charity',
+      medalha: 'Charity',
+      medalhaCompleta: 'Medal of Charity',
+      descricao: 'The first saint born in Brazil, a man of peace and charity.',
+    },
+    es: {
+      virtude: 'Paz y caridad',
+      medalha: 'Caridad',
+      medalhaCompleta: 'Medalla de la Caridad',
+      descricao: 'El primer santo nacido en Brasil, hombre de paz y caridad.',
+    },
+  },
+  'cecilia': {
+    pt: {
+      virtude: 'Louvor',
+      medalha: 'Louvor',
+      descricao: 'A mártir que cantava a Deus no coração, padroeira da música.',
+    },
+    en: {
+      virtude: 'Praise',
+      medalha: 'Praise',
+      medalhaCompleta: 'Medal of Praise',
+      descricao: 'The martyr who sang to God in her heart, patroness of music.',
+    },
+    es: {
+      virtude: 'Alabanza',
+      medalha: 'Alabanza',
+      medalhaCompleta: 'Medalla de la Alabanza',
+      descricao: 'La mártir que cantaba a Dios en el corazón, patrona de la música.',
+    },
+  },
+  'santa-luzia': {
+    pt: {
+      virtude: 'Luz',
+      medalha: 'Luz',
+      descricao: 'A jovem de Siracusa que levou a luz de Cristo até o fim.',
+    },
+    en: {
+      virtude: 'Light',
+      medalha: 'Light',
+      medalhaCompleta: 'Medal of Light',
+      descricao: 'The young woman of Syracuse who carried the light of Christ to the end.',
+    },
+    es: {
+      virtude: 'Luz',
+      medalha: 'Luz',
+      medalhaCompleta: 'Medalla de la Luz',
+      descricao: 'La joven de Siracusa que llevó la luz de Cristo hasta el final.',
+    },
+  },
+  'tomas-aquino': {
+    pt: {
+      virtude: 'Sabedoria',
+      medalha: 'Sabedoria',
+      descricao: 'O mestre que mostrou que fé e razão caminham juntas.',
+    },
+    en: {
+      virtude: 'Wisdom',
+      medalha: 'Wisdom',
+      medalhaCompleta: 'Medal of Wisdom',
+      descricao: 'The teacher who showed that faith and reason walk together.',
+    },
+    es: {
+      virtude: 'Sabiduría',
+      medalha: 'Sabiduría',
+      medalhaCompleta: 'Medalla de la Sabiduría',
+      descricao: 'El maestro que mostró que la fe y la razón caminan juntas.',
+    },
+  },
+  'jose-anchieta': {
+    pt: {
+      virtude: 'Missão',
+      medalha: 'Missão',
+      descricao: 'O Apóstolo do Brasil, que aprendeu a língua do povo para anunciar Jesus.',
+    },
+    en: {
+      virtude: 'Mission',
+      medalha: 'Mission',
+      medalhaCompleta: 'Medal of Mission',
+      descricao: 'The Apostle of Brazil, who learned the people\'s language to proclaim Jesus.',
+    },
+    es: {
+      virtude: 'Misión',
+      medalha: 'Misión',
+      medalhaCompleta: 'Medalla de la Misión',
+      descricao: 'El Apóstol de Brasil, que aprendió la lengua del pueblo para anunciar a Jesús.',
+    },
+  },
 };
 
 function escaparHtmlDaTrilha(texto) {
@@ -1812,7 +2002,7 @@ function renderizarTrilhas() {
       return `
         <div class="no-wrapper ${deslocamentos[i % deslocamentos.length]}" style="--i:${i}">
           <button class="no-licao ${classe}" data-trilha="${trilha.slug}" data-indice="${i}" aria-label="${rotuloAcessivel}">
-            ${classe === 'atual' ? `<span class="no-balao">${tt('comecar_balao')}</span>` : ''}
+            ${classe === 'atual' ? `<span class="no-balao">${tt('comecar_balao')}</span>${typeof htmlDoPersonagem === 'function' ? `<span class="no-lumi" aria-hidden="true">${htmlDoPersonagem('lumi')}</span>` : ''}` : ''}
             <span class="no-circulo">${simbolo}</span>
             ${estrelas ? `<span class="no-estrelas" aria-hidden="true">${'<i class="cheia"></i>'.repeat(estrelas)}${'<i></i>'.repeat(3 - estrelas)}</span>` : ''}
             <span class="no-rotulo">${licao.titulo}</span>
@@ -2447,6 +2637,7 @@ function finalizarLicao() {
   }
   const hojeDaMissao = dataLocalISO(new Date());
   if (typeof marcarMissaoDeHojeNoWidget === 'function') marcarMissaoDeHojeNoWidget();
+  if (typeof contarMissaoParaAvaliar === 'function') contarMissaoParaAvaliar();
   const ofensivaSubiu = estado.diaDaUltimaMissao !== hojeDaMissao;
   estado.diaDaUltimaMissao = hojeDaMissao;
   const perfeita = acertosDePrimeira === total && !anterior;
@@ -2885,6 +3076,7 @@ async function finalizarLicaoNoServidor() {
   const ofensivaSubiu = !!membro && Number(r.streak) > Number(antesDaMissao.ofensiva || 0);
   if (membro) Object.assign(membro, { fe: r.faith_total, ofensiva: r.streak, santidade: r.santidade });
   if (typeof marcarMissaoDeHojeNoWidget === 'function') marcarMissaoDeHojeNoWidget();
+  if (typeof contarMissaoParaAvaliar === 'function') contarMissaoParaAvaliar();
 
   const mostrarFimDaMissao = () => {
   if (corpo) {

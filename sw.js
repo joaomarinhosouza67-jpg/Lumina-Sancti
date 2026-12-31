@@ -1,4 +1,4 @@
-const CACHE_NOME = 'lumina-sancti-1.40.8';
+const CACHE_NOME = 'lumina-sancti-1.40.9';
 const CACHE_DO_WIDGET = 'lumina-widget';
 const ETIQUETA_DO_WIDGET = 'lumina-dia';
 const ARQUIVOS_ESSENCIAIS = [
@@ -51,6 +51,10 @@ const ARQUIVOS_ESSENCIAIS = [
   './retrospectiva.js',
   './ligas-3d.js',
   './widget.js',
+  './avaliar.js',
+  './widgets/lumi-aviso-sorriso.png',
+  './widgets/lumi-aviso-quase.png',
+  './widgets/lumi-aviso-triste.png',
   './historias.js',
   './trilhas.js',
   './perfis.js',
@@ -76,6 +80,7 @@ const ARQUIVOS_ESSENCIAIS = [
   './tema-app.js',
   './capas/xadrez-larga.webp',
   './capas/damas-larga.webp',
+  './capas/entrada.svg',
   './santos/chiara-luce.svg',
   './santos/albertina-berkenbrock.svg',
   './favicon.svg',
@@ -133,6 +138,19 @@ self.addEventListener('fetch', (evento) => {
   );
 });
 
+const BOTOES_DO_AVISO = {
+  pt: { 'lumina-ofensiva': 'Fazer a missão', 'lumina-misericordia': 'Rezar o terço' },
+  en: { 'lumina-ofensiva': 'Do the mission', 'lumina-misericordia': 'Pray the chaplet' },
+  es: { 'lumina-ofensiva': 'Hacer la misión', 'lumina-misericordia': 'Rezar la coronilla' },
+};
+
+function visualDoAviso(tag, ehMensagem, idioma, hora) {
+  if (ehMensagem) return { icon: './icon-192.png' };
+  const carinha = tag !== 'lumina-ofensiva' || hora < 18 ? 'sorriso' : (hora >= 21 ? 'triste' : 'quase');
+  const botao = (BOTOES_DO_AVISO[idioma] || BOTOES_DO_AVISO.pt)[tag];
+  return Object.assign({ icon: `./widgets/lumi-aviso-${carinha}.png` }, botao ? { actions: [{ action: 'abrir', title: botao }] } : {});
+}
+
 self.addEventListener('push', (evento) => {
   let dados = {};
   try {
@@ -153,14 +171,13 @@ self.addEventListener('push', (evento) => {
       }
       const olhando = janelas.some((janela) => janela.focused && janela.visibilityState === 'visible');
       if (ehMensagem && olhando) return undefined;
-      return self.registration.showNotification(titulo, {
+      return meuDiaDoWidget().catch(() => null).then((meu) => self.registration.showNotification(titulo, Object.assign({
         body: dados.texto || '',
-        icon: './icon-192.png',
         badge: './badge-estrela.png',
         tag: dados.tag || 'lumina-sancti',
         renotify: true,
         data: { url: endereco },
-      });
+      }, visualDoAviso(dados.tag, ehMensagem, meu && meu.idioma, new Date().getHours()))));
     })
   );
 });

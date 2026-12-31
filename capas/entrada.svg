@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460" preserveAspectRatio="xMidYMax slice">
+<defs>
+<linearGradient id="ceu" x1="0" y1="0" x2="0" y2="320" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#171d4a"/>
+<stop offset="0.34" stop-color="#4b3a78"/>
+<stop offset="0.6" stop-color="#b65f7f"/>
+<stop offset="0.8" stop-color="#ee9570"/>
+<stop offset="1" stop-color="#ffd694"/>
+</linearGradient>
+<radialGradient id="brilho" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#fff0bd" stop-opacity="0.85"/>
+<stop offset="0.45" stop-color="#ffd27a" stop-opacity="0.35"/>
+<stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="sol" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#fff6d2"/>
+<stop offset="1" stop-color="#ffcf73"/>
+</linearGradient>
+<linearGradient id="longe" x1="0" y1="256" x2="0" y2="340" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#9a6f98"/>
+<stop offset="1" stop-color="#53527f"/>
+</linearGradient>
+<linearGradient id="meio" x1="0" y1="296" x2="0" y2="390" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#4c5a86"/>
+<stop offset="1" stop-color="#27406a"/>
+</linearGradient>
+<linearGradient id="perto" x1="0" y1="350" x2="0" y2="440" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#22406a"/>
+<stop offset="1" stop-color="#132950"/>
+</linearGradient>
+<linearGradient id="chao" x1="0" y1="404" x2="0" y2="452" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#152c52"/>
+<stop offset="1" stop-color="#0f2140"/>
+</linearGradient>
+<linearGradient id="caminho" x1="0" y1="268" x2="0" y2="452" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#ffe3ac"/>
+<stop offset="0.6" stop-color="#d9b27f" stop-opacity="0.85"/>
+<stop offset="1" stop-color="#d9b27f" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<rect width="400" height="460" fill="url(#ceu)"/>
+<g fill="#fff6dd">
+<circle cx="38" cy="46" r="1.4"/><circle cx="92" cy="22" r="1"/><circle cx="142" cy="66" r="1.2"/><circle cx="196" cy="30" r="0.9"/>
+<circle cx="248" cy="58" r="1.1"/><circle cx="372" cy="36" r="1.3"/><circle cx="352" cy="118" r="0.9"/><circle cx="64" cy="112" r="0.9"/>
+<circle cx="178" cy="118" r="0.8"/><circle cx="24" cy="158" r="1"/><circle cx="282" cy="24" r="0.8"/><circle cx="118" cy="148" r="0.7"/>
+</g>
+<circle cx="310" cy="84" r="42" fill="url(#brilho)"/>
+<path d="M310 52C312 74 316 80 338 84C316 88 312 94 310 124C308 94 304 88 282 84C304 80 308 74 310 52Z" fill="#fff4cf"/>
+<circle cx="268" cy="272" r="124" fill="url(#brilho)"/>
+<circle cx="268" cy="272" r="52" fill="url(#sol)"/>
+<path d="M0 292C60 254 122 256 178 284C232 310 304 250 400 266L400 460L0 460Z" fill="url(#longe)"/>
+<g>
+<path d="M96 268V245L114 231L132 245V268Z" fill="#f7e7cc"/>
+<path d="M91 247L114 228L137 247L133 250L114 234L95 250Z" fill="#8a3f4f"/>
+<path d="M132 268V250H146V268Z" fill="#e7cfae"/>
+<path d="M130 251L139 243L149 251Z" fill="#8a3f4f"/>
+<path d="M112.6 214H115.4V219H120V221.8H115.4V230H112.6V221.8H108V219H112.6Z" fill="#ffe3ac"/>
+<path d="M108 268V259C108 251 120 251 120 259V268Z" fill="#5a2f45"/>
+<circle cx="114" cy="245" r="3.6" fill="#ffc861"/>
+<rect x="137" y="255" width="4" height="7" rx="2" fill="#ffc861"/>
+</g>
+<g fill="#343a66">
+<ellipse cx="80" cy="256" rx="5.5" ry="16"/><ellipse cx="71" cy="262" rx="4.5" ry="12"/><ellipse cx="159" cy="261" rx="5" ry="14"/>
+</g>
+<path d="M0 320C74 290 152 298 216 328C282 358 342 302 400 308L400 460L0 460Z" fill="url(#meio)"/>
+<g fill="#1f3159">
+<ellipse cx="34" cy="304" rx="7" ry="21"/><ellipse cx="47" cy="312" rx="5" ry="14"/><ellipse cx="352" cy="306" rx="6" ry="18"/><ellipse cx="366" cy="311" rx="4.5" ry="12"/>
+</g>
+<path d="M0 378C92 338 172 362 238 386C304 408 352 372 400 362L400 460L0 460Z" fill="url(#perto)"/>
+<path d="M0 428C104 400 202 418 282 436C334 446 372 432 400 424L400 460L0 460Z" fill="url(#chao)"/>
+<path d="M150 460C132 414 252 402 240 376C228 352 118 356 116 326C114 305 134 291 110 268L118 268C152 288 140 304 148 318C164 340 268 346 276 374C288 410 196 424 248 460Z" fill="url(#caminho)"/>
+</svg>

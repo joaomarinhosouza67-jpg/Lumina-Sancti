@@ -7146,3 +7146,33 @@ body.catalogo-interno #view-home .vitrine-fileiras { display: none; }
 .suporte-ia-aviso { display: flex; align-items: center; gap: 10px; margin: 4px 0 10px; padding: 10px 14px; border-radius: 14px; border: 1px solid rgba(240, 207, 122, 0.45); background: rgba(240, 207, 122, 0.12); font-size: 0.9rem; font-weight: 700; line-height: 1.4; }
 .suporte-ia-aviso[hidden] { display: none; }
 .suporte-ia-aviso svg { flex: 0 0 auto; width: 22px; height: 22px; color: #e2a72e; }
+.contas-salvas { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
+.contas-salvas[hidden] { display: none; }
+#view-auth .contas-salvas p { margin: 0; font-size: 0.82rem; color: rgba(240, 232, 213, 0.72); }
+.conta-salva { display: flex; align-items: stretch; border: 1px solid var(--secondary-color); border-radius: 12px; overflow: hidden; }
+#view-auth .auth-form .conta-salva button { margin: 0; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; color: #f0e8d5; font: inherit; cursor: pointer; }
+#view-auth .auth-form .conta-salva .conta-salva-usar { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 9px 12px; text-align: left; }
+.conta-salva-usar i { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 700; background: linear-gradient(135deg, #f5d982, #c9a24b); color: #1a1405; }
+.conta-salva-usar span { display: flex; flex-direction: column; min-width: 0; }
+.conta-salva-usar strong, .conta-salva-usar small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.conta-salva-usar small { opacity: 0.7; font-size: 0.78rem; }
+#view-auth .auth-form .conta-salva .conta-salva-tirar { flex: none; width: 44px; font-size: 1.3rem; opacity: 0.6; }
+#view-auth .auth-form .conta-salva button:hover, #view-auth .auth-form .conta-salva button:focus-visible { background: rgba(245, 217, 130, 0.14); opacity: 1; }
+.aparelho-bloqueado { position: fixed; inset: 0; z-index: 99990; display: flex; align-items: center; justify-content: center; padding: 24px; overflow: auto; background: radial-gradient(circle at 50% 30%, #1a2350, #070a1c); text-align: center; }
+.aparelho-bloqueado > div { max-width: 420px; }
+.aparelho-bloqueado h2 { color: #f5d982; font-size: 1.5rem; margin: 0 0 14px; }
+.aparelho-bloqueado p { color: #f5ecd2; line-height: 1.5; margin: 0 0 10px; }
+.lumina-nota-ia { margin: 8px 0 0; font-size: 0.78rem; line-height: 1.4; text-align: center; opacity: 0.72; }
+#view-ia .lumina-nota-ia { width: 100%; max-width: 860px; margin-left: auto; margin-right: auto; }
+
+#avaliar-app { position: fixed; inset: 0; z-index: 9000; display: flex; align-items: flex-end; justify-content: center; background: rgba(4, 6, 16, 0.62); }
+.avaliar-folha { width: min(440px, 100%); display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 20px 22px calc(18px + env(safe-area-inset-bottom)); border-radius: 26px 26px 0 0; background: var(--t-sup, #141b3f); color: var(--t-texto, #f5f3ea); text-align: center; box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.35); animation: avaliarSobe 0.35s ease both; }
+.avaliar-lumi { width: 96px; height: 112px; }
+.avaliar-folha h3 { margin: 0; font: 700 1.3rem var(--font-text); }
+.avaliar-estrelas { display: flex; gap: 8px; padding: 6px; border: 0; background: none; cursor: pointer; }
+.avaliar-estrelas svg { width: 40px; height: 40px; fill: none; stroke: #e0a92e; stroke-width: 1.6; stroke-linejoin: round; }
+.avaliar-sim { width: 100%; min-height: 50px; border: 0; border-radius: 999px; background: #f0cf7a; color: #241a02; font: 800 1rem var(--font-text); cursor: pointer; }
+.avaliar-nao { min-height: 44px; padding: 0 18px; border: 0; background: none; color: inherit; opacity: 0.75; font: 700 0.95rem var(--font-text); cursor: pointer; }
+@keyframes avaliarSobe { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (min-width: 700px) { #avaliar-app { align-items: center; } .avaliar-folha { border-radius: 26px; } }
+@media (prefers-reduced-motion: reduce) { .avaliar-folha { animation: none; } }
