@@ -880,7 +880,7 @@ body.app-novo #view-perfis .perfis-fundo::before { content: ''; position: absolu
 @keyframes aguaDosPerfis { to { background-position: 0 0, 0 26px, 0 0; } }
 body.app-novo #view-perfis .perfis-titulo { font-family: 'Bricolage Grotesque', var(--font-title); font-weight: 800; color: #f7e3ae; }
 body.app-novo #view-perfis .perfis-grade { align-items: flex-start; gap: 30px 14px; }
-body.app-novo #view-perfis .perfis-grade .perfil-cartao { --cor: #e2b04a; --fundo-a: #8a5f1a; --fundo-b: #33210a; --vez: 0s; width: 210px; max-width: 210px; gap: 16px; background: none; }
+body.app-novo #view-perfis .perfis-grade .perfil-cartao { --cor: #e2b04a; --fundo-a: #8a5f1a; --fundo-b: #33210a; --vez: 0s; width: 170px; max-width: 170px; gap: 14px; background: none; }
 body.app-novo #view-perfis .perfis-grade .perfil-cartao:nth-child(2) { --cor: #86a8ff; --fundo-a: #2f4fb8; --fundo-b: #101b4a; --vez: 0.12s; }
 body.app-novo #view-perfis .perfis-grade .perfil-cartao:nth-child(3) { --cor: #c592ff; --fundo-a: #6d39a8; --fundo-b: #241045; --vez: 0.24s; }
 body.app-novo #view-perfis .perfis-grade .perfil-cartao:nth-child(4) { --cor: #55d8c6; --fundo-a: #14766f; --fundo-b: #052a29; --vez: 0.36s; }
@@ -890,29 +890,29 @@ body.app-novo #view-perfis .perfis-grade .perfil-cartao:hover { transform: none;
 body.app-novo #view-perfis .perfis-grade .perfil-avatar-wrap { position: relative; display: block; border-radius: 50%; transform-origin: 50% 100%; animation: gotaCai 0.75s cubic-bezier(0.3, 0.6, 0.45, 1) var(--vez) backwards, gotaBoia 3.4s ease-in-out calc(var(--vez) + 0.9s) infinite; transition: scale 0.18s cubic-bezier(0.3, 1.8, 0.5, 1); }
 body.app-novo #view-perfis .perfis-grade .perfil-cartao .perfil-avatar-wrap::before { content: none; }
 body.app-novo #view-perfis .perfis-grade .perfil-cartao:not(.perfil-adicionar) .perfil-avatar-wrap::after { content: ''; position: absolute; left: 17%; top: 7%; width: 44%; height: 24%; border-radius: 50%; background: radial-gradient(ellipse, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 70%); transform: rotate(-24deg); pointer-events: none; }
-body.app-novo #view-perfis .perfis-grade .avatar-grande { width: 176px; height: 176px; box-shadow: 0 0 0 3px #050407, 0 0 0 7px var(--cor), 0 0 42px -2px var(--cor), inset 0 -18px 30px rgba(0, 0, 0, 0.35); }
+body.app-novo #view-perfis .perfis-grade .avatar-grande { width: 136px; height: 136px; box-shadow: 0 0 0 3px #050407, 0 0 0 7px var(--cor), 0 0 42px -2px var(--cor), inset 0 -18px 30px rgba(0, 0, 0, 0.35); }
 body.app-novo #view-perfis .perfis-grade .avatar-grande[style*='#0f172a'] { background: radial-gradient(circle at 35% 28%, var(--fundo-a), var(--fundo-b)) !important; color: #fff3d0 !important; }
 body.app-novo #view-perfis .perfis-grade .avatar-grande .icone { width: 58%; height: 58%; }
 body.app-novo #view-perfis .perfis-grade .perfil-cartao:hover .perfil-avatar-wrap, body.app-novo #view-perfis .perfis-grade .perfil-cartao:focus-visible .perfil-avatar-wrap { scale: 1.07 0.96; }
 body.app-novo #view-perfis .perfis-grade .perfil-cartao:active .perfil-avatar-wrap { scale: 1.18 0.82; }
-body.app-novo #view-perfis .perfis-grade .perfil-nome { font-family: 'Bricolage Grotesque', var(--font-text); font-weight: 800; color: #fff; font-size: 1.45rem; }
+body.app-novo #view-perfis .perfis-grade .perfil-nome { font-family: 'Bricolage Grotesque', var(--font-text); font-weight: 800; color: #fff; font-size: 1.15rem; }
 body.app-novo #view-perfis .perfis-grade .perfil-tag { background: rgba(255, 214, 130, 0.14); color: #ffe39c; border-color: rgba(240, 207, 122, 0.45); margin-top: -8px; }
 body.app-novo #view-perfis .perfis-grade .perfil-adicionar .avatar-adicionar { background: rgba(255, 255, 255, 0.04); box-shadow: none; border: 2px dashed rgba(240, 207, 122, 0.55); color: #f0cf7a; }
 @keyframes gotaCai { 0% { opacity: 0; transform: translateY(-70vh) scale(0.8, 1.3); } 8% { opacity: 1; } 52% { transform: translateY(0) scale(1.26, 0.72); } 68% { transform: translateY(-14px) scale(0.9, 1.12); } 82% { transform: translateY(0) scale(1.08, 0.93); } 92% { transform: scale(0.97, 1.03); } 100% { opacity: 1; transform: translateY(0) scale(1, 1); } }
 @keyframes gotaBoia { 0%, 100% { transform: translateY(0) scale(1, 1); } 50% { transform: translateY(-9px) scale(0.985, 1.02); } }
 @media (max-width: 640px) {
-  body.app-novo #view-perfis .perfis-grade .perfil-cartao { width: calc(50% - 7px); max-width: 182px; }
-  body.app-novo #view-perfis .perfis-grade .avatar-grande { width: min(37vw, 148px); height: min(37vw, 148px); }
+  body.app-novo #view-perfis .perfis-grade .perfil-cartao { width: calc(50% - 7px); max-width: 140px; }
+  body.app-novo #view-perfis .perfis-grade .avatar-grande { width: min(28vw, 112px); height: min(28vw, 112px); }
 }
 @media (prefers-reduced-motion: reduce) {
   body.app-novo #view-perfis .perfis-grade .perfil-avatar-wrap, body.app-novo #view-perfis .perfis-fundo::before { animation: none; }
 }
 body.app-novo.intro-ativa #view-perfis .perfis-grade .perfil-avatar-wrap { animation: none; opacity: 0; }
 @media (min-width: 900px) and (min-height: 700px) {
-  body.app-novo #view-perfis .perfis-grade { gap: 40px; }
-  body.app-novo #view-perfis .perfis-grade .perfil-cartao { width: 240px; max-width: 240px; }
-  body.app-novo #view-perfis .perfis-grade .avatar-grande { width: 208px; height: 208px; }
-  body.app-novo #view-perfis .perfis-grade .perfil-nome { font-size: 1.7rem; }
+  body.app-novo #view-perfis .perfis-grade { gap: 34px; }
+  body.app-novo #view-perfis .perfis-grade .perfil-cartao { width: 186px; max-width: 186px; }
+  body.app-novo #view-perfis .perfis-grade .avatar-grande { width: 152px; height: 152px; }
+  body.app-novo #view-perfis .perfis-grade .perfil-nome { font-size: 1.3rem; }
 }
 body.app-novo #view-auth { --painel: #0f2140; --cena: url(capas/entrada-paisagem.webp); background: var(--painel); }
 body.app-novo #view-auth.tela-dourada { --painel: #050407; --cena: url(capas/entrada-noite.webp); }
