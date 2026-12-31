@@ -27,7 +27,7 @@ function festaDaReacao(botao, tipo) {
 function nomeDoSantoDoMarco(slug) {
   const santo = typeof santosData !== 'undefined' ? santosData.find((s) => s.id === slug) : null;
   if (santo && santo.nome) return typeof textoDoSanto === 'function' ? textoDoSanto(santo).nome : santo.nome;
-  return String(slug || '').split('-').map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join(' ');
+  return String(slug || '').split('-').map((p, i) => (i && ['de', 'da', 'do', 'das', 'dos', 'e'].includes(p) ? p : p.charAt(0).toUpperCase() + p.slice(1))).join(' ');
 }
 
 function tituloDoMarco(m) {

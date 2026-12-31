@@ -920,6 +920,43 @@ async function carregarTrilhasDaConta() {
   exibirTrilhas(slug);
 }
 
+let perfilSemProgresso = null;
+let pedidoDoProgresso = null;
+
+function progressoDoPerfilPendente() {
+  return contaLogada() && !!membroAtivo && !estadoEmMemoriaDaConta && perfilSemProgresso !== membroAtivo.id && !precisaDaFaixa(membroAtivo);
+}
+
+function garantirProgressoDoPerfil() {
+  if (!progressoDoPerfilPendente()) return Promise.resolve(false);
+  if (pedidoDoProgresso) return pedidoDoProgresso;
+  const perfil = membroAtivo;
+  pedidoDoProgresso = (async () => {
+    try {
+      const trilhas = await carregarConteudoDoServidor();
+      const [resPerfil, resProgresso] = await Promise.all([
+        supabaseCliente.rpc('get_profile', { _pid: perfil.id }),
+        supabaseCliente.from('lesson_progress').select('lesson_id, stars, times_completed').eq('profile_id', perfil.id),
+      ]);
+      if (resPerfil.error) throw resPerfil.error;
+      if (resProgresso.error) throw resProgresso.error;
+      if (!membroAtivo || membroAtivo.id !== perfil.id) return false;
+      if (!estadoEmMemoriaDaConta) {
+        Object.assign(membroAtivo, membroDoPerfil(resPerfil.data));
+        estadoEmMemoriaDaConta = estadoDoServidor(membroAtivo, resProgresso.data, trilhas);
+      }
+      return true;
+    } catch (e) {
+      perfilSemProgresso = perfil.id;
+      setTimeout(() => { perfilSemProgresso = null; }, 15000);
+      return true;
+    } finally {
+      pedidoDoProgresso = null;
+    }
+  })();
+  return pedidoDoProgresso;
+}
+
 function renderizarFaixaDaConta() {
   const faixa = document.getElementById('trilhas-conta');
   const nota = document.getElementById('trilhas-nota');
@@ -1370,14 +1407,14 @@ async function desenharLigaDaSemana(lista, dados) {
   const souFundador = typeof meuCargoNaLiga === 'function' && meuCargoNaLiga() === 'fundador' && typeof htmlDoTopoDoFundador === 'function';
   const topo = (souFundador ? htmlDoTopoDoFundador(dados.termina_em) : (typeof htmlDoTopoDaSemana === 'function' ? htmlDoTopoDaSemana(indice, dados.termina_em) : ''))
     + (typeof htmlDoResultadoDaSemana === 'function' ? htmlDoResultadoDaSemana(dados.resultado) : '')
-    + (typeof htmlDasZonasDaSemana === 'function' && linhas.length ? htmlDasZonasDaSemana(sobem, descem) : '');
+    + (!rankingEmLista() && typeof htmlDasZonasDaSemana === 'function' && linhas.length ? htmlDasZonasDaSemana(sobem, descem) : '');
   let corpo;
   if (dados.desenvolvedor) {
     corpo = `<p class="ranking-dev">${tr('Perfil de desenvolvedor: você não aparece no ranking.')}</p>${htmlDoRanking(itens, tr('Ainda não há ninguém na liga desta semana.'))}`;
   } else if (!dados.participando) {
     corpo = `<div class="ranking-entrar">${icone('trofeu')}<p>${tr('Faça uma missão esta semana para entrar na liga.')}</p><button type="button" class="licao-botao" id="ranking-fazer-missao">${tr('Fazer uma missão')}</button></div>`;
   } else {
-    corpo = htmlDoRanking(itens, tr('Ainda não há ninguém na liga desta semana.'));
+    corpo = htmlDoRanking(itens, tr('Ainda não há ninguém na liga desta semana.'), sobem, descem);
   }
   lista.innerHTML = topo + corpo;
   ligarCliquesDoRanking(lista);
@@ -1400,7 +1437,7 @@ function atributosDoRanking(item) {
 function linhaDoRanking(item, ordem) {
   const { tag, atributos } = atributosDoRanking(item);
   return `
-    <${tag} class="ranking-linha${item.destaque ? ' destaque' : ''}${item.zona ? ` zona-${item.zona}` : ''}"${atributos} style="--i:${ordem || 0}">
+    <${tag} class="ranking-linha${item.destaque ? ' destaque' : ''}${item.zona ? ` zona-${item.zona}` : ''}${item.posicao <= 3 ? ` lugar-${item.posicao}` : ''}"${atributos} style="--i:${ordem || 0}">
       <span class="ranking-posicao">${item.posicao}</span>
       ${desenharAvatar(item.avatar, item.fotoUrl, 'pequeno')}
       <span class="ranking-nome">${escaparTexto(item.nome)}${item.destaque ? ' <small>você</small>' : ''}</span>
@@ -1424,8 +1461,27 @@ function lugarNoPodio(item) {
     </${tag}>`;
 }
 
-function htmlDoRanking(itens, vazio) {
+function rankingEmLista() {
+  return document.body.classList.contains('tema-app');
+}
+
+function faixaDaZona(classe, texto) {
+  return `<p class="liga-faixa ${classe}">${icone('seta-cima')}<span>${tr(texto)}</span>${icone('seta-cima')}</p>`;
+}
+
+function htmlDaListaCorrida(itens, sobem, descem) {
+  const partes = [];
+  itens.forEach((item, i) => {
+    if (descem > 0 && i > 0 && i === itens.length - descem) partes.push(faixaDaZona('desce', 'Zona de rebaixamento'));
+    partes.push(linhaDoRanking(item, i));
+    if (sobem > 0 && i === sobem - 1) partes.push(faixaDaZona('sobe', 'Zona de promoção'));
+  });
+  return `<div class="ranking-resto ranking-corrido">${partes.join('')}</div>`;
+}
+
+function htmlDoRanking(itens, vazio, sobem, descem) {
   if (!itens.length) return `<div class="amigo-vazio">${typeof htmlDoAmigoDaTelaVazia === 'function' ? htmlDoAmigoDaTelaVazia('ranking') : ''}<p class="painel-vazio">${vazio}</p></div>`;
+  if (rankingEmLista()) return htmlDaListaCorrida(itens, Number(sobem) || 0, Number(descem) || 0);
   itens.forEach((item, i) => { item.lugar = i + 1; });
   const podio = itens.slice(0, Math.min(3, itens.length));
   const resto = itens.slice(podio.length);

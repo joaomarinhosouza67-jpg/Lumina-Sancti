@@ -1,7 +1,7 @@
 const TEXTOS_DO_TEMA = {
   pt: {
     hoje: 'Hoje', trilhas: 'Trilhas', rezar: 'Rezar', jogar: 'Jogar', juntos: 'Juntos', lumina: 'Lumina', voce: 'Você', bomDia: 'Bom dia', boaTarde: 'Boa tarde', boaNoite: 'Boa noite', visitante: 'peregrino',
-    seuDia: 'Seu dia', deTotal: '{n} de {total}', evangelho: 'Evangelho de hoje', oracaoManha: 'Oração da manhã', missao: 'Missão da trilha', santoDoDia: 'Santo do dia', continuar: 'Continuar', xadrez: 'Xadrez com a Lumina',
+    seuDia: 'Seu dia', deTotal: '{n} de {total}', evangelho: 'Evangelho de hoje', oracaoManha: 'Oração da manhã', missao: 'Missão da trilha', santoDoDia: 'Santo do dia', santoParaConhecer: 'Santo para conhecer hoje', continuar: 'Continuar', xadrez: 'Xadrez com a Lumina',
     natal: 'Tempo do Natal', natalTexto: 'Nasceu para nós o Salvador.', faltam: 'Faltam {n} dias para {ano}', falta: 'Falta 1 dia para {ano}', feliz: 'Feliz {ano}', sortear: 'Sortear meu santo de {ano}', meuSanto: 'Seu santo de {ano}',
     conhecer: 'Conhecer a história', ofensiva: 'Ofensiva', dias: 'dias seguidos', dia: 'dia seguido', fe: 'Fé', santidade: 'Santidade', agoraManha: 'Agora de manhã', agoraTarde: 'Agora à tarde', agoraNoite: 'Antes de dormir',
     terco: 'Terço', oracoes: 'Orações', novenas: 'Novenas', leitura: 'Evangelho', exame: 'Exame', pedidos: 'Pedidos', intencoes: 'Intenções', dormir: 'Para dormir', tercoLongo: 'Santo Terço', exameLongo: 'Exame de consciência',
@@ -12,7 +12,7 @@ const TEXTOS_DO_TEMA = {
   },
   en: {
     hoje: 'Today', trilhas: 'Paths', rezar: 'Pray', jogar: 'Play', juntos: 'Together', lumina: 'Lumina', voce: 'You', bomDia: 'Good morning', boaTarde: 'Good afternoon', boaNoite: 'Good evening', visitante: 'pilgrim',
-    seuDia: 'Your day', deTotal: '{n} of {total}', evangelho: "Today's Gospel", oracaoManha: 'Morning prayer', missao: 'Path mission', santoDoDia: 'Saint of the day', continuar: 'Continue', xadrez: 'Chess with Lumina',
+    seuDia: 'Your day', deTotal: '{n} of {total}', evangelho: "Today's Gospel", oracaoManha: 'Morning prayer', missao: 'Path mission', santoDoDia: 'Saint of the day', santoParaConhecer: 'A saint to meet today', continuar: 'Continue', xadrez: 'Chess with Lumina',
     natal: 'Christmas season', natalTexto: 'A Savior has been born to us.', faltam: '{n} days until {ano}', falta: '1 day until {ano}', feliz: 'Happy {ano}', sortear: 'Draw my saint for {ano}', meuSanto: 'Your saint for {ano}',
     conhecer: 'Read the story', ofensiva: 'Streak', dias: 'days in a row', dia: 'day in a row', fe: 'Faith', santidade: 'Holiness', agoraManha: 'This morning', agoraTarde: 'This afternoon', agoraNoite: 'Before sleep',
     terco: 'Rosary', oracoes: 'Prayers', novenas: 'Novenas', leitura: 'Gospel', exame: 'Examen', pedidos: 'Requests', intencoes: 'Intentions', dormir: 'Bedtime', tercoLongo: 'Holy Rosary', exameLongo: 'Examination of conscience',
@@ -23,7 +23,7 @@ const TEXTOS_DO_TEMA = {
   },
   es: {
     hoje: 'Hoy', trilhas: 'Rutas', rezar: 'Rezar', jogar: 'Jugar', juntos: 'Juntos', lumina: 'Lumina', voce: 'Tú', bomDia: 'Buenos días', boaTarde: 'Buenas tardes', boaNoite: 'Buenas noches', visitante: 'peregrino',
-    seuDia: 'Tu día', deTotal: '{n} de {total}', evangelho: 'Evangelio de hoy', oracaoManha: 'Oración de la mañana', missao: 'Misión de la ruta', santoDoDia: 'Santo del día', continuar: 'Continuar', xadrez: 'Ajedrez con Lumina',
+    seuDia: 'Tu día', deTotal: '{n} de {total}', evangelho: 'Evangelio de hoy', oracaoManha: 'Oración de la mañana', missao: 'Misión de la ruta', santoDoDia: 'Santo del día', santoParaConhecer: 'Un santo para conocer hoy', continuar: 'Continuar', xadrez: 'Ajedrez con Lumina',
     natal: 'Tiempo de Navidad', natalTexto: 'Nos ha nacido el Salvador.', faltam: 'Faltan {n} días para {ano}', falta: 'Falta 1 día para {ano}', feliz: 'Feliz {ano}', sortear: 'Sortear mi santo de {ano}', meuSanto: 'Tu santo de {ano}',
     conhecer: 'Conocer la historia', ofensiva: 'Racha', dias: 'días seguidos', dia: 'día seguido', fe: 'Fe', santidade: 'Santidad', agoraManha: 'Esta mañana', agoraTarde: 'Esta tarde', agoraNoite: 'Antes de dormir',
     terco: 'Rosario', oracoes: 'Oraciones', novenas: 'Novenas', leitura: 'Evangelio', exame: 'Examen', pedidos: 'Peticiones', intencoes: 'Intenciones', dormir: 'Para dormir', tercoLongo: 'Santo Rosario', exameLongo: 'Examen de conciencia',
@@ -138,6 +138,7 @@ function carregarSantoDoDiaDoTema() {
     const hoje = new Date();
     const chave = diaDoTema(hoje).slice(5);
     const doAno = Math.floor((hoje - new Date(hoje.getFullYear(), 0, 0)) / 86400000);
+    temaNovo.diaDeFesta = !!lista.festas[chave];
     temaNovo.doDia = lista.festas[chave] || lista.ordem[doAno % lista.ordem.length] || '';
     desenharTelaDoTema();
   }).catch(() => { });
@@ -342,8 +343,8 @@ function fraseDeHoje() {
   return `<section class="tema-cartao tema-frase"><small>${escDoTema(txtDoTema('frase'))}</small><blockquote translate="no">${escDoTema(texto)}</blockquote>${nome ? `<button type="button" data-tema="santo:${escDoTema(f.santo)}">${fotoDoTema(f.santo)}<span>${escDoTema(nome)}</span></button>` : ''}</section>`;
 }
 
-function santoDoDiaNoHoje(id) {
-  return id ? `<section class="tema-cartao tema-santo-dia-cel"><b>${escDoTema(txtDoTema('santoDoDia'))}</b><button type="button" class="tema-cont cheio" data-tema="santo:${escDoTema(id)}">${fotoDoTema(id, true)}<p>${escDoTema(nomeDoSantoDoTema(id))}</p></button></section>` : '';
+function santoDoDiaNoHoje(id, classe) {
+  return id ? `<section class="tema-cartao tema-santo-linha${classe}"><button type="button" data-tema="santo:${escDoTema(id)}"><span class="tema-ic">${svgDoTema('estrela')}</span><span><small>${escDoTema(txtDoTema(temaNovo.diaDeFesta ? 'santoDoDia' : 'santoParaConhecer'))}</small><b>${escDoTema(nomeDoSantoDoTema(id))}</b></span></button></section>` : '';
 }
 
 function htmlDeHoje() {
@@ -358,7 +359,7 @@ function htmlDeHoje() {
   return `${cabecalhoDeHoje()}
   ${rolavelDoTema(`<div class="tema-historias">${historias.map((id) => `<button type="button" class="tema-historia ${vistos.includes(id) ? 'vista' : ''}" data-tema="historia:${id}"><i>${fotoDoTema(id)}</i><span>${escDoTema(nomeDoSantoDoTema(id).replace(/^(São|Santo|Santa|Beato|Beata|A|O) /, ''))}</span></button>`).join('')}<button type="button" class="tema-historia todos" data-tema="catalogo"><i><b>${svgDoTema('santos')}</b></i><span>${escDoTema(txtDoTema('verTodos'))}</span></button></div>`)}
   ${cartaoDeNatal()}
-  ${santoDoDiaNoHoje(doDia)}
+  ${santoDoDiaNoHoje(doDia, ' tema-santo-dia-cel')}
   ${fraseDeHoje()}
   <section class="tema-cartao"><div class="tema-dia"><svg class="tema-anel" viewBox="0 0 56 56" aria-hidden="true"><circle class="f" cx="28" cy="28" r="22"/><circle class="v" cx="28" cy="28" r="22" style="stroke-dashoffset:${138 - (138 * n) / itens.length}"/></svg><div><b>${escDoTema(txtDoTema('seuDia'))}</b><span>${escDoTema(txtDoTema('deTotal', { n, total: itens.length }))}</span></div></div>
     ${itens.map((i) => `<div class="tema-item ${feitos.includes(i[0]) ? 'feito' : ''}"><button type="button" class="tema-item-abrir" data-tema="${escDoTema(i[3])}" data-dia="${i[0]}"><span class="tema-ic">${svgDoTema(i[1])}</span><p>${escDoTema(i[2])}${i[4] ? `<small>${escDoTema(i[4])}</small>` : ''}</p></button><button type="button" class="tema-marca" data-tema="marcar:${i[0]}" aria-pressed="${feitos.includes(i[0])}" aria-label="${escDoTema(i[2])}">${svgDoTema('ok')}</button></div>`).join('')}
@@ -405,7 +406,7 @@ function htmlDeVoce() {
 
 function htmlDaDireita() {
   const doDia = temaNovo.doDia && santoDoTema(temaNovo.doDia) ? temaNovo.doDia : '';
-  return `${cartaoDaOfensiva()}${doDia ? `<section class="tema-cartao"><b>${escDoTema(txtDoTema('santoDoDia'))}</b><button type="button" class="tema-cont cheio" data-tema="santo:${doDia}">${fotoDoTema(doDia, true)}<p>${escDoTema(nomeDoSantoDoTema(doDia))}</p></button></section>` : ''}`;
+  return `${cartaoDaOfensiva()}${santoDoDiaNoHoje(doDia, '')}`;
 }
 
 function pintarNoTema(id, html) {
@@ -474,7 +475,7 @@ function arrumarLigasDoTema() {
   const m = membroDoTema();
   if (!lista || !m || !document.body.classList.contains('tema-app') || typeof posicoesDaPessoa !== 'function') return;
   if (!lista.children.length || lista.querySelector('.tema-rank-extra, .perfis-carregando')) return;
-  lista.insertAdjacentHTML('afterbegin', cartaoDoMeuRank(m));
+  lista.insertAdjacentHTML('beforeend', cartaoDoMeuRank(m));
   lista.insertAdjacentHTML('beforeend', galeriaDasLigas(m));
 }
 

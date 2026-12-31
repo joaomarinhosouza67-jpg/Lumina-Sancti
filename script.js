@@ -4437,16 +4437,49 @@ function chaveDoSantoDeDevocao() {
   return `lumina-sancti-santo-devocao-${perfil}`;
 }
 
+function santosDeDevocaoDaConta() {
+  const meta = typeof sessaoAtual !== 'undefined' && sessaoAtual && sessaoAtual.user && sessaoAtual.user.user_metadata;
+  return (meta && meta.santos_de_devocao) || {};
+}
+
+function santoDeDevocaoDoAparelho() {
+  try { return localStorage.getItem(chaveDoSantoDeDevocao()) || localStorage.getItem('lumina-sancti-santo-devocao-aparelho') || ''; } catch (e) { return ''; }
+}
+
 function santoDeDevocao() {
-  try { return localStorage.getItem(chaveDoSantoDeDevocao()) || ''; } catch (e) { return ''; }
+  const perfil = typeof membroAtivo !== 'undefined' && membroAtivo && membroAtivo.id;
+  const daConta = perfil ? santosDeDevocaoDaConta()[perfil] : undefined;
+  return typeof daConta === 'string' ? daConta : santoDeDevocaoDoAparelho();
+}
+
+function guardarSantoDeDevocaoNaConta(id) {
+  const perfil = typeof membroAtivo !== 'undefined' && membroAtivo && membroAtivo.id;
+  if (!perfil || typeof supabaseCliente === 'undefined' || !supabaseCliente || !sessaoAtual || !sessaoAtual.user) return;
+  const todos = Object.assign({}, santosDeDevocaoDaConta(), { [perfil]: id || '' });
+  sessaoAtual.user.user_metadata = Object.assign({}, sessaoAtual.user.user_metadata || {}, { santos_de_devocao: todos });
+  Promise.resolve(supabaseCliente.auth.updateUser({ data: { santos_de_devocao: todos } })).catch(() => {});
+}
+
+function subirSantoDeDevocao() {
+  const perfil = typeof membroAtivo !== 'undefined' && membroAtivo && membroAtivo.id;
+  if (!perfil || typeof santosDeDevocaoDaConta()[perfil] === 'string') return;
+  const local = santoDeDevocaoDoAparelho();
+  if (!local) return;
+  guardarSantoDeDevocaoNaConta(local);
+  try { localStorage.removeItem('lumina-sancti-santo-devocao-aparelho'); } catch (e) {
+  }
 }
 
 function definirSantoDeDevocao(id) {
   try {
     if (id) localStorage.setItem(chaveDoSantoDeDevocao(), id);
-    else localStorage.removeItem(chaveDoSantoDeDevocao());
+    else {
+      localStorage.removeItem(chaveDoSantoDeDevocao());
+      localStorage.removeItem('lumina-sancti-santo-devocao-aparelho');
+    }
   } catch (e) {
   }
+  guardarSantoDeDevocaoNaConta(id);
 }
 
 function botaoDeDevocao(id) {

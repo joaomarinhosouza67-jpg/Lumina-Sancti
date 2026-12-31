@@ -811,6 +811,9 @@ function acaoDoMeuPerfil(id, icone, texto) {
 
 function blocoDasInsignias() {
   if (typeof carregarProgressoTrilhas !== 'function' || typeof trilhasEmUso !== 'function' || typeof trilhaConcluida !== 'function') return '';
+  if (typeof progressoDoPerfilPendente === 'function' && progressoDoPerfilPendente()) {
+    return `<section class="perfil-secao"><h4 class="perfil-secao-titulo">${tr('Insígnias')}</h4><p class="perfis-carregando">${tr('Carregando...')}</p></section>`;
+  }
   let trilhas = [];
   let estado = null;
   try {
@@ -1109,6 +1112,11 @@ function blocoDoPassaporte() {
 }
 
 function abrirPassaporte() {
+  if (typeof progressoDoPerfilPendente === 'function' && progressoDoPerfilPendente()) {
+    janelaDoCenaculo(tr('Passaporte do peregrino'), `<p class="perfis-carregando">${tr('Carregando...')}</p>`);
+    garantirProgressoDoPerfil().then((pronto) => { if (pronto) abrirPassaporte(); });
+    return;
+  }
   const feitas = trilhasTerminadas();
   const visitas = visitasDoPassaporte();
   const carimbados = SANTUARIOS.filter((s) => s.trilhas.some((t) => feitas.has(t))).length;
@@ -1301,6 +1309,11 @@ function teclaDoAlbum(evento) {
 
 function abrirAlbumDeSantos(opcoes) {
   const deAmigo = !!(opcoes && opcoes.cartas);
+  if (!deAmigo && typeof progressoDoPerfilPendente === 'function' && progressoDoPerfilPendente()) {
+    janelaDoCenaculo(tr('Meu álbum de santos'), `<p class="perfis-carregando">${tr('Carregando...')}</p>`);
+    garantirProgressoDoPerfil().then((pronto) => { if (pronto) abrirAlbumDeSantos(opcoes); });
+    return;
+  }
   const cartas = deAmigo ? opcoes.cartas : cartasDoAlbum();
   const comTrilha = deAmigo ? new Set() : new Set(trilhasDoAlbum().map((trilha) => trilha.santoId).filter(Boolean));
   const rotulos = { secreta: tr('Secreta'), lendaria: tr('Lendária'), epica: tr('Épica'), rara: tr('Rara'), comum: tr('Comum') };
@@ -1658,6 +1671,12 @@ async function renderizarMeuPerfil() {
   const lugar = document.getElementById('meu-perfil-cabecalho');
   if (!lugar) return;
   const perfil = (typeof membroAtivo !== 'undefined' && membroAtivo) || null;
+  if (perfil && typeof progressoDoPerfilPendente === 'function' && progressoDoPerfilPendente()) {
+    garantirProgressoDoPerfil().then((pronto) => {
+      if (pronto && membroAtivo && membroAtivo.id === perfil.id) renderizarMeuPerfil();
+    });
+  }
+  if (perfil && typeof subirSantoDeDevocao === 'function') subirSantoDeDevocao();
   const meta = metadadosDaConta();
   const nomeDaConta = meta.nome || meta.full_name || '';
   const nome = perfil ? perfil.nome : (nomeDaConta || 'Minha conta');

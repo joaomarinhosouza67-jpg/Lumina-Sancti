@@ -316,7 +316,70 @@ function minutosQueFaltam(ate) {
   return falta > 0 ? Math.ceil(falta / 60000) : 0;
 }
 
+const PRECOS_DAS_GEMAS = { santidade: 40, fe_dobro: 80, protecao: 150 };
+
+function svgDaGema(tamanho) {
+  return `<svg class="gema" viewBox="0 0 48 48" width="${tamanho}" height="${tamanho}" aria-hidden="true"><path d="M13 7h22l9 12-20 23L4 19z" fill="#2fa8f0"/><path d="M13 7h22l-5 12H18z" fill="#9adcff"/><path d="M13 7l5 12H4z" fill="#58c2fb"/><path d="M35 7l-5 12h14z" fill="#1e8fd8"/><path d="M4 19h14l6 23z" fill="#2a9ae0"/><path d="M44 19H30l-6 23z" fill="#1576bd"/><path d="M16 10h8l-3 6h-8z" fill="#fff" opacity=".6"/></svg>`;
+}
+
+function gemasDoPerfil() {
+  return Number((caixasDoDia.mochila || {}).gemas || 0);
+}
+
+function desenharGemas() {
+  const painel = document.getElementById('trilhas-stats');
+  if (!painel || !document.body.classList.contains('tema-app')) return;
+  let botao = painel.querySelector('.stat-gemas');
+  if (!perfilDosBaus() || !caixasDoDia.mochila) {
+    if (botao) botao.remove();
+    return;
+  }
+  if (!botao) {
+    botao = document.createElement('button');
+    botao.type = 'button';
+    botao.className = 'stat stat-gemas';
+    botao.addEventListener('click', abrirLojaDeGemas);
+    painel.appendChild(botao);
+  }
+  botao.setAttribute('aria-label', `${trDoBau('Gemas')}: ${gemasDoPerfil()}`);
+  botao.innerHTML = `<span class="stat-icone">${svgDaGema(22)}</span><span class="stat-valor">${gemasDoPerfil()}</span>`;
+}
+
+function abrirLojaDeGemas() {
+  const tem = gemasDoPerfil();
+  const frascos = (caixasDoDia.mochila || {}).frascos || {};
+  const linhas = Object.keys(PRECOS_DAS_GEMAS).map((tipo) => {
+    const quantos = Number(frascos[tipo] || 0);
+    const preco = PRECOS_DAS_GEMAS[tipo];
+    const cheio = quantos >= (tipo === 'protecao' ? 2 : 20);
+    return `<li>${svgDoFrasco(tipo, 40)}<span><strong>${escaparDoBau(trDoBau(FRASCOS_DE_AZEITE[tipo].nome))}</strong><small>×${quantos}</small></span><button type="button" data-trocar="${tipo}"${cheio || tem < preco ? ' disabled' : ''}>${svgDaGema(16)}<b>${preco}</b></button></li>`;
+  }).join('');
+  const fundo = janelaDoBau(`
+    <strong class="bau-titulo">${trDoBau('Loja')}</strong>
+    <p class="loja-saldo">${svgDaGema(30)}<b>${tem}</b></p>
+    <ul class="loja-linhas">${linhas}</ul>
+    <p class="frasco-aviso" id="loja-aviso" aria-live="polite"></p>
+    <div class="bau-botoes"><button type="button" class="bau-botao bau-botao-claro" id="loja-fechar">${trDoBau('Fechar')}</button></div>`, 'janela-frasco janela-loja');
+  fundo.querySelector('#loja-fechar').addEventListener('click', fecharJanelaDoBau);
+  fundo.querySelectorAll('[data-trocar]').forEach((botao) => botao.addEventListener('click', async () => {
+    botao.disabled = true;
+    try {
+      await chamarDosBaus('gemas_trocar', { _tipo: botao.dataset.trocar });
+      const mochila = await chamarDosBaus('baus_meus');
+      if (mochila) caixasDoDia.mochila = mochila;
+      tocarSomDoBau('abrir');
+      desenharMochila();
+      abrirLojaDeGemas();
+    } catch (e) {
+      const aviso = fundo.querySelector('#loja-aviso');
+      if (aviso) aviso.textContent = trDoBau('Não deu para trocar agora. Tente de novo.');
+      botao.disabled = false;
+    }
+  }));
+}
+
 function desenharMochila() {
+  desenharGemas();
   const lugar = document.getElementById('mochila-cartao');
   const dados = caixasDoDia.mochila;
   if (!lugar) return;
@@ -617,7 +680,8 @@ async function abrirBau(id, tipo, opcoes) {
     fundo.classList.add('aberto');
     const premios = fundo.querySelector('#bau-premios');
     const itens = [`<span class="bau-premio bau-premio-fe" style="--i:0">${typeof estrelaDaFe === 'function' ? estrelaDaFe('fe-grande') : iconeDoBau('estrela')}<b>+${Number(resultado.fe) || 0}</b><small>${trDoBau('de Fé')}</small></span>`]
-      .concat((resultado.frascos || []).map((t, i) => `<span class="bau-premio" style="--i:${i + 1}">${svgDoFrasco(t, 46)}<small>${escaparDoBau(trDoBau((FRASCOS_DE_AZEITE[t] || {}).nome || t))}</small></span>`));
+      .concat(Number(resultado.gemas) ? [`<span class="bau-premio bau-premio-gemas" style="--i:1">${svgDaGema(46)}<b>+${Number(resultado.gemas)}</b><small>${trDoBau('gemas')}</small></span>`] : [])
+      .concat((resultado.frascos || []).map((t, i) => `<span class="bau-premio" style="--i:${i + 2}">${svgDoFrasco(t, 46)}<small>${escaparDoBau(trDoBau((FRASCOS_DE_AZEITE[t] || {}).nome || t))}</small></span>`));
     const itemDoBau = typeof htmlDoItemDoBau === 'function' ? htmlDoItemDoBau(resultado.item, itens.length) : '';
     if (premios) {
       premios.innerHTML = itens.join('') + itemDoBau;
@@ -627,6 +691,8 @@ async function abrirBau(id, tipo, opcoes) {
     const membro = typeof obterMembroAtivo === 'function' ? obterMembroAtivo() : null;
     if (membro && typeof membro.fe === 'number') membro.fe += Number(resultado.fe) || 0;
     if (typeof estadoEmMemoriaDaConta !== 'undefined' && estadoEmMemoriaDaConta && typeof estadoEmMemoriaDaConta.fe === 'number') estadoEmMemoriaDaConta.fe += Number(resultado.fe) || 0;
+    if (caixasDoDia.mochila && resultado.total_gemas !== undefined) caixasDoDia.mochila.gemas = Number(resultado.total_gemas) || 0;
+    desenharGemas();
     redesenharDepoisDoBau = true;
   };
   await pedido;

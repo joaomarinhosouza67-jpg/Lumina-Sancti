@@ -1559,6 +1559,51 @@ const TRILHAS_EXTRAS_DO_APP = {
       descricao: 'El Apóstol de Brasil, que aprendió la lengua del pueblo para anunciar a Jesús.',
     },
   },
+  "joao-maria-vianney": {"pt": {"virtude": "Zelo pelas almas", "medalha": "Confissão", "descricao": "O humilde padre de Ars, que passava o dia perdoando em nome de Jesus."}, "en": {"virtude": "Zeal for souls", "medalha": "Confession", "medalhaCompleta": "Medal of Confession", "descricao": "The humble priest of Ars, who spent his days forgiving in the name of Jesus."}, "es": {"virtude": "Celo por las almas", "medalha": "la Confesión", "medalhaCompleta": "Medalla de la Confesión", "descricao": "El humilde cura de Ars, que pasaba el día perdonando en nombre de Jesús."}},
+  "inacio-loyola": {"pt": {"virtude": "Discernimento", "medalha": "Discernimento", "descricao": "O soldado ferido que aprendeu a buscar a maior glória de Deus."}, "en": {"virtude": "Discernment", "medalha": "Discernment", "medalhaCompleta": "Medal of Discernment", "descricao": "The wounded soldier who learned to seek the greater glory of God."}, "es": {"virtude": "Discernimiento", "medalha": "Discernimiento", "medalhaCompleta": "Medalla de Discernimiento", "descricao": "El soldado herido que aprendió a buscar la mayor gloria de Dios."}},
+  "francisco-xavier": {"pt": {"virtude": "Espírito missionário", "medalha": "Missão", "descricao": "O missionário que levou o nome de Jesus até o outro lado do mundo."}, "en": {"virtude": "Missionary spirit", "medalha": "Mission", "medalhaCompleta": "Medal of Mission", "descricao": "The missionary who carried the name of Jesus to the other side of the world."}, "es": {"virtude": "Espíritu misionero", "medalha": "la Misión", "medalhaCompleta": "Medalla de la Misión", "descricao": "El misionero que llevó el nombre de Jesús hasta el otro lado del mundo."}},
+  "joana-darc": {"pt": {"virtude": "Coragem", "medalha": "Coragem", "descricao": "A jovem que confiou em Deus e não teve medo de obedecer."}, "en": {"virtude": "Courage", "medalha": "Courage", "medalhaCompleta": "Medal of Courage", "descricao": "The young woman who trusted God and was not afraid to obey."}, "es": {"virtude": "Valentía", "medalha": "la Valentía", "medalhaCompleta": "Medalla de la Valentía", "descricao": "La joven que confió en Dios y no tuvo miedo de obedecer."}},
+  "domingos-savio": {"pt": {"virtude": "Alegria", "medalha": "Alegria Santa", "descricao": "O menino de 14 anos que quis ser santo sendo alegre."}, "en": {"virtude": "Joy", "medalha": "Holy Joy", "medalhaCompleta": "Medal of Holy Joy", "descricao": "The 14-year-old boy who wanted to be a saint by being joyful."}, "es": {"virtude": "Alegría", "medalha": "la Santa Alegría", "medalhaCompleta": "Medalla de la Santa Alegría", "descricao": "El chico de 14 años que quiso ser santo estando alegre."}},
+  "pastorinhos-fatima": {"pt": {"virtude": "Oração", "medalha": "Rosário", "descricao": "As crianças de Fátima, que rezaram pela paz e pela conversão."}, "en": {"virtude": "Prayer", "medalha": "Rosary", "medalhaCompleta": "Medal of Rosary", "descricao": "The children of Fatima, who prayed for peace and conversion."}, "es": {"virtude": "Oración", "medalha": "el Rosario", "medalhaCompleta": "Medalla de el Rosario", "descricao": "Los niños de Fátima, que rezaron por la paz y la conversión."}},
+  "maria-goretti": {"pt": {"virtude": "Perdão", "medalha": "Perdão", "descricao": "A menina que perdoou de todo o coração."}, "en": {"virtude": "Forgiveness", "medalha": "Forgiveness", "medalhaCompleta": "Medal of Forgiveness", "descricao": "The girl who forgave with all her heart."}, "es": {"virtude": "Perdón", "medalha": "el Perdón", "medalhaCompleta": "Medalla de el Perdón", "descricao": "La niña que perdonó de todo corazón."}},
+  "vicente-paulo": {"pt": {"virtude": "Caridade", "medalha": "Caridade", "descricao": "O padre que ensinou a França a cuidar dos pobres."}, "en": {"virtude": "Charity", "medalha": "Charity", "medalhaCompleta": "Medal of Charity", "descricao": "The priest who taught France to care for the poor."}, "es": {"virtude": "Caridad", "medalha": "la Caridad", "medalhaCompleta": "Medalla de la Caridad", "descricao": "El sacerdote que enseñó a Francia a cuidar de los pobres."}},
+  "catarina-sena": {"pt": {"virtude": "Fortaleza", "medalha": "Verdade", "descricao": "A jovem que falava com coragem e amor até ao Papa."}, "en": {"virtude": "Fortitude", "medalha": "Truth", "medalhaCompleta": "Medal of Truth", "descricao": "The young woman who spoke with courage and love even to the Pope."}, "es": {"virtude": "Fortaleza", "medalha": "la Verdad", "medalhaCompleta": "Medalla de la Verdad", "descricao": "La joven que hablaba con valentía y amor hasta al Papa."}},
+  "bernadete": {"pt": {"virtude": "Humildade", "medalha": "Humildade", "descricao": "A menina de Lourdes que contou o que viu, com simplicidade."}, "en": {"virtude": "Humility", "medalha": "Humility", "medalhaCompleta": "Medal of Humility", "descricao": "The girl from Lourdes who simply told what she saw."}, "es": {"virtude": "Humildad", "medalha": "la Humildad", "medalhaCompleta": "Medalla de la Humildad", "descricao": "La niña de Lourdes que contó con sencillez lo que vio."}},
+  "sao-patricio": {"pt": {"virtude": "Perseverança", "medalha": "Irlanda", "descricao": "O jovem escravizado que voltou para levar Cristo à Irlanda."}, "en": {"virtude": "Perseverance", "medalha": "Ireland", "medalhaCompleta": "Medal of Ireland", "descricao": "The enslaved young man who returned to bring Christ to Ireland."}, "es": {"virtude": "Perseverancia", "medalha": "Irlanda", "medalhaCompleta": "Medalla de Irlanda", "descricao": "El joven esclavizado que volvió para llevar a Cristo a Irlanda."}},
+  "sao-nicolau": {"pt": {"virtude": "Generosidade", "medalha": "Generosidade", "descricao": "O bispo que dava presentes em segredo."}, "en": {"virtude": "Generosity", "medalha": "Generosity", "medalhaCompleta": "Medal of Generosity", "descricao": "The bishop who gave gifts in secret."}, "es": {"virtude": "Generosidad", "medalha": "la Generosidad", "medalhaCompleta": "Medalla de la Generosidad", "descricao": "El obispo que hacía regalos en secreto."}},
+  "juan-diego": {"pt": {"virtude": "Simplicidade", "medalha": "Guadalupe", "descricao": "O indígena a quem Maria falou como mãe."}, "en": {"virtude": "Simplicity", "medalha": "Guadalupe", "medalhaCompleta": "Medal of Guadalupe", "descricao": "The Indigenous man to whom Mary spoke as a mother."}, "es": {"virtude": "Sencillez", "medalha": "Guadalupe", "medalhaCompleta": "Medalla de Guadalupe", "descricao": "El indígena a quien María habló como madre."}},
+  "maria-madalena": {"pt": {"virtude": "Fidelidade", "medalha": "Ressurreição", "descricao": "A discípula que viu o Ressuscitado e correu para anunciar."}, "en": {"virtude": "Faithfulness", "medalha": "Resurrection", "medalhaCompleta": "Medal of Resurrection", "descricao": "The disciple who saw the Risen Lord and ran to tell the news."}, "es": {"virtude": "Fidelidad", "medalha": "la Resurrección", "medalhaCompleta": "Medalla de la Resurrección", "descricao": "La discípula que vio al Resucitado y corrió a anunciarlo."}},
+  "filipe-neri": {"pt": {"virtude": "Alegria", "medalha": "Bom Humor", "descricao": "O padre brincalhão que ensinava Roma a ser santa com alegria."}, "en": {"virtude": "Cheerfulness", "medalha": "Good Humour", "medalhaCompleta": "Medal of Good Humour", "descricao": "The playful priest who taught Rome to be holy with joy."}, "es": {"virtude": "Alegría", "medalha": "el Buen Humor", "medalhaCompleta": "Medalla de el Buen Humor", "descricao": "El sacerdote bromista que enseñaba a Roma a ser santa con alegría."}},
+  "madre-paulina": {"pt": {"virtude": "Serviço", "medalha": "Serviço", "descricao": "A santa do Brasil que começou cuidando de uma doente num casebre."}, "en": {"virtude": "Service", "medalha": "Service", "medalhaCompleta": "Medal of Service", "descricao": "Brazil's saint who began by nursing a sick woman in a shack."}, "es": {"virtude": "Servicio", "medalha": "el Servicio", "medalhaCompleta": "Medalla de el Servicio", "descricao": "La santa de Brasil que empezó cuidando a una enferma en una choza."}},
+  "rosa-lima": {"pt": {"virtude": "Penitência", "medalha": "Rosa", "descricao": "A primeira santa das Américas, que rezava num quartinho no jardim."}, "en": {"virtude": "Penance", "medalha": "Rose", "medalhaCompleta": "Medal of Rose", "descricao": "The first saint of the Americas, who prayed in a little room in her garden."}, "es": {"virtude": "Penitencia", "medalha": "la Rosa", "medalhaCompleta": "Medalla de la Rosa", "descricao": "La primera santa de América, que rezaba en un cuartito del jardín."}},
+  "martin-porres": {"pt": {"virtude": "Humildade", "medalha": "Fraternidade", "descricao": "O irmão da vassoura, amigo dos pobres e dos animais."}, "en": {"virtude": "Humility", "medalha": "Brotherhood", "medalhaCompleta": "Medal of Brotherhood", "descricao": "The brother with the broom, friend of the poor and of animals."}, "es": {"virtude": "Humildad", "medalha": "la Fraternidad", "medalhaCompleta": "Medalla de la Fraternidad", "descricao": "El hermano de la escoba, amigo de los pobres y de los animales."}},
+  "edith-stein": {"pt": {"virtude": "Busca da verdade", "medalha": "Verdade", "descricao": "A filósofa que procurou a verdade até encontrá-la na cruz."}, "en": {"virtude": "Search for truth", "medalha": "Truth", "medalhaCompleta": "Medal of Truth", "descricao": "The philosopher who sought the truth until she found it in the cross."}, "es": {"virtude": "Búsqueda de la verdad", "medalha": "la Verdad", "medalhaCompleta": "Medalla de la Verdad", "descricao": "La filósofa que buscó la verdad hasta hallarla en la cruz."}},
+  "pier-giorgio": {"pt": {"virtude": "Amor aos pobres", "medalha": "Rumo ao Alto", "descricao": "O jovem montanhista que subia alto e descia até os pobres."}, "en": {"virtude": "Love for the poor", "medalha": "To the Heights", "medalhaCompleta": "Medal of To the Heights", "descricao": "The young mountaineer who climbed high and stooped to the poor."}, "es": {"virtude": "Amor a los pobres", "medalha": "Hacia lo Alto", "medalhaCompleta": "Medalla de Hacia lo Alto", "descricao": "El joven montañero que subía alto y bajaba hasta los pobres."}},
+  "igreja-missa": {"pt": {"virtude": "Gratidão", "medalha": "Cálice", "descricao": "Passo a passo pela Missa, para participar entendendo."}, "en": {"virtude": "Gratitude", "medalha": "Chalice", "medalhaCompleta": "Medal of Chalice", "descricao": "Step by step through the Mass, to take part with understanding."}, "es": {"virtude": "Gratitud", "medalha": "el Cáliz", "medalhaCompleta": "Medalla de el Cáliz", "descricao": "Paso a paso por la Misa, para participar entendiendo."}},
+  "igreja-sacramentos": {"pt": {"virtude": "Graça", "medalha": "Fonte", "descricao": "Os sinais pelos quais Deus age na vida do cristão."}, "en": {"virtude": "Grace", "medalha": "Spring", "medalhaCompleta": "Medal of Spring", "descricao": "The signs through which God acts in a Christian's life."}, "es": {"virtude": "Gracia", "medalha": "la Fuente", "medalhaCompleta": "Medalla de la Fuente", "descricao": "Los signos por los que Dios actúa en la vida del cristiano."}},
+  "igreja-ano-liturgico": {"pt": {"virtude": "Vigilância", "medalha": "Círio", "descricao": "Os tempos, as cores e as grandes festas ao longo do ano."}, "en": {"virtude": "Watchfulness", "medalha": "Paschal Candle", "medalhaCompleta": "Medal of Paschal Candle", "descricao": "The seasons, colours and great feasts through the year."}, "es": {"virtude": "Vigilancia", "medalha": "el Cirio", "medalhaCompleta": "Medalla de el Cirio", "descricao": "Los tiempos, los colores y las grandes fiestas del año."}},
+  "igreja-mandamentos": {"pt": {"virtude": "Retidão", "medalha": "Tábuas", "descricao": "O caminho do amor a Deus e ao próximo, do Sinai a Jesus."}, "en": {"virtude": "Uprightness", "medalha": "Tablets", "medalhaCompleta": "Medal of Tablets", "descricao": "The way of love of God and neighbour, from Sinai to Jesus."}, "es": {"virtude": "Rectitud", "medalha": "las Tablas", "medalhaCompleta": "Medalla de las Tablas", "descricao": "El camino del amor a Dios y al prójimo, del Sinaí a Jesús."}},
+  "igreja-credo": {"pt": {"virtude": "Fé firme", "medalha": "Selo", "descricao": "O resumo da fé que a Igreja professa, frase por frase."}, "en": {"virtude": "Firm faith", "medalha": "Seal", "medalhaCompleta": "Medal of Seal", "descricao": "The summary of the faith the Church professes, line by line."}, "es": {"virtude": "Fe firme", "medalha": "el Sello", "medalhaCompleta": "Medalla de el Sello", "descricao": "El resumen de la fe que profesa la Iglesia, frase a frase."}},
+  "familia-anunciacao": {"pt": {"virtude": "Sim a Deus", "medalha": "Sim", "descricao": "O anjo, a jovem de Nazaré e o sim que mudou o mundo."}, "en": {"virtude": "Yes to God", "medalha": "Yes", "medalhaCompleta": "Medal of Yes", "descricao": "The angel, the young woman of Nazareth and the yes that changed the world."}, "es": {"virtude": "Sí a Dios", "medalha": "el Sí", "medalhaCompleta": "Medalla de el Sí", "descricao": "El ángel, la joven de Nazaret y el sí que cambió el mundo."}},
+  "familia-visitacao": {"pt": {"virtude": "Servir com alegria", "medalha": "Visita", "descricao": "Maria vai às pressas ajudar Isabel, e a casa se enche de alegria."}, "en": {"virtude": "Serving with joy", "medalha": "Visit", "medalhaCompleta": "Medal of Visit", "descricao": "Mary hurries to help Elizabeth, and the house fills with joy."}, "es": {"virtude": "Servir con alegría", "medalha": "la Visita", "medalhaCompleta": "Medalla de la Visita", "descricao": "María va de prisa a ayudar a Isabel y la casa se llena de alegría."}},
+  "familia-jose": {"pt": {"virtude": "Fidelidade", "medalha": "Guardião", "descricao": "O homem justo que ouvia Deus em silêncio e cuidava da família."}, "en": {"virtude": "Faithfulness", "medalha": "Guardian", "medalhaCompleta": "Medal of Guardian", "descricao": "The just man who heard God in silence and cared for the family."}, "es": {"virtude": "Fidelidad", "medalha": "el Custodio", "medalhaCompleta": "Medalla de el Custodio", "descricao": "El hombre justo que escuchaba a Dios en silencio y cuidaba de la familia."}},
+  "familia-belem": {"pt": {"virtude": "Simplicidade", "medalha": "Estrela", "descricao": "A viagem, a manjedoura e os pastores: o nascimento de Jesus."}, "en": {"virtude": "Simplicity", "medalha": "Star", "medalhaCompleta": "Medal of Star", "descricao": "The journey, the manger and the shepherds: the birth of Jesus."}, "es": {"virtude": "Sencillez", "medalha": "la Estrella", "medalhaCompleta": "Medalla de la Estrella", "descricao": "El viaje, el pesebre y los pastores: el nacimiento de Jesús."}},
+  "familia-reis": {"pt": {"virtude": "Buscar a Deus", "medalha": "Guia", "descricao": "Os magos do Oriente, a estrela e os presentes para o menino."}, "en": {"virtude": "Seeking God", "medalha": "Guiding Star", "medalhaCompleta": "Medal of Guiding Star", "descricao": "The Magi from the East, the star and the gifts for the child."}, "es": {"virtude": "Buscar a Dios", "medalha": "la Estrella Guía", "medalhaCompleta": "Medalla de la Estrella Guía", "descricao": "Los magos de Oriente, la estrella y los regalos para el niño."}},
+  "familia-templo": {"pt": {"virtude": "Entrega a Deus", "medalha": "Luz", "descricao": "Maria e José levam o menino ao Templo, onde Simeão e Ana o esperavam."}, "en": {"virtude": "Offering to God", "medalha": "Light", "medalhaCompleta": "Medal of Light", "descricao": "Mary and Joseph take the child to the Temple, where Simeon and Anna were waiting."}, "es": {"virtude": "Entrega a Dios", "medalha": "la Luz", "medalhaCompleta": "Medalla de la Luz", "descricao": "María y José llevan al niño al Templo, donde lo esperaban Simeón y Ana."}},
+  "familia-egito": {"pt": {"virtude": "Confiança em Deus", "medalha": "Caminho", "descricao": "A noite da partida, a vida de refugiados e a volta para casa."}, "en": {"virtude": "Trust in God", "medalha": "Road", "medalhaCompleta": "Medal of Road", "descricao": "The night departure, life as refugees and the way home."}, "es": {"virtude": "Confianza en Dios", "medalha": "el Camino", "medalhaCompleta": "Medalla de el Camino", "descricao": "La salida de noche, la vida de refugiados y el regreso a casa."}},
+  "familia-nazare": {"pt": {"virtude": "Humildade", "medalha": "Oficina", "descricao": "Os anos escondidos: casa, trabalho e oração numa cidade pequena."}, "en": {"virtude": "Humility", "medalha": "Workshop", "medalhaCompleta": "Medal of Workshop", "descricao": "The hidden years: home, work and prayer in a small town."}, "es": {"virtude": "Humildad", "medalha": "el Taller", "medalhaCompleta": "Medalla de el Taller", "descricao": "Los años ocultos: casa, trabajo y oración en un pueblo pequeño."}},
+  "familia-jerusalem": {"pt": {"virtude": "Perseverança", "medalha": "Chave", "descricao": "Três dias de busca e o reencontro na casa do Pai."}, "en": {"virtude": "Perseverance", "medalha": "Key", "medalhaCompleta": "Medal of Key", "descricao": "Three days of searching and the finding in the Father's house."}, "es": {"virtude": "Perseverancia", "medalha": "la Llave", "medalhaCompleta": "Medalla de la Llave", "descricao": "Tres días de búsqueda y el reencuentro en la casa del Padre."}},
+  "familia-em-casa": {"pt": {"virtude": "Amor", "medalha": "Lar", "descricao": "Rezar, perdoar e cuidar uns dos outros dentro de casa."}, "en": {"virtude": "Love", "medalha": "Home", "medalhaCompleta": "Medal of Home", "descricao": "Praying, forgiving and caring for one another at home."}, "es": {"virtude": "Amor", "medalha": "el Hogar", "medalhaCompleta": "Medalla de el Hogar", "descricao": "Rezar, perdonar y cuidarse unos a otros en casa."}},
+  "jesus-quem": {"pt": {"virtude": "Fé em Jesus", "medalha": "Fé", "descricao": "Os nomes de Jesus e o que ele disse sobre si mesmo."}, "en": {"virtude": "Faith in Jesus", "medalha": "Faith", "medalhaCompleta": "Medal of Faith", "descricao": "The names of Jesus and what he said about himself."}, "es": {"virtude": "Fe en Jesús", "medalha": "la Fe", "medalhaCompleta": "Medalla de la Fe", "descricao": "Los nombres de Jesús y lo que él dijo de sí mismo."}},
+  "jesus-batismo": {"pt": {"virtude": "Obediência ao Pai", "medalha": "Jordão", "descricao": "Do rio Jordão ao deserto: o começo da missão de Jesus."}, "en": {"virtude": "Obedience to the Father", "medalha": "Jordan", "medalhaCompleta": "Medal of Jordan", "descricao": "From the Jordan to the desert: the start of Jesus' mission."}, "es": {"virtude": "Obediencia al Padre", "medalha": "el Jordán", "medalhaCompleta": "Medalla de el Jordán", "descricao": "Del Jordán al desierto: el comienzo de la misión de Jesús."}},
+  "jesus-apostolos": {"pt": {"virtude": "Amizade com Cristo", "medalha": "Rede", "descricao": "Os Doze Apóstolos: quem eram e para que foram chamados."}, "en": {"virtude": "Friendship with Christ", "medalha": "Net", "medalhaCompleta": "Medal of Net", "descricao": "The Twelve Apostles: who they were and why they were called."}, "es": {"virtude": "Amistad con Cristo", "medalha": "la Red", "medalhaCompleta": "Medalla de la Red", "descricao": "Los Doce Apóstoles: quiénes eran y para qué fueron llamados."}},
+  "jesus-sermao": {"pt": {"virtude": "Coração puro", "medalha": "Montanha", "descricao": "As bem-aventuranças e o jeito de viver que Jesus ensinou."}, "en": {"virtude": "A pure heart", "medalha": "Mountain", "medalhaCompleta": "Medal of Mountain", "descricao": "The Beatitudes and the way of life Jesus taught."}, "es": {"virtude": "Corazón limpio", "medalha": "la Montaña", "medalhaCompleta": "Medalla de la Montaña", "descricao": "Las bienaventuranzas y la forma de vivir que Jesús enseñó."}},
+  "jesus-parabolas": {"pt": {"virtude": "Ouvir com o coração", "medalha": "Semente", "descricao": "As histórias que Jesus contava para falar do Reino de Deus."}, "en": {"virtude": "Listening with the heart", "medalha": "Seed", "medalhaCompleta": "Medal of Seed", "descricao": "The stories Jesus told to speak of God's Kingdom."}, "es": {"virtude": "Escuchar con el corazón", "medalha": "la Semilla", "medalhaCompleta": "Medalla de la Semilla", "descricao": "Las historias que contaba Jesús para hablar del Reino de Dios."}},
+  "jesus-milagres": {"pt": {"virtude": "Confiança", "medalha": "Caná", "descricao": "Os sinais que Jesus fez para curar, alimentar e dar vida."}, "en": {"virtude": "Trust", "medalha": "Cana", "medalhaCompleta": "Medal of Cana", "descricao": "The signs Jesus worked to heal, feed and give life."}, "es": {"virtude": "Confianza", "medalha": "Caná", "medalhaCompleta": "Medalla de Caná", "descricao": "Los signos que Jesús hizo para curar, alimentar y dar vida."}},
+  "jesus-oracao": {"pt": {"virtude": "Vida de oração", "medalha": "Oração", "descricao": "O Pai-Nosso e o jeito como Jesus falava com o Pai."}, "en": {"virtude": "A life of prayer", "medalha": "Prayer", "medalhaCompleta": "Medal of Prayer", "descricao": "The Our Father and the way Jesus spoke to the Father."}, "es": {"virtude": "Vida de oración", "medalha": "la Oración", "medalhaCompleta": "Medalla de la Oración", "descricao": "El Padrenuestro y la forma en que Jesús hablaba con el Padre."}},
+  "jesus-eucaristia": {"pt": {"virtude": "Amor que se doa", "medalha": "Pão da Vida", "descricao": "De Ramos a Emaús: como Jesus quis ficar conosco no pão."}, "en": {"virtude": "Self-giving love", "medalha": "Bread of Life", "medalhaCompleta": "Medal of Bread of Life", "descricao": "From Palm Sunday to Emmaus: how Jesus chose to stay with us in the bread."}, "es": {"virtude": "Amor que se entrega", "medalha": "el Pan de Vida", "medalhaCompleta": "Medalla de el Pan de Vida", "descricao": "De Ramos a Emaús: cómo quiso Jesús quedarse con nosotros en el pan."}},
+  "jesus-paixao": {"pt": {"virtude": "Amor até o fim", "medalha": "Cruz", "descricao": "Do Getsêmani ao sepulcro: o amor que foi até o fim."}, "en": {"virtude": "Love to the end", "medalha": "Cross", "medalhaCompleta": "Medal of Cross", "descricao": "From Gethsemane to the tomb: love that went to the end."}, "es": {"virtude": "Amor hasta el extremo", "medalha": "la Cruz", "medalhaCompleta": "Medalla de la Cruz", "descricao": "De Getsemaní al sepulcro: el amor que llegó hasta el extremo."}},
+  "jesus-ressurreicao": {"pt": {"virtude": "Esperança", "medalha": "Aurora", "descricao": "O túmulo vazio, as aparições e a promessa de ficar conosco."}, "en": {"virtude": "Hope", "medalha": "Dawn", "medalhaCompleta": "Medal of Dawn", "descricao": "The empty tomb, the appearances and the promise to stay with us."}, "es": {"virtude": "Esperanza", "medalha": "la Aurora", "medalhaCompleta": "Medalla de la Aurora", "descricao": "El sepulcro vacío, las apariciones y la promesa de quedarse con nosotros."}},
 };
 
 function escaparHtmlDaTrilha(texto) {
@@ -1943,6 +1988,105 @@ function htmlDoContinuar(trilhas, estado, ativa) {
 const ONDA_DA_TRILHA = [0, 46, 74, 46, 0, -46, -74, -46];
 const DESAFIO_DO_MEIO = 4;
 
+const CURSOS_DAS_TRILHAS = [['santos', 'estrela', 'Santos'], ['igreja', 'igreja', 'Igreja'], ['familia', 'inicio', 'Sagrada Família'], ['jesus', 'cruz', 'Jesus']];
+const CHAVE_DO_CURSO_DAS_TRILHAS = 'lumina_curso_trilhas';
+
+function cursoDaTrilha(trilha) {
+  const slug = String((trilha && trilha.slug) || '');
+  if (slug === 'historia-igreja' || slug.startsWith('igreja-')) return 'igreja';
+  if (slug === 'sagrada-familia' || slug.startsWith('familia-')) return 'familia';
+  if (slug.startsWith('jesus-')) return 'jesus';
+  return 'santos';
+}
+
+function cursoEscolhido(todas) {
+  let id = '';
+  try { id = localStorage.getItem(CHAVE_DO_CURSO_DAS_TRILHAS) || ''; } catch (erro) { id = ''; }
+  return todas.some((t) => cursoDaTrilha(t) === id) ? id : 'santos';
+}
+
+function trilhasDoCurso() {
+  const todas = trilhasEmUso();
+  if (!document.body.classList.contains('tema-app')) return todas;
+  const curso = cursoEscolhido(todas);
+  return todas.filter((t) => cursoDaTrilha(t) === curso);
+}
+
+function montarCursosDasTrilhas() {
+  const stats = document.getElementById('trilhas-stats');
+  if (!stats || !document.body.classList.contains('tema-app')) return;
+  let barra = document.getElementById('trilhas-cursos');
+  if (!barra) {
+    barra = document.createElement('nav');
+    barra.id = 'trilhas-cursos';
+    stats.insertAdjacentElement('beforebegin', barra);
+    barra.addEventListener('click', (evento) => {
+      const botao = evento.target.closest('[data-curso]');
+      if (!botao || botao.disabled) return;
+      try { localStorage.setItem(CHAVE_DO_CURSO_DAS_TRILHAS, botao.dataset.curso); } catch (erro) { return; }
+      renderizarTrilhas();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+  const todas = trilhasEmUso();
+  const atual = cursoEscolhido(todas);
+  barra.innerHTML = CURSOS_DAS_TRILHAS.map(([id, desenho, nome]) => {
+    const tem = todas.some((t) => cursoDaTrilha(t) === id);
+    return `<button type="button" data-curso="${id}" aria-pressed="${id === atual}"${tem ? '' : ' disabled'}>${icone(desenho)}<span>${tr(nome)}</span>${tem ? '' : `<small>${tr('Em breve')}</small>`}</button>`;
+  }).join('');
+}
+
+const ATALHOS_DAS_TRILHAS = [['desafios', 'check', 'Desafios'], ['medalhas', 'medalha', 'Medalhas'], ['itens', 'estrela', 'Itens'], ['liga', 'trofeu', 'Liga'], ['baus', 'escudo', 'Baús']];
+let vigiaDaMissaoDaVez = null;
+
+function montarAtalhosDasTrilhas() {
+  const tela = document.getElementById('view-trilhas');
+  const stats = document.getElementById('trilhas-stats');
+  if (!tela || !stats || !document.body.classList.contains('tema-app')) return;
+  let barra = document.getElementById('trilhas-atalhos');
+  if (!barra) {
+    barra = document.createElement('nav');
+    barra.id = 'trilhas-atalhos';
+    stats.insertAdjacentElement('afterend', barra);
+    barra.addEventListener('click', (evento) => {
+      const botao = evento.target.closest('[data-atalho]');
+      if (!botao) return;
+      tela.dataset.atalho = tela.dataset.atalho === botao.dataset.atalho ? '' : botao.dataset.atalho;
+      barra.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.atalho === tela.dataset.atalho ? 'true' : 'false'));
+    });
+  }
+  barra.innerHTML = ATALHOS_DAS_TRILHAS.map(([id, desenho, nome]) => `<button type="button" data-atalho="${id}" aria-pressed="${tela.dataset.atalho === id ? 'true' : 'false'}">${icone(desenho)}<span>${tr(nome)}</span></button>`).join('');
+}
+
+function vigiarMissaoDaVez() {
+  if (!document.body.classList.contains('tema-app') || typeof IntersectionObserver !== 'function') return;
+  const tela = document.getElementById('view-trilhas');
+  const alvo = tela && tela.querySelector('.trilha-bloco:not(.recolhida) .no-licao.atual:not(.sem-pulso)');
+  let botao = document.getElementById('trilhas-na-vez');
+  if (!botao && tela) {
+    botao = document.createElement('button');
+    botao.type = 'button';
+    botao.id = 'trilhas-na-vez';
+    botao.innerHTML = icone('seta-cima');
+    botao.hidden = true;
+    tela.appendChild(botao);
+    botao.addEventListener('click', () => {
+      const vez = tela.querySelector('.trilha-bloco:not(.recolhida) .no-licao.atual:not(.sem-pulso)');
+      if (vez) vez.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+  if (vigiaDaMissaoDaVez) vigiaDaMissaoDaVez.disconnect();
+  if (!botao) return;
+  botao.hidden = true;
+  if (!alvo) return;
+  botao.setAttribute('aria-label', tr('Ir para a missão da vez'));
+  vigiaDaMissaoDaVez = new IntersectionObserver(([entrada]) => {
+    botao.hidden = entrada.isIntersecting;
+    botao.classList.toggle('para-baixo', entrada.boundingClientRect.top > 0);
+  });
+  vigiaDaMissaoDaVez.observe(alvo);
+}
+
 function htmlDoDesafio(trilha, ate, x, estado) {
   if (!trilha.santoId || typeof abrirQuizDaLumina !== 'function' || !document.body.classList.contains('tema-app')) return '';
   const aberto = trilha.licoes.slice(0, ate + 1).every((l) => !!estado.licoes[l.slug]);
@@ -1966,8 +2110,10 @@ function renderizarTrilhas() {
   salvarProgressoTrilhas(estado);
 
   renderizarPlacarDasTrilhas(estado);
+  montarAtalhosDasTrilhas();
+  montarCursosDasTrilhas();
   carregarFeDaRevisao();
-  const trilhas = trilhasEmUso();
+  const trilhas = trilhasDoCurso();
 
   const deslocamentos = ['desloc-0', 'desloc-d', 'desloc-0', 'desloc-e'];
   const trilhaAtiva = trilhas.find((trilha, posicao) => {
@@ -1997,7 +2143,7 @@ function renderizarTrilhas() {
             <span class="trilha-virtude">${tt('virtude', { v: trilha.virtude })}</span>
             ${trilhaSecreta(trilha) ? `<span class="trilha-secreta-selo">${tr('Trilha secreta')}</span>` : ''}
             <h3>${trilha.titulo}</h3>
-            <p class="trilha-aviso-trancada">${icone('cadeado')} ${tt('conclua_trilha', { santo: anterior.santo })}</p>
+            <p class="trilha-aviso-trancada">${icone('cadeado')} ${cursoDaTrilha(trilha) === 'santos' ? tt('conclua_trilha', { santo: anterior.santo }) : tr('Conclua a trilha anterior para abrir esta.')}</p>
           </div>
         </div>
       </section>`;
@@ -2057,7 +2203,7 @@ function renderizarTrilhas() {
           </div>
           <button type="button" class="trilha-abrir" data-bloco="${trilha.slug}" aria-expanded="${trilhaAberta(trilha) ? 'true' : 'false'}"><span>${tt(trilhaAberta(trilha) ? 'esconder_missoes' : 'ver_missoes')}</span>${SETA_DA_TRILHA}</button>
         </div>
-        <div class="trilha-caminho"><div class="trilha-unidade"><b>${trilha.titulo}</b><span>${tt('missoes_feitas', { feitas: feitasDaTrilha, total: trilha.licoes.length })}</span></div>${nos}${htmlDoDesafio(trilha, trilha.licoes.length - 1, 0, estado)}${noInsignia}</div>
+        <div class="trilha-caminho">${nos}${htmlDoDesafio(trilha, trilha.licoes.length - 1, 0, estado)}${noInsignia}</div>
       </section>`;
   }).join('');
 
@@ -2072,6 +2218,7 @@ function renderizarTrilhas() {
       abrirNoDaTrilha(botao.dataset.trilha, Number(botao.dataset.indice));
     });
   });
+  vigiarMissaoDaVez();
   lista.querySelectorAll('.no-desafio').forEach((botao) => {
     botao.addEventListener('click', () => {
       if (botao.classList.contains('bloqueado')) mostrarAvisoTrilhas(tt('conclua_missao'));
@@ -2084,7 +2231,7 @@ function renderizarTrilhas() {
   lista.querySelectorAll('.no-bau[data-bau-licao]').forEach((botao) => {
     botao.addEventListener('click', () => { if (typeof tocarNoBauDaTrilha === 'function') tocarNoBauDaTrilha(botao); });
   });
-  if (typeof desenharBausEsperando === 'function') desenharBausEsperando(trilhas, estado);
+  if (typeof desenharBausEsperando === 'function') desenharBausEsperando(trilhasEmUso(), estado);
   if (typeof carregarBausDaTrilha === 'function') carregarBausDaTrilha();
   lista.querySelectorAll('.trilha-abrir').forEach((botao) => {
     botao.addEventListener('click', () => {
@@ -2138,6 +2285,7 @@ function renderizarPlacarDasTrilhas(estado) {
     <div class="stat stat-santidade${porcento <= 20 ? ' baixa' : ''}"><span class="stat-icone">${icone('pomba')}</span><span class="stat-valor">${santidadeTexto}</span><small>${tt('santidade')}</small><span class="stat-barra" aria-hidden="true"><span style="width:${porcento}%"></span></span></div>
   `;
   if (typeof colocarLigaNasTrilhas === 'function') colocarLigaNasTrilhas(estado.fe);
+  if (typeof desenharGemas === 'function') desenharGemas();
 }
 
 let feDaRevisaoNaConta = FE_REVISAO;
@@ -2238,7 +2386,9 @@ function abrirBalaoDeRevisao(botao) {
 }
 
 function abrirNoDaTrilha(slugTrilha, indice) {
-  const listaDeTrilhas = trilhasEmUso();
+  const todasAsTrilhas = trilhasEmUso();
+  const pedida = todasAsTrilhas.find((t) => t.slug === slugTrilha);
+  const listaDeTrilhas = todasAsTrilhas.filter((t) => cursoDaTrilha(t) === cursoDaTrilha(pedida));
   const posicaoDaTrilha = listaDeTrilhas.findIndex((t) => t.slug === slugTrilha);
   const trilha = listaDeTrilhas[posicaoDaTrilha];
   if (!trilha || !trilha.licoes[indice]) return;

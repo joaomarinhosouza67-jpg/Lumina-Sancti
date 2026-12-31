@@ -243,11 +243,10 @@ body.tema-app.tema-claro.vendo-config #view-perfil .perfil-secao .btn-excluir-co
   body.tema-app.tema-claro #view-perfil .config-menu-lateral, body.tema-app.tema-claro .config-menu-lateral { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
 }
 
-body.tema-app.tema-claro #view-trilhas :is(.trilhas-perfil, .trilhas-stats .stat, .liga-cartao, .desafios-cartao, .desafio, .mochila-cartao, .trilhas-medalhas-cartao, .trilha-banner, .trilha-bloco .trilha-banner) { background: #fff !important; border-color: rgba(31, 27, 46, 0.1) !important; box-shadow: var(--shadow-md) !important; }
+body.tema-app.tema-claro #view-trilhas :is(.trilhas-perfil, .trilhas-stats .stat, .liga-cartao, .desafios-cartao, .desafio, .mochila-cartao, .trilhas-medalhas-cartao) { background: #fff !important; border-color: rgba(31, 27, 46, 0.1) !important; box-shadow: var(--shadow-md) !important; }
 body.tema-app.tema-claro #view-trilhas .desafio { background: #f8f4e8 !important; box-shadow: none !important; }
-body.tema-app.tema-claro #view-trilhas .trilha-bloco .trilha-banner { background: linear-gradient(160deg, rgba(var(--cor-santo-rgb, 154, 108, 20), 0.16), #fff 62%) !important; border-color: rgba(var(--cor-santo-rgb, 154, 108, 20), 0.45) !important; }
 body.tema-app.tema-claro #view-trilhas .continuar-cartao { background: linear-gradient(160deg, rgba(var(--cor-santo-rgb, 154, 108, 20), 0.18), #fff 62%) !important; border-color: rgba(var(--cor-santo-rgb, 154, 108, 20), 0.45) !important; box-shadow: var(--shadow-md) !important; }
-body.tema-app.tema-claro #view-trilhas :is(.trilhas-perfil, .trilhas-stats .stat, .liga-cartao, .desafios-cartao, .mochila-cartao, .trilhas-medalhas-cartao, .continuar-cartao, .trilha-banner) :is(strong, h3, h4, small, span:not(.avatar):not([class*="icone"]):not([class*="barra"])) { color: #1f1b2e !important; -webkit-text-fill-color: #1f1b2e !important; text-shadow: none !important; }
+body.tema-app.tema-claro #view-trilhas :is(.trilhas-perfil, .trilhas-stats .stat, .liga-cartao, .desafios-cartao, .mochila-cartao, .trilhas-medalhas-cartao, .continuar-cartao) :is(strong, h3, h4, small, span:not(.avatar):not([class*="icone"]):not([class*="barra"])) { color: #1f1b2e !important; -webkit-text-fill-color: #1f1b2e !important; text-shadow: none !important; }
 body.tema-app.tema-claro #view-trilhas :is(.liga-cartao small, .liga-cartao-textos span, .continuar-textos small, .continuar-textos span, .continuar-resumo, .trilhas-stats .stat span:not(.stat-valor):not([class*="icone"]), .desafio .desafio-numero, .trilha-virtude, .trilha-progresso span) { color: #6b667d !important; -webkit-text-fill-color: #6b667d !important; }
 body.tema-app.tema-claro #view-trilhas :is(.desafios-conta, .desafios-premio-conta, .trilhas-medalhas-conta, .mochila-itens, .trilhas-ver-medalhas, .trilha-ler, .trilha-abrir, .desafio .desafio-fe, .desafios-abrir) { color: #7d560c !important; -webkit-text-fill-color: #7d560c !important; }
 body.tema-app.tema-claro #view-trilhas :is(.trilha-abrir span, .desafio-fe *, .desafios-abrir *) { color: #7d560c !important; -webkit-text-fill-color: #7d560c !important; }
@@ -310,7 +309,7 @@ body.tema-app #view-trilhas .trilhas-lateral { background: transparent !importan
 .tema-natalzao b { display: block; font-family: var(--font-title); font-size: 2.5rem; line-height: 1.05; }
 .tema-natalzao p { margin: 6px 0 14px; max-width: 420px; font-size: 0.86rem; line-height: 1.45; }
 .tema-tela .tema-natalzao .tema-botao { display: inline-block; width: auto; padding: 12px 22px !important; }
-.tema-natalzao .neve-topo { position: absolute; z-index: 3; left: 0; right: 0; top: 0; height: 16px; pointer-events: none; background: radial-gradient(ellipse 24px 15px at 20px 0, #fff 96%, transparent) repeat-x; background-size: 36px 16px; }
+.tema-natalzao .neve-topo { position: absolute; z-index: 3; left: -4px; right: -4px; top: -2px; height: 34px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 36' width='300' height='36' preserveAspectRatio='none'%3E%3Cpath fill='%23cfdcf4' d='M0 17C0 7 14 5 28 7C46 1 72 2 88 8C108 3 138 1 160 7C184 2 214 3 232 9C254 4 280 5 290 10C298 12 300 16 300 22C300 31 291 32 289 25C287 20 282 19 275 20C266 22 260 20 249 19C236 18 233 27 224 27C215 27 215 19 204 18C181 16 170 23 150 21C131 20 128 17 112 18C101 19 100 32 90 32C80 32 82 20 70 19C52 17 44 22 30 21C20 20 15 21 13 27C10 36 0 34 0 24Z'/%3E%3Cpath fill='%23ffffff' d='M0 15C0 5 14 3 28 5C46-1 72 0 88 6C108 1 138-1 160 5C184 0 214 1 232 7C254 2 280 3 290 8C298 10 300 14 300 19C300 28 291 29 289 22C287 17 282 16 275 17C266 19 260 17 249 16C236 15 233 24 224 24C215 24 215 16 204 15C181 13 170 20 150 18C131 17 128 14 112 15C101 16 100 29 90 29C80 29 82 17 70 16C52 14 44 19 30 18C20 17 15 18 13 24C10 33 0 31 0 21Z'/%3E%3C/svg%3E") top center / 100% 100% no-repeat; filter: drop-shadow(0 3px 3px rgba(30, 10, 30, 0.35)); }
 
 #tema-luzes { display: none; }
 body.tema-app.natal #tema-luzes { display: flex; justify-content: space-between; position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; height: 22px; padding: 0 8px; z-index: 1420; overflow: hidden; pointer-events: none; }
@@ -457,12 +456,6 @@ body.tema-app.tema-claro .suporte-campo { background: #fff; color: #1f1b2e; bord
 body.tema-app.tema-claro .suporte-campo::placeholder { color: #7a7488; opacity: 1; }
 body.tema-app.tema-claro .suporte-ia-aviso { background: #fff3cf; border-color: #e5c56a; color: #3a2b05; }
 @media (min-width: 1280px) { #tema-hoje .tema-santo-dia-cel { display: none; } }
-.trilha-unidade { display: none; }
-body.tema-app #view-trilhas .trilha-unidade { display: grid; gap: 2px; position: sticky; top: 14px; z-index: 6; align-self: stretch; padding: 14px 18px; border-radius: 18px; background: var(--cor-santo); color: #fff; box-shadow: 0 6px 0 var(--cor-santo-escura), 0 14px 24px rgba(0, 0, 0, 0.18); text-align: left; }
-body.tema-app #view-trilhas .trilha-unidade b { font-family: var(--font-title); font-size: 1.25rem; line-height: 1.2; }
-body.tema-app #view-trilhas .trilha-unidade span { font-size: 0.8rem; font-weight: 800; opacity: 0.85; }
-body.tema-app.natal #view-trilhas .trilha-unidade { top: 28px; }
-body.tema-app.natal #view-trilhas .trilha-unidade::before { content: ''; position: absolute; left: 10px; right: 10px; top: -7px; height: 13px; border-radius: 12px; background: radial-gradient(circle at 10px 9px, #fff 9px, transparent 10px) 0 0 / 24px 14px repeat-x, linear-gradient(#fff, #fff) 0 0 / 100% 8px no-repeat; pointer-events: none; }
 body.tema-app #view-trilhas .trilha-caminho { gap: 20px; padding-top: 16px; }
 body.tema-app #view-trilhas .trilha-linha { display: none; }
 body.tema-app #view-trilhas .no-wrapper { transform: translateX(calc(var(--x, 0) * 1px)); }
@@ -487,3 +480,162 @@ body.tema-app.tema-claro #view-trilhas .no-desafio .no-rotulo { font-weight: 800
 @keyframes trilhaChama { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
 @keyframes trilhaLumiPula { 0%, 100% { transform: translateY(0) scale(1.1, 0.88); } 18% { transform: translateY(0) scale(0.95, 1.08); } 50% { transform: translateY(-30px) scale(0.98, 1.03); } 82% { transform: translateY(0) scale(0.96, 1.06); } }
 @media (prefers-reduced-motion: reduce) { body.tema-app #view-trilhas .trilha-bloco .no-licao .no-lumi, body.tema-app #view-trilhas .trilha-bloco .no-licao .no-circulo, body.tema-app #view-trilhas .no-desafio-figura { animation: none; } }
+body.tema-app.natal:not(.sem-neve) #view-trilhas #liga-cartao, body.tema-app.natal:not(.sem-neve) #view-trilhas #desafios-cartao, body.tema-app.natal:not(.sem-neve) #view-trilhas #mochila-cartao, body.tema-app.natal:not(.sem-neve) #view-trilhas .trilha-banner, body.tema-app.natal:not(.sem-neve) #view-trilhas .continuar-cartao, body.tema-app.natal:not(.sem-neve) #view-trilhas .trilhas-medalhas-cartao { position: relative; overflow: visible; }
+body.tema-app.natal:not(.sem-neve) #view-trilhas #liga-cartao::before, body.tema-app.natal:not(.sem-neve) #view-trilhas #desafios-cartao::before, body.tema-app.natal:not(.sem-neve) #view-trilhas #mochila-cartao::before, body.tema-app.natal:not(.sem-neve) #view-trilhas .trilha-banner::before, body.tema-app.natal:not(.sem-neve) #view-trilhas .continuar-cartao::before, body.tema-app.natal:not(.sem-neve) #view-trilhas .trilhas-medalhas-cartao::before { content: ''; position: absolute; z-index: 4; left: -3px; right: -3px; top: -9px; bottom: auto; width: auto; height: 30px; border: 0; border-radius: 0; inset-block-end: auto; transform: none; animation: none; opacity: 1; mask: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 36' width='300' height='36' preserveAspectRatio='none'%3E%3Cpath fill='%23cfdcf4' d='M0 17C0 7 14 5 28 7C46 1 72 2 88 8C108 3 138 1 160 7C184 2 214 3 232 9C254 4 280 5 290 10C298 12 300 16 300 22C300 31 291 32 289 25C287 20 282 19 275 20C266 22 260 20 249 19C236 18 233 27 224 27C215 27 215 19 204 18C181 16 170 23 150 21C131 20 128 17 112 18C101 19 100 32 90 32C80 32 82 20 70 19C52 17 44 22 30 21C20 20 15 21 13 27C10 36 0 34 0 24Z'/%3E%3Cpath fill='%23ffffff' d='M0 15C0 5 14 3 28 5C46-1 72 0 88 6C108 1 138-1 160 5C184 0 214 1 232 7C254 2 280 3 290 8C298 10 300 14 300 19C300 28 291 29 289 22C287 17 282 16 275 17C266 19 260 17 249 16C236 15 233 24 224 24C215 24 215 16 204 15C181 13 170 20 150 18C131 17 128 14 112 15C101 16 100 29 90 29C80 29 82 17 70 16C52 14 44 19 30 18C20 17 15 18 13 24C10 33 0 31 0 21Z'/%3E%3C/svg%3E") top center / 100% 100% no-repeat; pointer-events: none; filter: drop-shadow(0 2px 2px rgba(40, 60, 110, 0.18)); }
+body.natal .neve-do-site::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320' width='320' height='320'%3E%3Ccircle cx='135' cy='292' r='2.6' fill='%23ffffff'/%3E%3Ccircle cx='80' cy='203' r='2.6' fill='%23ffffff'/%3E%3Ccircle cx='256' cy='47' r='4' fill='%23ffffff'/%3E%3Ccircle cx='20' cy='254' r='2' fill='%23ffffff'/%3E%3Ccircle cx='133' cy='112' r='2' fill='%23ffffff'/%3E%3Ccircle cx='254' cy='290' r='2.8' fill='%23ffffff' opacity='.75'/%3E%3Ccircle cx='295' cy='257' r='4.4' fill='%23ffffff' opacity='.75'/%3E%3Ccircle cx='217' cy='91' r='2.8' fill='%23ffffff' opacity='.75'/%3E%3C/svg%3E"); background-size: 320px 320px; opacity: 0.8; animation: neveDanca 12s linear infinite; }
+body.natal .neve-do-site::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 230 230' width='230' height='230'%3E%3Ccircle cx='129' cy='157' r='4' fill='%23ffffff'/%3E%3Ccircle cx='213' cy='133' r='2.6' fill='%23ffffff'/%3E%3Ccircle cx='164' cy='62' r='2' fill='%23ffffff'/%3E%3Ccircle cx='61' cy='145' r='3.6' fill='%23ffffff' opacity='.75'/%3E%3C/svg%3E"); background-size: 230px 230px; opacity: 0.4; animation: neveDancaLonge 15s linear infinite; }
+body.tema-app.tema-claro.natal .neve-do-site::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320' width='320' height='320'%3E%3Ccircle cx='135' cy='292' r='2.6' fill='%238fb4ea'/%3E%3Ccircle cx='80' cy='203' r='2.6' fill='%238fb4ea'/%3E%3Ccircle cx='256' cy='47' r='4' fill='%238fb4ea'/%3E%3Ccircle cx='20' cy='254' r='2' fill='%238fb4ea'/%3E%3Ccircle cx='133' cy='112' r='2' fill='%238fb4ea'/%3E%3Ccircle cx='254' cy='290' r='2.8' fill='%238fb4ea' opacity='.75'/%3E%3Ccircle cx='295' cy='257' r='4.4' fill='%238fb4ea' opacity='.75'/%3E%3Ccircle cx='217' cy='91' r='2.8' fill='%238fb4ea' opacity='.75'/%3E%3C/svg%3E"); }
+body.tema-app.tema-claro.natal .neve-do-site::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 230 230' width='230' height='230'%3E%3Ccircle cx='129' cy='157' r='4' fill='%239ec0ee'/%3E%3Ccircle cx='213' cy='133' r='2.6' fill='%239ec0ee'/%3E%3Ccircle cx='164' cy='62' r='2' fill='%239ec0ee'/%3E%3Ccircle cx='61' cy='145' r='3.6' fill='%239ec0ee' opacity='.75'/%3E%3C/svg%3E"); }
+@keyframes neveDanca { 0% { transform: translate3d(0, 0, 0); } 25% { transform: translate3d(16px, 80px, 0); } 50% { transform: translate3d(0, 160px, 0); } 75% { transform: translate3d(-16px, 240px, 0); } 100% { transform: translate3d(0, 320px, 0); } }
+@keyframes neveDancaLonge { 0% { transform: translate3d(0, 0, 0); } 33% { transform: translate3d(-12px, 76px, 0); } 66% { transform: translate3d(12px, 153px, 0); } 100% { transform: translate3d(0, 230px, 0); } }
+@media (prefers-reduced-motion: reduce) { body.natal .neve-do-site::before, body.natal .neve-do-site::after { animation: none; } }
+#trilhas-atalhos, #trilhas-na-vez { display: none; }
+.tema-santo-linha { padding: 12px 16px; }
+.tema-tela .tema-santo-linha button, #tema-direita .tema-santo-linha button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 0; text-align: left; }
+.tema-santo-linha small { display: block; font-weight: 800; font-size: 0.72rem; text-transform: uppercase; color: var(--t-ouro); }
+.tema-santo-linha b { font-size: 1.02rem; color: var(--t-texto); }
+body.tema-app #view-trilhas :is(.pagina-fileiras, .pagina-heroi, .trilhas-titulo, .trilhas-intro, #trilhas-continuar) { display: none; }
+body.tema-app.tema-app #view-trilhas section.trilha-bloco > .trilha-banner { position: sticky; top: 14px; z-index: 6; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "info info abrir" "prog prog abrir"; align-items: center; column-gap: 12px; min-height: 0; margin: 0; padding: 12px 16px; border: 0; border-radius: 18px; background: var(--cor-santo); box-shadow: 0 6px 0 var(--cor-santo-escura), 0 12px 22px rgba(0, 0, 0, 0.16); color: #fff; text-align: left; }
+body.tema-app.tema-app.natal #view-trilhas section.trilha-bloco > .trilha-banner { top: 28px; }
+body.tema-app.tema-app.natal:not(.sem-neve) #view-trilhas section.trilha-bloco > .trilha-banner { padding-top: 22px; }
+body.tema-app.tema-app #view-trilhas section.trilha-bloco > .trilha-banner::after { content: none; }
+body.tema-app.tema-app #view-trilhas section.trilha-bloco > .trilha-banner :is(.trilha-foto, .trilha-virtude, .trilha-info p:not(.trilha-aviso-trancada), .trilha-progresso-barra, .trilha-secreta-selo) { display: none; }
+body.tema-app.tema-app #view-trilhas section.trilha-bloco > .trilha-banner .trilha-info { grid-area: info; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 0; min-width: 0; }
+body.tema-app.tema-app #view-trilhas section.trilha-bloco > .trilha-banner h3 { margin: 0; font-size: 1.15rem; line-height: 1.2; color: #fff; }
+body.tema-app.tema-app #view-trilhas section.trilha-bloco > .trilha-banner .trilha-ler { margin: 0; padding: 0; min-height: 0; border: 0; background: none; box-shadow: none; font-size: 0.8rem; font-weight: 800; color: #fff !important; -webkit-text-fill-color: #fff !important; text-decoration: underline; opacity: 0.92; }
+body.tema-app.tema-app #view-trilhas section.trilha-bloco > .trilha-banner .trilha-progresso { grid-area: prog; margin: 2px 0 0; }
+body.tema-app.tema-app #view-trilhas section.trilha-bloco > .trilha-banner .trilha-progresso small { font-size: 0.8rem; font-weight: 800; color: #fff; opacity: 0.85; }
+body.tema-app.tema-app #view-trilhas section.trilha-bloco > .trilha-banner .trilha-abrir { grid-area: abrir; width: 40px; height: 40px; min-height: 0; margin: 0; padding: 0; display: grid; place-items: center; border: 2px solid rgba(255, 255, 255, 0.45); border-radius: 12px; background: transparent; color: #fff; box-shadow: none; }
+body.tema-app.tema-app #view-trilhas section.trilha-bloco > .trilha-banner .trilha-abrir span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+body.tema-app.tema-app #view-trilhas section.trilha-bloco.trilha-trancada > .trilha-banner { position: relative; top: 0; grid-template-columns: minmax(0, 1fr); grid-template-areas: "info"; background: var(--t-sup); box-shadow: 0 4px 0 var(--t-linha); color: var(--t-texto); }
+body.tema-app.tema-app #view-trilhas section.trilha-bloco.trilha-trancada > .trilha-banner h3 { color: var(--t-texto); }
+body.tema-app #view-trilhas .trilha-trancada .trilha-aviso-trancada { width: 100%; margin: 0; font-size: 0.8rem; opacity: 0.75; }
+body.tema-app #view-trilhas .trilhas-stats { display: flex; gap: 8px; }
+body.tema-app #view-trilhas .trilhas-stats .stat { flex: 1; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 6px; min-height: 0; padding: 8px 6px; border-radius: 999px; }
+body.tema-app #view-trilhas .trilhas-stats .stat-icone { width: 24px; height: 24px; margin: 0; background: none; box-shadow: none; }
+body.tema-app #view-trilhas .trilhas-stats .stat-valor { margin: 0; font-size: 1.05rem; }
+body.tema-app #view-trilhas .trilhas-stats :is(small, .stat-barra) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+body.tema-app #view-trilhas #trilhas-na-vez:not([hidden]) { display: grid; place-items: center; position: fixed; z-index: 30; right: 20px; bottom: 160px; width: 48px; height: 48px; border: 2px solid var(--t-linha); border-radius: 14px; background: var(--t-sup); color: var(--t-ouro); box-shadow: 0 4px 0 var(--t-linha); cursor: pointer; }
+body.tema-app #view-trilhas #trilhas-na-vez.para-baixo .icone { transform: rotate(180deg); }
+@media (max-width: 1079px) {
+  body.tema-app #view-trilhas #trilhas-atalhos { display: flex; gap: 6px; margin: 10px 0 14px; }
+  body.tema-app #view-trilhas #trilhas-atalhos button { flex: 1; display: grid; justify-items: center; gap: 3px; padding: 8px 2px; border: 2px solid var(--t-linha); border-radius: 14px; background: var(--t-sup); color: var(--t-texto); font: inherit; font-size: 0.68rem; font-weight: 800; cursor: pointer; }
+  body.tema-app #view-trilhas #trilhas-atalhos button .icone { width: 20px; height: 20px; color: var(--t-ouro); }
+  body.tema-app #view-trilhas #trilhas-atalhos button[aria-pressed="true"] { background: var(--t-ouro); border-color: var(--t-ouro); color: #fff; }
+  body.tema-app #view-trilhas #trilhas-atalhos button[aria-pressed="true"] .icone { color: #fff; }
+  body.tema-app #view-trilhas .trilhas-conta { display: none; }
+  body.tema-app #view-trilhas:not([data-atalho="desafios"]) #desafios-cartao, body.tema-app #view-trilhas:not([data-atalho="medalhas"]) #trilhas-medalhas-cartao, body.tema-app #view-trilhas:not([data-atalho="itens"]) #mochila-cartao, body.tema-app #view-trilhas:not([data-atalho="liga"]) #liga-cartao, body.tema-app #view-trilhas:not([data-atalho="baus"]) #trilhas-baus { display: none !important; }
+}
+@media (min-width: 1080px) {
+  body.tema-app.tema-app #view-trilhas #trilhas-baus:not([hidden]) { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; padding: 8px 14px; }
+  body.tema-app.tema-app #view-trilhas #trilhas-baus .baus-esperando-topo { flex: 1; margin: 0; text-align: left; }
+  body.tema-app.tema-app #view-trilhas #trilhas-baus .baus-esperando-topo strong { font-size: 0.95rem; }
+  body.tema-app.tema-app #view-trilhas #trilhas-baus .baus-esperando-topo small { display: none; }
+  body.tema-app.tema-app #view-trilhas #trilhas-baus .baus-esperando-lista { display: flex; gap: 8px; margin: 0; padding: 0; max-width: 60%; overflow-x: auto; }
+  body.tema-app.tema-app #view-trilhas #trilhas-baus .bau-espera { width: auto; flex-direction: row; gap: 8px; padding: 4px 8px; }
+  body.tema-app.tema-app #view-trilhas #trilhas-baus .bau-espera .bau-svg { width: 36px; height: 36px; animation: none; }
+  body.tema-app.tema-app #view-trilhas #trilhas-baus .bau-espera strong { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  body.tema-app.tema-app #view-trilhas #trilhas-baus .bau-espera span { width: auto; padding: 5px 12px; }
+}
+#trilhas-cursos { display: none; }
+body.tema-app #view-trilhas #trilhas-cursos { display: flex; gap: 8px; margin: 0 0 10px; padding: 2px 2px 6px; overflow-x: auto; scrollbar-width: none; }
+body.tema-app #view-trilhas #trilhas-cursos button { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 4px; border: 2px solid var(--t-linha); border-radius: 14px; background: var(--t-sup); color: var(--t-texto); font: inherit; font-size: 0.7rem; line-height: 1.15; font-weight: 800; cursor: pointer; }
+body.tema-app #view-trilhas #trilhas-cursos button .icone { width: 20px; height: 20px; color: var(--t-ouro); }
+body.tema-app #view-trilhas #trilhas-cursos button[aria-pressed="true"] { border-color: var(--t-ouro); background: var(--t-ouro); color: #fff; }
+body.tema-app #view-trilhas #trilhas-cursos button[aria-pressed="true"] .icone { color: #fff; }
+body.tema-app #view-trilhas #trilhas-cursos button:disabled { opacity: 0.55; cursor: default; }
+body.tema-app #view-trilhas #trilhas-cursos small { font-size: 0.56rem; font-weight: 800; text-transform: uppercase; opacity: 0.85; }
+body.tema-app #view-trilhas .trilhas-stats { gap: 6px; }
+body.tema-app #view-trilhas .trilhas-stats .stat { gap: 4px; padding-left: 4px; padding-right: 4px; min-width: 0; }
+body.tema-app #view-trilhas .trilhas-stats .stat-gemas { border: 2px solid var(--t-linha); border-radius: 999px; font: inherit; font-weight: 800; cursor: pointer; }
+body.tema-app #view-trilhas .trilhas-stats .stat-gemas .stat-valor { color: #1576bd; -webkit-text-fill-color: #1576bd; }
+body .bau-janela.janela-loja .loja-saldo { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 6px 0 14px; font-size: 1.6rem; }
+body .bau-janela.janela-loja .loja-linhas { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 8px; width: 100%; text-align: left; }
+body .bau-janela.janela-loja .loja-linhas li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 2px solid rgba(127, 127, 160, 0.28); border-radius: 14px; }
+body .bau-janela.janela-loja .loja-linhas li > span { flex: 1; display: grid; gap: 1px; font-size: 0.86rem; }
+body .bau-janela.janela-loja .loja-linhas small { opacity: 0.75; }
+body .bau-janela.janela-loja .loja-linhas button { display: flex; align-items: center; gap: 4px; padding: 8px 12px; border: 0; border-radius: 12px; background: #2fa8f0; color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+body .bau-janela.janela-loja .loja-linhas button:disabled { opacity: 0.4; cursor: default; }
+body .bau-janela.janela-loja :is(.loja-saldo, .loja-saldo b, .loja-linhas li, .loja-linhas li strong, .loja-linhas li small) { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+body .bau-janela.aberto .bau-titulo { position: relative; z-index: 3; transform: translateY(-46px); }
+body.tema-app.tema-app #view-ranking .semana-topo { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin: 0 0 6px; padding: 4px 2px 12px; background: none; box-shadow: none; border-radius: 0; border-bottom: 2px solid var(--t-linha); overflow: hidden; }
+body.tema-app.tema-app #view-ranking .semana-topo::before, body.tema-app.tema-app #view-ranking .semana-topo::after { display: none; }
+body.tema-app.tema-app #view-ranking .semana-topo .semana-nome { order: 1; margin: 0; font-size: 1.5rem; color: var(--t-texto) !important; -webkit-text-fill-color: var(--t-texto) !important; text-shadow: none; }
+body.tema-app.tema-app #view-ranking .semana-topo .semana-tempo { order: 2; margin: 0; color: var(--t-ouro) !important; -webkit-text-fill-color: var(--t-ouro) !important; }
+body.tema-app.tema-app #view-ranking .semana-topo .semana-emblemas { order: 3; width: 100%; min-height: 84px; padding: 6px 0 0; justify-content: center; align-items: center; }
+body.tema-app.tema-app #view-ranking .ranking-corrido { display: flex; flex-direction: column; gap: 0; margin: 0 0 18px; padding: 4px 0; background: var(--t-sup); border-radius: 18px; overflow: hidden; }
+body.tema-app.tema-app #view-ranking .ranking-corrido .ranking-linha { margin: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+body.tema-app.tema-app #view-ranking .ranking-corrido .ranking-linha.destaque { background: rgba(224, 172, 58, 0.2); box-shadow: none; }
+body.tema-app.tema-app #view-ranking .ranking-corrido .ranking-posicao { background: transparent; border: 0; font-weight: 800; }
+body.tema-app.tema-app #view-ranking .ranking-corrido .ranking-linha:is(.lugar-1, .lugar-2, .lugar-3) .ranking-posicao { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+body.tema-app.tema-app #view-ranking .ranking-corrido .ranking-linha.lugar-1 .ranking-posicao { background: #e6a817; box-shadow: inset 0 0 0 3px #f7d25a; }
+body.tema-app.tema-app #view-ranking .ranking-corrido .ranking-linha.lugar-2 .ranking-posicao { background: #9aa6b8; box-shadow: inset 0 0 0 3px #cfd6e2; }
+body.tema-app.tema-app #view-ranking .ranking-corrido .ranking-linha.lugar-3 .ranking-posicao { background: #b86b2c; box-shadow: inset 0 0 0 3px #e0975a; }
+body.tema-app.tema-app #view-ranking .liga-faixa { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; padding: 12px 8px; font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; }
+body.tema-app.tema-app #view-ranking .liga-faixa .icone { width: 16px; height: 16px; }
+body.tema-app.tema-app #view-ranking .liga-faixa.sobe { color: #23803f; }
+body.tema-app.tema-app #view-ranking .liga-faixa.desce { color: #c6392c; }
+body.tema-app.tema-app #view-ranking .liga-faixa.desce .icone { transform: rotate(180deg); }
+body.tema-app.tema-app #view-ranking .ranking-corrido .ranking-linha.destaque .ranking-nome { font-size: inherit; font-family: inherit; }
+body.tema-app.tema-app #view-ranking .ranking-corrido .ranking-linha .ranking-nome { font-size: 0.95rem; font-weight: 800; }
+body.tema-app.tema-app #view-comunidade .comunidade-topo { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; padding: 0; background: none; border: 0; box-shadow: none; border-radius: 0; }
+body.tema-app.tema-app #view-comunidade .comunidade-topo::before, body.tema-app.tema-app #view-comunidade .comunidade-topo::after, body.tema-app.tema-app #view-comunidade .comunidade-topo-textos { display: none; }
+body.tema-app.tema-app #view-comunidade .comunidade-amigos, body.tema-app.tema-app #view-comunidade .comunidade-postar { flex: 1 1 0; min-width: 0; justify-content: center; margin: 0; padding: 11px 8px; border: 2px solid var(--t-linha); border-radius: 14px; background: var(--t-sup); box-shadow: none; color: var(--t-texto) !important; -webkit-text-fill-color: var(--t-texto) !important; font-size: 0.78rem; font-weight: 800; text-transform: uppercase; animation: none; }
+body.tema-app.tema-app #view-comunidade .comunidade-amigos .icone, body.tema-app.tema-app #view-comunidade .comunidade-postar .icone { color: var(--t-ouro); }
+body.tema-app.tema-app #view-comunidade .comunidade-eu { display: flex; margin: 0 0 4px; padding: 10px 12px; background: var(--t-sup) !important; border: 2px solid var(--t-linha); border-radius: 16px; box-shadow: none; color: var(--t-texto) !important; }
+body.tema-app.tema-app #view-comunidade .comunidade-eu :is(strong, span, b, small, button) { color: var(--t-texto) !important; -webkit-text-fill-color: var(--t-texto) !important; }
+body.tema-app.tema-app #view-comunidade .comunidade-lista { display: flex; flex-direction: column; gap: 0; }
+body.tema-app.tema-app #view-comunidade .marco-cartao { display: grid; grid-template-columns: minmax(0, 1fr) 84px; grid-template-areas: "cab arte" "frase arte" "reacoes reacoes"; column-gap: 12px; row-gap: 8px; align-items: start; margin: 0; padding: 16px 2px 14px; background: none; border: 0; border-bottom: 2px solid var(--t-linha); border-radius: 0; box-shadow: none; }
+body.tema-app.tema-app #view-comunidade .marco-cabecalho { grid-area: cab; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+body.tema-app.tema-app #view-comunidade .marco-autor strong { color: var(--t-texto) !important; -webkit-text-fill-color: var(--t-texto) !important; font-weight: 800; }
+body.tema-app.tema-app #view-comunidade .marco-arte { grid-area: arte; width: 84px; height: 84px; min-height: 0; padding: 0; gap: 0; border: 0; border-radius: 22px; flex-direction: column; justify-content: center; align-self: center; }
+body.tema-app.tema-app #view-comunidade .marco-arte .marco-desenho { width: 48px; height: 44px; }
+body.tema-app.tema-app #view-comunidade .marco-arte .marco-arte-textos { align-items: center; }
+body.tema-app.tema-app #view-comunidade .marco-arte .marco-arte-rotulo { display: none; }
+body.tema-app.tema-app #view-comunidade .marco-arte .marco-arte-numero { font-size: 1.15rem; letter-spacing: 0; }
+body.tema-app.tema-app #view-comunidade .marco-frase { grid-area: frase; margin: 0; color: var(--t-texto) !important; -webkit-text-fill-color: var(--t-texto) !important; font-size: 0.95rem; line-height: 1.45; }
+body.tema-app.tema-app #view-comunidade .marco-frase strong { color: #8a5f0e !important; -webkit-text-fill-color: #8a5f0e !important; }
+body.tema-app.tema-app #view-comunidade .marco-reacoes { grid-area: reacoes; display: flex; gap: 8px; margin: 2px 0 0; padding: 0; border: 0; }
+body.tema-app.tema-app #view-comunidade .marco-reacao { flex: 0 0 auto; padding: 8px 14px; border: 2px solid var(--t-linha); border-radius: 12px; background: var(--t-sup); color: var(--t-texto) !important; -webkit-text-fill-color: var(--t-texto) !important; }
+body.tema-app.tema-app #view-comunidade .marco-reacao.ativa { border-color: #d9a32b; background: rgba(224, 172, 58, 0.22); color: #7a520a !important; -webkit-text-fill-color: #7a520a !important; }
+body.tema-app.tema-app #view-comunidade .marco-seguir { color: #8a5f0e !important; -webkit-text-fill-color: #8a5f0e !important; border-color: #d9a32b; font-weight: 800; }
+body.tema-app.tema-app #view-comunidade .marco-reacao.ativa .icone { color: #7a520a; }
+body.natal:not(.sem-neve) .sh-quadro { position: relative; }
+body.natal:not(.sem-neve) .sh-quadro::before { content: ''; position: absolute; z-index: 2; left: -4px; right: -4px; top: -2px; height: 32px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 36' width='300' height='36' preserveAspectRatio='none'%3E%3Cpath fill='%23cfdcf4' d='M0 17C0 7 14 5 28 7C46 1 72 2 88 8C108 3 138 1 160 7C184 2 214 3 232 9C254 4 280 5 290 10C298 12 300 16 300 22C300 31 291 32 289 25C287 20 282 19 275 20C266 22 260 20 249 19C236 18 233 27 224 27C215 27 215 19 204 18C181 16 170 23 150 21C131 20 128 17 112 18C101 19 100 32 90 32C80 32 82 20 70 19C52 17 44 22 30 21C20 20 15 21 13 27C10 36 0 34 0 24Z'/%3E%3Cpath fill='%23ffffff' d='M0 15C0 5 14 3 28 5C46-1 72 0 88 6C108 1 138-1 160 5C184 0 214 1 232 7C254 2 280 3 290 8C298 10 300 14 300 19C300 28 291 29 289 22C287 17 282 16 275 17C266 19 260 17 249 16C236 15 233 24 224 24C215 24 215 16 204 15C181 13 170 20 150 18C131 17 128 14 112 15C101 16 100 29 90 29C80 29 82 17 70 16C52 14 44 19 30 18C20 17 15 18 13 24C10 33 0 31 0 21Z'/%3E%3C/svg%3E") top center / 100% 100% no-repeat; filter: drop-shadow(0 3px 3px rgba(20, 20, 50, 0.3)); }
+body.natal .neve-do-site::before { opacity: 0.62; }
+body.natal .neve-do-site::after { opacity: 0.32; }
+.tela-carregando .tela-carregando-centro { gap: 14px; }
+.tela-carregando .tela-carregando-sinal { width: 78px; height: 78px; }
+.tela-carregando .carregando-raios { inset: -22px; }
+.tela-carregando .carregando-luz { inset: 4px; }
+.tela-carregando .carregando-estrela { width: 40px; height: 40px; filter: drop-shadow(0 0 9px rgba(255, 215, 106, 0.75)); }
+.tela-carregando .carregando-contas i { width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; transform: rotate(calc(var(--k) * 30deg)) translateY(-36px); }
+.tela-carregando .tela-carregando-texto { font-size: 0.95rem; }
+@keyframes carregandoContaCurta { 0% { opacity: 1; transform: rotate(calc(var(--k) * 30deg)) translateY(-36px) scale(1.3); } 60%, 100% { opacity: 0.18; transform: rotate(calc(var(--k) * 30deg)) translateY(-36px) scale(1); } }
+@media (prefers-reduced-motion: no-preference) { .tela-carregando.tela-carregando.ativa .carregando-contas i { animation-name: carregandoContaCurta; } }
+body.tema-app.tema-app #view-comunidade .comunidade-amigos { background: #1cb0f6 !important; border: 0 !important; color: #fff !important; box-shadow: 0 4px 0 #1182b8; border-radius: 16px; font-weight: 800; }
+body.tema-app.tema-app #view-comunidade .comunidade-postar { background: #58cc02 !important; border: 0 !important; color: #fff !important; box-shadow: 0 4px 0 #3f9600; border-radius: 16px; font-weight: 800; }
+body.tema-app.tema-app #view-comunidade .comunidade-amigos .icone, body.tema-app.tema-app #view-comunidade .comunidade-postar .icone { color: #fff; }
+body.tema-app.tema-app #view-comunidade .comunidade-amigos span, body.tema-app.tema-app #view-comunidade .comunidade-postar span { color: #fff; }
+body.tema-app.tema-app #view-comunidade .comunidade-eu { background: linear-gradient(135deg, #ffb02e, #ff7a3d) !important; border: 0 !important; box-shadow: 0 5px 0 #c95a1f; }
+body.tema-app.tema-app #view-comunidade .comunidade-eu .comunidade-eu-textos > strong { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+body.tema-app.tema-app #view-comunidade .comunidade-eu .perfil-social button, body.tema-app.tema-app #view-comunidade .comunidade-eu .perfil-social-numeros > * { background: #fff !important; border-color: transparent !important; color: #4a2400 !important; -webkit-text-fill-color: #4a2400 !important; }
+body.tema-app.tema-app #view-comunidade .comunidade-eu .perfil-social button :is(b, strong, span, small) { color: #4a2400 !important; -webkit-text-fill-color: #4a2400 !important; }
+body.tema-app.tema-app #view-comunidade .comunidade-vazia { background: linear-gradient(160deg, #8a4fe0, #4a2a9e) !important; border: 0 !important; box-shadow: 0 6px 0 #33197a; border-radius: 24px; }
+body.tema-app.tema-app #view-comunidade .comunidade-vazia h3, body.tema-app.tema-app #view-comunidade .comunidade-vazia p { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+body[data-vista="view-comunidade"] .neve-do-site, body[data-vista="view-perfil"] .neve-do-site { display: none !important; }
+body.tema-app .album-capa .album-tipo { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.3); color: #fff; font-size: 0.8rem; padding: 6px 12px; }
+body.tema-app .album-capa .album-tipo b { color: #ffe39c; }
+body.tema-app .album-capa .album-capa-explica, body.tema-app .album-capa .album-capa-trilhas { color: #efe6cc; font-size: 0.92rem; }
+body.tema-app .album-capa .album-capa-titulo { background: none; -webkit-text-fill-color: #ffe7a8; color: #ffe7a8; }
+body.tema-app .album-capa .album-barra { height: 10px; background: rgba(255, 255, 255, 0.18); }
+@media (max-width: 640px) {
+  body.tema-app .cenaculo-janela-conteudo:has(.album-livro) { width: 100%; max-width: none; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; overflow-y: auto; }
+  body.tema-app .album-livro .album-capa { min-height: calc(100dvh - 215px); }
+}
+body.tema-app.tema-app #view-comunidade .comunidade-amigos :is(span, .icone), body.tema-app.tema-app #view-comunidade .comunidade-postar :is(span, .icone), body.tema-app.tema-app #view-comunidade .comunidade-amigos, body.tema-app.tema-app #view-comunidade .comunidade-postar { color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28); }
+body.tema-app.tema-app #view-comunidade .comunidade-eu [class*="avatar"], body.tema-app.tema-app #view-comunidade .comunidade-eu [class*="avatar"] * { color: #ffe39c !important; -webkit-text-fill-color: #ffe39c !important; }
+body.tema-app.tema-app .album-capa .album-capa-titulo { color: #ffe7a8 !important; -webkit-text-fill-color: #ffe7a8 !important; }
+body.tema-app .passaporte-capa small, body.tema-app .passaporte-capa p, body.tema-app .passaporte-capa span { color: #efe6cc !important; }
+body.tema-app.tema-app .tela-carregando .tela-carregando-texto { font-size: 1.02rem; font-style: normal; font-weight: 700; }
+@media (max-width: 640px) { body.tema-app .cenaculo-janela:has(.album-livro) { padding: 0; align-items: stretch; } }
