@@ -456,3 +456,34 @@ body.tema-app.tema-claro .bau-espera { background: #fff; color: #1f1b2e; border-
 body.tema-app.tema-claro .suporte-campo { background: #fff; color: #1f1b2e; border-color: #d9cba6; }
 body.tema-app.tema-claro .suporte-campo::placeholder { color: #7a7488; opacity: 1; }
 body.tema-app.tema-claro .suporte-ia-aviso { background: #fff3cf; border-color: #e5c56a; color: #3a2b05; }
+@media (min-width: 1280px) { #tema-hoje .tema-santo-dia-cel { display: none; } }
+.trilha-unidade { display: none; }
+body.tema-app #view-trilhas .trilha-unidade { display: grid; gap: 2px; position: sticky; top: 14px; z-index: 6; align-self: stretch; padding: 14px 18px; border-radius: 18px; background: var(--cor-santo); color: #fff; box-shadow: 0 6px 0 var(--cor-santo-escura), 0 14px 24px rgba(0, 0, 0, 0.18); text-align: left; }
+body.tema-app #view-trilhas .trilha-unidade b { font-family: var(--font-title); font-size: 1.25rem; line-height: 1.2; }
+body.tema-app #view-trilhas .trilha-unidade span { font-size: 0.8rem; font-weight: 800; opacity: 0.85; }
+body.tema-app.natal #view-trilhas .trilha-unidade { top: 28px; }
+body.tema-app.natal #view-trilhas .trilha-unidade::before { content: ''; position: absolute; left: 10px; right: 10px; top: -7px; height: 13px; border-radius: 12px; background: radial-gradient(circle at 10px 9px, #fff 9px, transparent 10px) 0 0 / 24px 14px repeat-x, linear-gradient(#fff, #fff) 0 0 / 100% 8px no-repeat; pointer-events: none; }
+body.tema-app #view-trilhas .trilha-caminho { gap: 20px; padding-top: 16px; }
+body.tema-app #view-trilhas .trilha-linha { display: none; }
+body.tema-app #view-trilhas .no-wrapper { transform: translateX(calc(var(--x, 0) * 1px)); }
+body.tema-app #view-trilhas .trilha-bloco .no-licao .no-circulo, body.tema-app #view-trilhas .trilha-bloco .no-licao.atual .no-circulo { width: 78px; height: 68px; border: 0; border-radius: 50%; color: #fff; background: var(--cor-santo); box-shadow: inset 0 6px 0 rgba(255, 255, 255, 0.22), 0 9px 0 var(--cor-santo-escura); animation: none; }
+body.tema-app #view-trilhas .trilha-bloco .no-licao .no-circulo::before, body.tema-app #view-trilhas .trilha-bloco .no-licao .no-circulo::after { content: none; }
+body.tema-app #view-trilhas .trilha-bloco .no-licao .icone-no { width: 36px; height: 36px; fill: currentColor; animation: none; }
+body.tema-app #view-trilhas .trilha-bloco .no-licao.concluida .icone-no { color: #ffe58a; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.25)); }
+body.tema-app #view-trilhas .trilha-bloco .no-licao.bloqueada .no-circulo { background: #d8d3c6; color: #a49e8d; box-shadow: inset 0 6px 0 rgba(255, 255, 255, 0.45), 0 9px 0 #b4ae9e; }
+body.tema-app:not(.tema-claro) #view-trilhas .trilha-bloco .no-licao.bloqueada .no-circulo { background: #37405f; color: #6b7499; box-shadow: inset 0 6px 0 rgba(255, 255, 255, 0.08), 0 9px 0 #232a45; }
+body.tema-app #view-trilhas .trilha-bloco .no-licao.atual:not(.sem-pulso) .no-circulo { outline: 6px solid rgba(var(--cor-santo-rgb), 0.32); outline-offset: 9px; animation: trilhaChama 1.7s ease-in-out infinite; }
+body.tema-app #view-trilhas .trilha-bloco .no-licao .no-rotulo { display: none; }
+body.tema-app #view-trilhas .trilha-bloco .no-licao.atual:not(.sem-pulso) .no-rotulo { display: block; margin-top: 22px; }
+body.tema-app #view-trilhas .trilha-bloco .no-licao .no-lumi { top: -16px; left: calc(100% + 30px); right: auto; width: 96px; height: 96px; animation: trilhaLumiPula 1.5s cubic-bezier(0.3, 0, 0.4, 1) infinite; transform-origin: 50% 100%; }
+body.tema-app #view-trilhas .trilha-bloco .lumi-esquerda .no-licao .no-lumi { left: auto; right: calc(100% + 30px); }
+body.tema-app #view-trilhas .no-desafio { display: grid; justify-items: center; gap: 14px; padding: 0; border: 0; background: none; cursor: pointer; }
+body.tema-app #view-trilhas .no-desafio-figura { display: grid; place-items: center; width: 82px; height: 86px; clip-path: polygon(50% 0, 100% 20%, 100% 66%, 50% 100%, 0 66%, 0 20%); background: linear-gradient(160deg, #ffe58a, #e2a92f 55%, #a8741f); color: #4a3104; animation: trilhaChama 2s ease-in-out infinite; }
+body.tema-app #view-trilhas .no-desafio-figura .icone-no { width: 40px; height: 40px; }
+body.tema-app #view-trilhas .no-desafio.bloqueado .no-desafio-figura { background: #d8d3c6; color: #a49e8d; animation: none; }
+body.tema-app:not(.tema-claro) #view-trilhas .no-desafio.bloqueado .no-desafio-figura { background: #37405f; color: #6b7499; }
+body.tema-app.tema-claro #view-trilhas .no-desafio .no-rotulo { font-weight: 800; background: #fff; color: #1f1b2e; border-color: rgba(31, 27, 46, 0.12); }
+@media (min-width: 900px) { body.tema-app #view-trilhas .no-wrapper { transform: translateX(calc(var(--x, 0) * 1.7px)); } }
+@keyframes trilhaChama { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+@keyframes trilhaLumiPula { 0%, 100% { transform: translateY(0) scale(1.1, 0.88); } 18% { transform: translateY(0) scale(0.95, 1.08); } 50% { transform: translateY(-30px) scale(0.98, 1.03); } 82% { transform: translateY(0) scale(0.96, 1.06); } }
+@media (prefers-reduced-motion: reduce) { body.tema-app #view-trilhas .trilha-bloco .no-licao .no-lumi, body.tema-app #view-trilhas .trilha-bloco .no-licao .no-circulo, body.tema-app #view-trilhas .no-desafio-figura { animation: none; } }

@@ -1878,7 +1878,7 @@ function desenharLinhaDaTrilha(caminho) {
   const antiga = caminho.querySelector('.trilha-linha');
   if (antiga) antiga.remove();
   const base = caminho.getBoundingClientRect();
-  const alvos = Array.from(caminho.querySelectorAll('.no-circulo, .no-bau-figura, .no-medalha'));
+  const alvos = Array.from(caminho.querySelectorAll('.no-circulo, .no-bau-figura, .no-medalha, .no-desafio-figura'));
   const pontos = alvos.map((el) => {
     const caixa = el.getBoundingClientRect();
     return { x: caixa.left + caixa.width / 2 - base.left, y: caixa.top + caixa.height / 2 - base.top };
@@ -1940,6 +1940,21 @@ function htmlDoContinuar(trilhas, estado, ativa) {
     </div>`;
 }
 
+const ONDA_DA_TRILHA = [0, 46, 74, 46, 0, -46, -74, -46];
+const DESAFIO_DO_MEIO = 4;
+
+function htmlDoDesafio(trilha, ate, x, estado) {
+  if (!trilha.santoId || typeof abrirQuizDaLumina !== 'function' || !document.body.classList.contains('tema-app')) return '';
+  const aberto = trilha.licoes.slice(0, ate + 1).every((l) => !!estado.licoes[l.slug]);
+  return `
+        <div class="no-wrapper no-wrapper-desafio" style="--x:${x}">
+          <button type="button" class="no-desafio ${aberto ? 'aberto' : 'bloqueado'}" data-santo="${trilha.santoId}">
+            <span class="no-desafio-figura">${icone('lampada', 'icone-no')}</span>
+            <span class="no-rotulo">${tr('Desafio')}</span>
+          </button>
+        </div>`;
+}
+
 function renderizarTrilhas() {
   const lista = document.getElementById('lista-trilhas');
   const painel = document.getElementById('trilhas-stats');
@@ -1995,19 +2010,21 @@ function renderizarTrilhas() {
       const feita = !!estado.licoes[licao.slug];
       const liberada = licaoDesbloqueada(trilha, i, estado);
       const classe = feita ? (missaoRevisada(trilha.slug, licao.slug) ? 'concluida revisada' : 'concluida') : (liberada ? (i === proximaDaTrilha ? 'atual' : 'atual sem-pulso') : 'bloqueada');
-      const simbolo = feita ? icone('check', 'icone-no') : (liberada ? icone('estrela', 'icone-no') : icone('cadeado', 'icone-no'));
+      const noApp = document.body.classList.contains('tema-app');
+      const simbolo = noApp ? icone('estrela', 'icone-no') : (feita ? icone('check', 'icone-no') : (liberada ? icone('estrela', 'icone-no') : icone('cadeado', 'icone-no')));
+      const x = ONDA_DA_TRILHA[i % ONDA_DA_TRILHA.length];
       const estrelas = feita ? Math.min(3, Number(estado.licoes[licao.slug].estrelas) || 0) : 0;
       const rotuloAcessivel = tt('missao_rotulo', { n: i + 1, titulo: licao.titulo })
         + (feita ? tt('missao_refazer') : (liberada ? '' : tt('missao_bloqueada')));
       return `
-        <div class="no-wrapper ${deslocamentos[i % deslocamentos.length]}" style="--i:${i}">
+        <div class="no-wrapper ${deslocamentos[i % deslocamentos.length]}${x > 0 ? ' lumi-esquerda' : ''}" style="--i:${i};--x:${x}">
           <button class="no-licao ${classe}" data-trilha="${trilha.slug}" data-indice="${i}" aria-label="${rotuloAcessivel}">
             ${classe === 'atual' ? `<span class="no-balao">${tt('comecar_balao')}</span>${typeof htmlDoPersonagem === 'function' ? `<span class="no-lumi" aria-hidden="true">${htmlDoPersonagem('lumi')}</span>` : ''}` : ''}
             <span class="no-circulo">${simbolo}</span>
             ${estrelas ? `<span class="no-estrelas" aria-hidden="true">${'<i class="cheia"></i>'.repeat(estrelas)}${'<i></i>'.repeat(3 - estrelas)}</span>` : ''}
             <span class="no-rotulo">${licao.titulo}</span>
           </button>
-        </div>${typeof htmlDoNoDeBau === 'function' ? htmlDoNoDeBau(trilha, i, estado) : ''}`;
+        </div>${typeof htmlDoNoDeBau === 'function' ? htmlDoNoDeBau(trilha, i, estado) : ''}${i === DESAFIO_DO_MEIO && trilha.licoes.length > DESAFIO_DO_MEIO + 2 ? htmlDoDesafio(trilha, i, x > 0 ? -40 : 40, estado) : ''}`;
     }).join('');
 
     const posicaoInsignia = deslocamentos[trilha.licoes.length % deslocamentos.length];
@@ -2040,7 +2057,7 @@ function renderizarTrilhas() {
           </div>
           <button type="button" class="trilha-abrir" data-bloco="${trilha.slug}" aria-expanded="${trilhaAberta(trilha) ? 'true' : 'false'}"><span>${tt(trilhaAberta(trilha) ? 'esconder_missoes' : 'ver_missoes')}</span>${SETA_DA_TRILHA}</button>
         </div>
-        <div class="trilha-caminho">${nos}${noInsignia}</div>
+        <div class="trilha-caminho"><div class="trilha-unidade"><b>${trilha.titulo}</b><span>${tt('missoes_feitas', { feitas: feitasDaTrilha, total: trilha.licoes.length })}</span></div>${nos}${htmlDoDesafio(trilha, trilha.licoes.length - 1, 0, estado)}${noInsignia}</div>
       </section>`;
   }).join('');
 
@@ -2053,6 +2070,12 @@ function renderizarTrilhas() {
       }
       fecharBalaoDeRevisao();
       abrirNoDaTrilha(botao.dataset.trilha, Number(botao.dataset.indice));
+    });
+  });
+  lista.querySelectorAll('.no-desafio').forEach((botao) => {
+    botao.addEventListener('click', () => {
+      if (botao.classList.contains('bloqueado')) mostrarAvisoTrilhas(tt('conclua_missao'));
+      else abrirQuizDaLumina({ santoId: botao.dataset.santo });
     });
   });
   lista.querySelectorAll('.trilha-ler').forEach((botao) => {

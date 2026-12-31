@@ -342,6 +342,10 @@ function fraseDeHoje() {
   return `<section class="tema-cartao tema-frase"><small>${escDoTema(txtDoTema('frase'))}</small><blockquote translate="no">${escDoTema(texto)}</blockquote>${nome ? `<button type="button" data-tema="santo:${escDoTema(f.santo)}">${fotoDoTema(f.santo)}<span>${escDoTema(nome)}</span></button>` : ''}</section>`;
 }
 
+function santoDoDiaNoHoje(id) {
+  return id ? `<section class="tema-cartao tema-santo-dia-cel"><b>${escDoTema(txtDoTema('santoDoDia'))}</b><button type="button" class="tema-cont cheio" data-tema="santo:${escDoTema(id)}">${fotoDoTema(id, true)}<p>${escDoTema(nomeDoSantoDoTema(id))}</p></button></section>` : '';
+}
+
 function htmlDeHoje() {
   const doDia = temaNovo.doDia && santoDoTema(temaNovo.doDia) ? temaNovo.doDia : '';
   const historias = [doDia].concat(HISTORIAS_DO_TEMA).filter((id, i, a) => id && a.indexOf(id) === i && santoDoTema(id)).slice(0, 9);
@@ -354,13 +358,14 @@ function htmlDeHoje() {
   return `${cabecalhoDeHoje()}
   ${rolavelDoTema(`<div class="tema-historias">${historias.map((id) => `<button type="button" class="tema-historia ${vistos.includes(id) ? 'vista' : ''}" data-tema="historia:${id}"><i>${fotoDoTema(id)}</i><span>${escDoTema(nomeDoSantoDoTema(id).replace(/^(São|Santo|Santa|Beato|Beata|A|O) /, ''))}</span></button>`).join('')}<button type="button" class="tema-historia todos" data-tema="catalogo"><i><b>${svgDoTema('santos')}</b></i><span>${escDoTema(txtDoTema('verTodos'))}</span></button></div>`)}
   ${cartaoDeNatal()}
+  ${santoDoDiaNoHoje(doDia)}
+  ${fraseDeHoje()}
   <section class="tema-cartao"><div class="tema-dia"><svg class="tema-anel" viewBox="0 0 56 56" aria-hidden="true"><circle class="f" cx="28" cy="28" r="22"/><circle class="v" cx="28" cy="28" r="22" style="stroke-dashoffset:${138 - (138 * n) / itens.length}"/></svg><div><b>${escDoTema(txtDoTema('seuDia'))}</b><span>${escDoTema(txtDoTema('deTotal', { n, total: itens.length }))}</span></div></div>
     ${itens.map((i) => `<div class="tema-item ${feitos.includes(i[0]) ? 'feito' : ''}"><button type="button" class="tema-item-abrir" data-tema="${escDoTema(i[3])}" data-dia="${i[0]}"><span class="tema-ic">${svgDoTema(i[1])}</span><p>${escDoTema(i[2])}${i[4] ? `<small>${escDoTema(i[4])}</small>` : ''}</p></button><button type="button" class="tema-marca" data-tema="marcar:${i[0]}" aria-pressed="${feitos.includes(i[0])}" aria-label="${escDoTema(i[2])}">${svgDoTema('ok')}</button></div>`).join('')}
   </section>
   ${anoNovoDoTema()}
   <h2 class="tema-titulo">${escDoTema(txtDoTema('continuar'))}</h2>
   ${rolavelDoTema(`<div class="tema-trilho">${trilha ? `<button type="button" class="tema-cont" data-tema="trilha:${escDoTema(trilha.slug)}">${fotoDoTema(trilha.santo, true)}<p>${escDoTema(trilha.nome)}<span class="tema-barra"><i style="width:${Math.round(trilha.parte * 100)}%"></i></span></p></button>` : ''}<button type="button" class="tema-cont" data-tema="jogo:xadrez"><img src="capas/xadrez-larga.webp" alt="" loading="lazy"><p>${escDoTema(txtDoTema('xadrez'))}</p></button>${doDia ? `<button type="button" class="tema-cont" data-tema="santo:${doDia}">${fotoDoTema(doDia, true)}<p>${escDoTema(nomeDoSantoDoTema(doDia))}</p></button>` : ''}</div>`)}
-  ${fraseDeHoje()}
   ${santosDeHoje()}`;
 }
 
@@ -570,7 +575,7 @@ function fazerNoTema(acao) {
   } else if (tipo === 'busca') { const b = document.getElementById('search-btn'); if (b) b.click(); }
   else if (tipo === 'salvos') { if (typeof abrirSalvos === 'function') abrirSalvos(); }
   else if (tipo === 'perfil') { if (typeof carregarPaginaDePerfil === 'function') { document.body.classList.remove('vendo-config'); mudarDeView('view-perfil'); carregarPaginaDePerfil(); } }
-  else if (tipo === 'perfis') { if (typeof abrirPerfisJaNaEntrada === 'function') abrirPerfisJaNaEntrada(); }
+  else if (tipo === 'perfis') { if (typeof abrirSelecaoDePerfis === 'function') abrirSelecaoDePerfis('inicio'); }
   else if (tipo === 'config') { if (typeof abrirConfiguracoesNovas === 'function') abrirConfiguracoesNovas(); }
   else if (tipo === 'catalogo') { mudarDeView('view-home', { catalogoInterno: true }); window.scrollTo(0, 0); desenharTelaDoTema(); }
   else if (tipo === 'ajuda') abrirModoAjuda();
