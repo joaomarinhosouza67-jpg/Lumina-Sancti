@@ -898,7 +898,7 @@ body.app-novo #view-perfis .perfis-grade .perfil-cartao:active .perfil-avatar-wr
 body.app-novo #view-perfis .perfis-grade .perfil-nome { font-family: 'Bricolage Grotesque', var(--font-text); font-weight: 800; color: #fff; font-size: 1.15rem; }
 body.app-novo #view-perfis .perfis-grade .perfil-tag { background: rgba(255, 214, 130, 0.14); color: #ffe39c; border-color: rgba(240, 207, 122, 0.45); margin-top: -8px; }
 body.app-novo #view-perfis .perfis-grade .perfil-adicionar .avatar-adicionar { background: rgba(255, 255, 255, 0.04); box-shadow: none; border: 2px dashed rgba(240, 207, 122, 0.55); color: #f0cf7a; }
-@keyframes gotaCai { 0% { opacity: 0; transform: translateY(-70vh) scale(0.8, 1.3); } 8% { opacity: 1; } 52% { transform: translateY(0) scale(1.26, 0.72); } 68% { transform: translateY(-14px) scale(0.9, 1.12); } 82% { transform: translateY(0) scale(1.08, 0.93); } 92% { transform: scale(0.97, 1.03); } 100% { opacity: 1; transform: translateY(0) scale(1, 1); } }
+@keyframes gotaCai { 0% { opacity: 0; transform: translateY(-36vh) scale(0.95, 1.06); } 8% { opacity: 1; } 52% { transform: translateY(0) scale(1.1, 0.9); } 68% { transform: translateY(-14px) scale(0.9, 1.12); } 82% { transform: translateY(0) scale(1.08, 0.93); } 92% { transform: scale(0.97, 1.03); } 100% { opacity: 1; transform: translateY(0) scale(1, 1); } }
 @keyframes gotaBoia { 0%, 100% { transform: translateY(0) scale(1, 1); } 50% { transform: translateY(-9px) scale(0.985, 1.02); } }
 @media (max-width: 640px) {
   body.app-novo #view-perfis .perfis-grade .perfil-cartao { width: calc(50% - 7px); max-width: 140px; }
@@ -1004,3 +1004,69 @@ body.app-novo #view-auth[class]:not(.entrada-aberta) .auth-form .conta-salva but
 }
 body.natal[data-vista="view-auth"] .neve-do-site::before { opacity: 0.3; }
 body.natal[data-vista="view-auth"] .neve-do-site::after { opacity: 0.16; }
+body.app-novo #view-perfis .perfis-grade.sem-queda .perfil-avatar-wrap { animation: gotaBoia 3.4s ease-in-out infinite; }
+body.app-novo #view-perfis .perfis-fundo { background: linear-gradient(180deg, #5db8ff 0%, #a9dcff 55%, #eef8ff 100%); }
+body.app-novo #view-perfis .perfis-fundo::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 128px; border: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 60'%3E%3Cpath fill='%236b4a2b' d='M17 48h6v12h-6z'/%3E%3Cpath fill='%231f7a4c' d='M20 2L32 22h-6l11 17h-8l10 14H1l10-14H3l11-17H8z'/%3E%3Cpath fill='%23fff' d='M20 2l7 11-4-2-3 4-3-4-4 2z'/%3E%3C/svg%3E") left 8px bottom 40px / 34px 51px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 60'%3E%3Cpath fill='%236b4a2b' d='M17 48h6v12h-6z'/%3E%3Cpath fill='%231f7a4c' d='M20 2L32 22h-6l11 17h-8l10 14H1l10-14H3l11-17H8z'/%3E%3Cpath fill='%23fff' d='M20 2l7 11-4-2-3 4-3-4-4 2z'/%3E%3C/svg%3E") right 10px bottom 52px / 44px 66px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cpath fill='%23dcecff' d='M0 46C60 14 120 20 180 44C240 68 300 6 400 30V100H0Z'/%3E%3Cpath fill='%23ffffff' d='M0 70C70 40 140 52 210 68C290 88 340 46 400 56V100H0Z'/%3E%3C/svg%3E") bottom center / 100% 100% no-repeat; animation: none; }
+body.app-novo #view-perfis .perfis-fundo::after { content: none; }
+body.app-novo #view-perfis .perfis-titulo { color: #0f2c58; text-shadow: 0 2px 0 rgba(255, 255, 255, 0.5); }
+body.app-novo #view-perfis .perfis-grade .perfil-nome { color: #0f2c58; }
+body.app-novo #view-perfis .perfis-grade .avatar-grande { box-shadow: 0 0 0 4px #fff, 0 0 0 9px var(--cor), 0 12px 22px rgba(20, 60, 110, 0.28), inset 0 -18px 30px rgba(0, 0, 0, 0.3); }
+body.app-novo #view-perfis .perfis-grade .perfil-cartao:hover .avatar-grande, body.app-novo #view-perfis .perfis-grade .perfil-cartao:focus-visible .avatar-grande { box-shadow: 0 0 0 3px #fff, 0 0 0 10px var(--cor), 0 0 34px 8px var(--cor), inset 0 -18px 30px rgba(0, 0, 0, 0.3); }
+body.app-novo #view-perfis .perfis-grade .perfil-adicionar .avatar-adicionar { background: rgba(255, 255, 255, 0.75); border: 3px dashed #2f6fbf; color: #1d4f91; box-shadow: none; }
+body.app-novo #view-perfis .perfis-grade .perfil-tag { background: #fff; border-color: #cfe2fb; color: #1d4f91; }
+body.app-novo #view-perfis #perfis-gerenciar { background: #fff; border: 0; color: #0f2c58; box-shadow: 0 5px 0 #b9d6f6; font-weight: 800; }
+body.app-novo #portao-modal { background: linear-gradient(180deg, #5db8ff 0%, #a9dcff 55%, #eef8ff 100%); backdrop-filter: none; -webkit-backdrop-filter: none; align-items: center; justify-content: center; padding: 16px; }
+body.app-novo #portao-modal::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 128px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 60'%3E%3Cpath fill='%236b4a2b' d='M17 48h6v12h-6z'/%3E%3Cpath fill='%231f7a4c' d='M20 2L32 22h-6l11 17h-8l10 14H1l10-14H3l11-17H8z'/%3E%3Cpath fill='%23fff' d='M20 2l7 11-4-2-3 4-3-4-4 2z'/%3E%3C/svg%3E") left 8px bottom 40px / 34px 51px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 60'%3E%3Cpath fill='%236b4a2b' d='M17 48h6v12h-6z'/%3E%3Cpath fill='%231f7a4c' d='M20 2L32 22h-6l11 17h-8l10 14H1l10-14H3l11-17H8z'/%3E%3Cpath fill='%23fff' d='M20 2l7 11-4-2-3 4-3-4-4 2z'/%3E%3C/svg%3E") right 10px bottom 52px / 44px 66px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cpath fill='%23dcecff' d='M0 46C60 14 120 20 180 44C240 68 300 6 400 30V100H0Z'/%3E%3Cpath fill='%23ffffff' d='M0 70C70 40 140 52 210 68C290 88 340 46 400 56V100H0Z'/%3E%3C/svg%3E") bottom center / 100% 100% no-repeat; pointer-events: none; }
+body.app-novo #portao-modal .portao { position: relative; z-index: 1; width: min(400px, 100%); max-width: 400px; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; margin: 0; padding: 18px 22px 20px; border: 0; border-radius: 30px; background: #fff; box-shadow: 0 10px 0 #b9d6f6, 0 28px 50px rgba(20, 60, 110, 0.25); color: #0f2c58; }
+body.app-novo #portao-modal .search-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; border: 0; padding: 0; margin: 0; background: none; }
+body.app-novo #portao-modal .search-header h3 { flex: 1; margin: 6px 0 0; padding-left: 40px; text-align: center; color: #0f2c58; font-size: 1.3rem; line-height: 1.25; }
+body.app-novo #portao-modal .search-header .icon-btn { flex: 0 0 40px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #eef5ff; color: #1d4f91; }
+body.app-novo #portao-modal .portao-quem { display: flex; justify-content: center; margin: 14px 0 4px; }
+body.app-novo #portao-modal .portao-quem[hidden] { display: none; }
+body.app-novo #portao-modal .portao-quem .avatar { width: 84px; height: 84px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 4px #fff, 0 0 0 8px #f2c14e, 0 8px 16px rgba(20, 60, 110, 0.25); }
+body.app-novo #portao-modal .portao-quem .avatar img { width: 100%; height: 100%; object-fit: cover; }
+body.app-novo #portao-modal .portao-quem .avatar .icone { width: 62%; height: 62%; }
+body.app-novo #portao-modal .portao-texto { margin: 12px 0 0; text-align: center; color: #4a6188; font-size: 0.95rem; line-height: 1.45; }
+body.app-novo #portao-modal .portao-pontos { margin: 18px 0; gap: 18px; }
+body.app-novo #portao-modal .portao-pontos span { width: 20px; height: 20px; border: 0; background: #dbe8fa; box-shadow: inset 0 3px 0 rgba(15, 44, 88, 0.12); }
+body.app-novo #portao-modal .portao-pontos span.cheio { background: #f2b632; box-shadow: inset 0 -3px 0 #c98a0c; transform: scale(1.12); }
+body.app-novo #portao-modal .portao-teclado { grid-template-columns: repeat(3, minmax(0, 84px)); gap: 12px; }
+body.app-novo #portao-modal .portao-teclado button { width: 100%; height: 62px; border-radius: 20px; border: 2px solid #d6e6fb; background: #fff; color: #0f2c58; font-weight: 800; font-size: 1.6rem; box-shadow: 0 5px 0 #c3dbf7; display: grid; place-items: center; }
+body.app-novo #portao-modal .portao-teclado button:hover { border-color: #7fb0ee; }
+body.app-novo #portao-modal .portao-teclado button:active { background: #eaf3ff; transform: translateY(4px); box-shadow: 0 1px 0 #c3dbf7; }
+body.app-novo #portao-modal .portao-senha { margin-top: 16px; }
+body.app-novo #portao-modal .portao-senha label { display: block; margin: 0 0 8px; color: #0f2c58; font-weight: 800; }
+body.app-novo #portao-modal .portao-senha .auth-senha input { width: 100%; height: 56px; border-radius: 18px; border: 2px solid #c3dbf7; background: #f4f9ff; color: #0f2c58; font-size: 1.1rem; padding: 0 52px 0 18px; box-sizing: border-box; }
+body.app-novo #portao-modal .portao-senha .auth-senha input:focus { border-color: #2f7fd8; background: #fff; outline: 0; box-shadow: 0 0 0 4px rgba(47, 127, 216, 0.18); }
+body.app-novo #portao-modal .portao-senha .auth-olho { color: #1d4f91; }
+body.app-novo #portao-modal .portao-senha .auth-botao { width: 100%; height: 56px; margin-top: 16px; border: 0; border-radius: 18px; background: #2f8ef0; color: #fff; font-weight: 800; font-size: 1.05rem; box-shadow: 0 5px 0 #1c68b8; }
+body.app-novo #portao-modal .portao-senha .auth-botao:active { transform: translateY(4px); box-shadow: 0 1px 0 #1c68b8; }
+body.app-novo #portao-modal .auth-feedback { color: #0f2c58; text-align: center; }
+body.app-novo #portao-modal .auth-feedback.erro { color: #c0322b; }
+body.app-novo #portao-modal .portao-links .auth-link { color: #1d6fd1; font-weight: 700; }
+@media (max-height: 700px) { body.app-novo #portao-modal .portao-quem .avatar { width: 60px; height: 60px; } body.app-novo #portao-modal .portao-teclado button { height: 52px; } body.app-novo #portao-modal .portao-pontos { margin: 12px 0; } }
+body.app-novo.app-novo #portao-modal .portao .search-header h3 { color: #0f2c58; font-family: var(--font-text); font-weight: 800; }
+body.app-novo.app-novo #view-auth[class]:not(.entrada-aberta) { --painel: #eef7ff; background: #eef7ff !important; }
+body.app-novo.app-novo #view-auth[class]:not(.entrada-aberta) .auth-arte { -webkit-mask-image: none; mask-image: none; }
+body.app-novo.app-novo #view-auth[class]:not(.entrada-aberta) .auth-arte::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 52px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath fill='%23cfe6fb' d='M0 30C50 6 120 8 190 28C250 45 320 4 400 18V60H0Z'/%3E%3Cpath fill='%23eef7ff' d='M0 46C70 22 150 30 220 42C290 55 340 28 400 34V60H0Z'/%3E%3C/svg%3E") bottom center / 100% 100% no-repeat; pointer-events: none; }
+body.app-novo.app-novo #view-auth[class]:not(.entrada-aberta) .auth-titulo { color: #0f2c58; text-shadow: none; }
+body.app-novo.app-novo #view-auth[class]:not(.entrada-aberta) .auth-subtitulo { color: #3d5880; }
+body.app-novo.app-novo #view-auth[class]:not(.entrada-aberta) .auth-tab { color: #1d6fd1; font-weight: 800; }
+body.app-novo.app-novo #view-auth[class]:not(.entrada-aberta) .auth-seguro, body.app-novo.app-novo #view-auth[class]:not(.entrada-aberta) .auth-seguro svg { color: #4a6188; }
+body.app-novo.app-novo #view-auth[class]:not(.entrada-aberta) .auth-voltar-entrada, body.app-novo.app-novo #view-auth[class]:not(.entrada-aberta) .btn-back { background: #fff; color: #1d4f91; box-shadow: 0 4px 0 #b9d6f6; }
+body.app-novo.app-novo #view-auth[class]:not(.entrada-aberta) .auth-form { background: #fff; box-shadow: 0 8px 0 #c3dbf7, 0 22px 40px rgba(20, 60, 110, 0.18); }
+body.app-novo.app-novo #view-auth[class]:not(.entrada-aberta) .auth-form label { color: #0f2c58; }
+body.app-novo.app-novo #view-auth[class]:not(.entrada-aberta) .auth-form input:not([type='checkbox']) { background-color: #f4f9ff; border-color: #c3dbf7; color: #0f2c58; -webkit-text-fill-color: #0f2c58; }
+body.app-novo.app-novo #view-auth[class]:not(.entrada-aberta) .auth-form input:not([type='checkbox']):focus { background-color: #fff; border-color: #2f7fd8; box-shadow: 0 0 0 4px rgba(47, 127, 216, 0.18); }
+body.app-novo.app-novo #view-auth[class]:not(.entrada-aberta) .auth-form .auth-olho { color: #1d4f91; }
+body.app-novo.app-novo #view-auth[class]:not(.entrada-aberta) .auth-form .auth-link { color: #1d6fd1; }
+body.app-novo.app-novo #view-auth[class]:not(.entrada-aberta) .auth-form .conta-salva { border-color: #d6e6fb; }
+body.app-novo.app-novo #view-auth[class]:not(.entrada-aberta) .auth-form .contas-salvas p { color: #4a6188; }
+body.app-novo.app-novo #view-auth[class]:not(.entrada-aberta) .auth-feedback { color: #0f2c58; }
+body.app-novo.app-novo #view-auth[class]:not(.entrada-aberta) .auth-feedback.erro { color: #b9251d; }
+body.app-novo.app-novo #view-auth[class]:not(.entrada-aberta) .auth-feedback.certo { color: #11734a; }
+body.app-novo[data-vista='view-auth']:has(#view-auth:not(.entrada-aberta)) .neve-do-site { display: none !important; }
+@media (min-width: 901px) { body.app-novo.app-novo #view-auth[class]:not(.entrada-aberta) { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 60'%3E%3Cpath fill='%236b4a2b' d='M17 48h6v12h-6z'/%3E%3Cpath fill='%231f7a4c' d='M20 2L32 22h-6l11 17h-8l10 14H1l10-14H3l11-17H8z'/%3E%3Cpath fill='%23fff' d='M20 2l7 11-4-2-3 4-3-4-4 2z'/%3E%3C/svg%3E") right 3% bottom 46px / 48px 72px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 60'%3E%3Cpath fill='%236b4a2b' d='M17 48h6v12h-6z'/%3E%3Cpath fill='%231f7a4c' d='M20 2L32 22h-6l11 17h-8l10 14H1l10-14H3l11-17H8z'/%3E%3Cpath fill='%23fff' d='M20 2l7 11-4-2-3 4-3-4-4 2z'/%3E%3C/svg%3E") right 8% bottom 34px / 34px 51px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath fill='%23cfe6fb' d='M0 30C50 6 120 8 190 28C250 45 320 4 400 18V60H0Z'/%3E%3Cpath fill='%23eef7ff' d='M0 46C70 22 150 30 220 42C290 55 340 28 400 34V60H0Z'/%3E%3C/svg%3E") bottom center / 100% 90px no-repeat, linear-gradient(180deg, #a9dcff, #e4f2ff 70%) !important; } body.app-novo.app-novo #view-auth[class]:not(.entrada-aberta) .auth-arte::after { height: 90px; } }
+body.app-novo.app-novo #portao-modal .portao .portao-senha .auth-botao { background: #f2b93b; color: #2a1c00; box-shadow: 0 5px 0 #a9761a; }
+body.app-novo.app-novo #portao-modal .portao .portao-senha .auth-botao:active { box-shadow: 0 1px 0 #a9761a; }
+@media (min-width: 901px) { body.app-novo.app-novo #view-auth[class]:not(.entrada-aberta) .auth-card { background: transparent !important; border: 0; box-shadow: none; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; } }

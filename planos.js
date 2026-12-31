@@ -255,6 +255,55 @@ function abrirJanelaDaAssinatura(titulo, texto, rotuloDoBotao, aoConfirmar) {
   return modal;
 }
 
+const CHAVE_CONVITE_DO_PLANO = 'lumina-sancti-convite-plano';
+
+function podeConvidarParaOPlano() {
+  const estado = estadoDaAssinatura;
+  if (!estado || (estado.assinatura && estado.assinatura.vale)) return false;
+  if (estado.plano && estado.plano.id !== 'free') return false;
+  if (typeof contaEhDaEquipe !== 'undefined' && contaEhDaEquipe) return false;
+  return !(typeof perfilEhInfantil === 'function' && perfilEhInfantil());
+}
+
+function fecharConviteDoPlano() {
+  document.querySelectorAll('.convite-plano').forEach((c) => c.remove());
+}
+
+function talvezConvidarParaOPlano() {
+  if (!podeConvidarParaOPlano() || typeof PLANOS === 'undefined') return false;
+  let guardado = { n: 0, dia: '' };
+  try { guardado = Object.assign(guardado, JSON.parse(localStorage.getItem(CHAVE_CONVITE_DO_PLANO) || '{}')); } catch (e) {}
+  const hoje = new Date().toDateString();
+  guardado.n += 1;
+  const mostrar = guardado.n >= 2 && guardado.dia !== hoje;
+  if (mostrar) { guardado.n = 0; guardado.dia = hoje; }
+  try { localStorage.setItem(CHAVE_CONVITE_DO_PLANO, JSON.stringify(guardado)); } catch (e) {}
+  if (mostrar) abrirConviteDoPlano();
+  return mostrar;
+}
+
+function abrirConviteDoPlano() {
+  fecharConviteDoPlano();
+  const pagos = PLANOS.filter((p) => p.mensal);
+  const caixa = document.createElement('div');
+  caixa.className = 'convite-plano';
+  caixa.setAttribute('role', 'dialog');
+  caixa.setAttribute('aria-modal', 'true');
+  caixa.setAttribute('aria-label', tr('Planos'));
+  caixa.innerHTML = `<div class="convite-plano-caixa"><div class="convite-plano-arte">${typeof arteDoPlano === 'function' ? arteDoPlano('familia', -52) : ''}</div><h3>${tr('Que tal um plano?')}</h3><div class="convite-plano-lista">${pagos.map((p) => `<button type="button" class="convite-plano-item convite-${p.id}" data-convite="${p.id}"><span><b>${tr(p.nome)}</b><small>${tr(p.perfis)}</small></span><strong>${p.mensal}<small>/${tr('mês')}</small></strong></button>`).join('')}</div><button type="button" class="convite-plano-depois">${tr('Agora não')}</button></div>`;
+  document.body.appendChild(caixa);
+  caixa.addEventListener('click', (evento) => {
+    const item = evento.target.closest('[data-convite]');
+    if (item) {
+      fecharConviteDoPlano();
+      if (typeof abrirPlanos === 'function') abrirPlanos();
+      setTimeout(() => { const cartao = document.querySelector(`[data-plano-cartao="${item.dataset.convite}"]`); if (cartao) cartao.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 500);
+      return;
+    }
+    if (evento.target === caixa || evento.target.closest('.convite-plano-depois')) fecharConviteDoPlano();
+  });
+}
+
 function avisarPerfilSemPlano(membro) {
   const limite = maximoDePerfisDoPlano(1);
   const quantos = limite === 1 ? tr('1 perfil') : tr('{n} perfis', { n: limite });
@@ -327,7 +376,13 @@ async function verificarVoltaDoPagamento() {
   }
 }
 
+function ajustarPlanosNoAplicativo() {
+  const letras = document.querySelector('#view-planos .planos-letras');
+  if (letras && dentroDoAppDaPlayStore()) letras.textContent = 'No aplicativo, a assinatura será feita pela Google Play. Essa opção chega em breve.';
+}
+
 function ligarPaginaDosPlanos() {
+  ajustarPlanosNoAplicativo();
   const termos = document.getElementById('planos-termos');
   if (termos) termos.addEventListener('click', () => { if (typeof abrirTermosDaAssinatura === 'function') abrirTermosDaAssinatura(); });
   window.addEventListener('pageshow', (evento) => {

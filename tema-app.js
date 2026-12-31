@@ -1,7 +1,7 @@
 const TEXTOS_DO_TEMA = {
   pt: {
     hoje: 'Hoje', trilhas: 'Trilhas', rezar: 'Rezar', jogar: 'Jogar', juntos: 'Juntos', lumina: 'Lumina', voce: 'Você', bomDia: 'Bom dia', boaTarde: 'Boa tarde', boaNoite: 'Boa noite', visitante: 'peregrino',
-    seuDia: 'Seu dia', deTotal: '{n} de {total}', evangelho: 'Evangelho de hoje', oracaoManha: 'Oração da manhã', missao: 'Missão da trilha', santoDoDia: 'Santo do dia', santoParaConhecer: 'Santo para conhecer hoje', continuar: 'Continuar', xadrez: 'Xadrez com a Lumina',
+    igrejaCelebra: 'Hoje a Igreja celebra', lerHistoria: 'Ler a história', verResumo: 'Ver o resumo', proximo: 'Próximo', perguntarLumina: 'Perguntar à Lumina', hoje: 'Hoje', seuDia: 'Seu dia', deTotal: '{n} de {total}', evangelho: 'Evangelho de hoje', oracaoManha: 'Oração da manhã', missao: 'Missão da trilha', santoDoDia: 'Santo do dia', santoParaConhecer: 'Santo para conhecer hoje', continuar: 'Continuar', xadrez: 'Xadrez com a Lumina',
     natal: 'Tempo do Natal', natalTexto: 'Nasceu para nós o Salvador.', faltam: 'Faltam {n} dias para {ano}', falta: 'Falta 1 dia para {ano}', feliz: 'Feliz {ano}', sortear: 'Sortear meu santo de {ano}', meuSanto: 'Seu santo de {ano}',
     conhecer: 'Conhecer a história', ofensiva: 'Ofensiva', dias: 'dias seguidos', dia: 'dia seguido', fe: 'Fé', santidade: 'Santidade', agoraManha: 'Agora de manhã', agoraTarde: 'Agora à tarde', agoraNoite: 'Antes de dormir',
     terco: 'Terço', oracoes: 'Orações', novenas: 'Novenas', leitura: 'Evangelho', exame: 'Exame', pedidos: 'Pedidos', intencoes: 'Intenções', dormir: 'Para dormir', tercoLongo: 'Santo Terço', exameLongo: 'Exame de consciência',
@@ -12,7 +12,7 @@ const TEXTOS_DO_TEMA = {
   },
   en: {
     hoje: 'Today', trilhas: 'Paths', rezar: 'Pray', jogar: 'Play', juntos: 'Together', lumina: 'Lumina', voce: 'You', bomDia: 'Good morning', boaTarde: 'Good afternoon', boaNoite: 'Good evening', visitante: 'pilgrim',
-    seuDia: 'Your day', deTotal: '{n} of {total}', evangelho: "Today's Gospel", oracaoManha: 'Morning prayer', missao: 'Path mission', santoDoDia: 'Saint of the day', santoParaConhecer: 'A saint to meet today', continuar: 'Continue', xadrez: 'Chess with Lumina',
+    igrejaCelebra: 'Today the Church celebrates', lerHistoria: 'Read the story', verResumo: 'See the summary', proximo: 'Next', perguntarLumina: 'Ask Lumina', hoje: 'Today', seuDia: 'Your day', deTotal: '{n} of {total}', evangelho: "Today's Gospel", oracaoManha: 'Morning prayer', missao: 'Path mission', santoDoDia: 'Saint of the day', santoParaConhecer: 'A saint to meet today', continuar: 'Continue', xadrez: 'Chess with Lumina',
     natal: 'Christmas season', natalTexto: 'A Savior has been born to us.', faltam: '{n} days until {ano}', falta: '1 day until {ano}', feliz: 'Happy {ano}', sortear: 'Draw my saint for {ano}', meuSanto: 'Your saint for {ano}',
     conhecer: 'Read the story', ofensiva: 'Streak', dias: 'days in a row', dia: 'day in a row', fe: 'Faith', santidade: 'Holiness', agoraManha: 'This morning', agoraTarde: 'This afternoon', agoraNoite: 'Before sleep',
     terco: 'Rosary', oracoes: 'Prayers', novenas: 'Novenas', leitura: 'Gospel', exame: 'Examen', pedidos: 'Requests', intencoes: 'Intentions', dormir: 'Bedtime', tercoLongo: 'Holy Rosary', exameLongo: 'Examination of conscience',
@@ -23,7 +23,7 @@ const TEXTOS_DO_TEMA = {
   },
   es: {
     hoje: 'Hoy', trilhas: 'Rutas', rezar: 'Rezar', jogar: 'Jugar', juntos: 'Juntos', lumina: 'Lumina', voce: 'Tú', bomDia: 'Buenos días', boaTarde: 'Buenas tardes', boaNoite: 'Buenas noches', visitante: 'peregrino',
-    seuDia: 'Tu día', deTotal: '{n} de {total}', evangelho: 'Evangelio de hoy', oracaoManha: 'Oración de la mañana', missao: 'Misión de la ruta', santoDoDia: 'Santo del día', santoParaConhecer: 'Un santo para conocer hoy', continuar: 'Continuar', xadrez: 'Ajedrez con Lumina',
+    igrejaCelebra: 'Hoy la Iglesia celebra', lerHistoria: 'Leer la historia', verResumo: 'Ver el resumen', proximo: 'Siguiente', perguntarLumina: 'Preguntar a Lumina', hoje: 'Hoy', seuDia: 'Tu día', deTotal: '{n} de {total}', evangelho: 'Evangelio de hoy', oracaoManha: 'Oración de la mañana', missao: 'Misión de la ruta', santoDoDia: 'Santo del día', santoParaConhecer: 'Un santo para conocer hoy', continuar: 'Continuar', xadrez: 'Ajedrez con Lumina',
     natal: 'Tiempo de Navidad', natalTexto: 'Nos ha nacido el Salvador.', faltam: 'Faltan {n} días para {ano}', falta: 'Falta 1 día para {ano}', feliz: 'Feliz {ano}', sortear: 'Sortear mi santo de {ano}', meuSanto: 'Tu santo de {ano}',
     conhecer: 'Conocer la historia', ofensiva: 'Racha', dias: 'días seguidos', dia: 'día seguido', fe: 'Fe', santidade: 'Santidad', agoraManha: 'Esta mañana', agoraTarde: 'Esta tarde', agoraNoite: 'Antes de dormir',
     terco: 'Rosario', oracoes: 'Oraciones', novenas: 'Novenas', leitura: 'Evangelio', exame: 'Examen', pedidos: 'Peticiones', intencoes: 'Intenciones', dormir: 'Para dormir', tercoLongo: 'Santo Rosario', exameLongo: 'Examen de conciencia',
@@ -347,9 +347,31 @@ function santoDoDiaNoHoje(id, classe) {
   return id ? `<section class="tema-cartao tema-santo-linha${classe}"><button type="button" data-tema="santo:${escDoTema(id)}"><span class="tema-ic">${svgDoTema('estrela')}</span><span><small>${escDoTema(txtDoTema(temaNovo.diaDeFesta ? 'santoDoDia' : 'santoParaConhecer'))}</small><b>${escDoTema(nomeDoSantoDoTema(id))}</b></span></button></section>` : '';
 }
 
+function celebracaoDoTema() {
+  return typeof celebracaoDoDia === 'function' ? celebracaoDoDia() : null;
+}
+
+function arteDaCelebracao(classe) {
+  return `<svg class="${classe || ''} tema-arte-dia" viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="160" fill="#2b5fae"/><rect y="80" width="120" height="80" fill="#3f7fd0"/><g fill="#fff" opacity=".85"><circle cx="18" cy="24" r="1.4"/><circle cx="98" cy="18" r="1.8"/><circle cx="104" cy="58" r="1.2"/><circle cx="14" cy="66" r="1.6"/></g><circle cx="60" cy="56" r="33" fill="#ffd873"/><circle cx="60" cy="56" r="27" fill="#ffe9ad"/><path d="M22 160C24 112 40 88 60 88C80 88 96 112 98 160Z" fill="#f7f1e3"/><path d="M47 92L60 112L73 92L68 160H52Z" fill="#c9942f"/><path d="M60 118V136M52 125H68" stroke="#fff7dc" stroke-width="3.5" stroke-linecap="round"/><circle cx="60" cy="66" r="21" fill="#f1c9a5"/><path d="M39 62C40 45 50 40 60 40C70 40 80 45 81 62C73 56 68 50 60 50C52 50 47 56 39 62Z" fill="#e9e4da"/><path d="M45 72C46 90 54 94 60 94C66 94 74 90 75 72C70 79 66 80 60 80C54 80 50 79 45 72Z" fill="#e9e4da"/><path d="M49 65Q52 68 55 65M65 65Q68 68 71 65" fill="none" stroke="#5a3b22" stroke-width="2" stroke-linecap="round"/><path d="M55 74Q60 77 65 74" fill="none" stroke="#8a4a33" stroke-width="2" stroke-linecap="round"/><path d="M0 146C28 134 62 142 90 148C104 151 114 145 120 142V160H0Z" fill="#fff"/></svg>`;
+}
+
+function listaDeHistoriasDoTema() {
+  const doDia = temaNovo.doDia && santoDoTema(temaNovo.doDia) ? temaNovo.doDia : '';
+  const hoje = celebracaoDoTema();
+  const ids = [doDia].concat(HISTORIAS_DO_TEMA).filter((id, i, a) => id && a.indexOf(id) === i && santoDoTema(id) && !(hoje && hoje.id === id)).slice(0, 9);
+  return hoje ? ['dia'].concat(ids) : ids;
+}
+
+function heroiDoSantoDaIgreja() {
+  const c = celebracaoDoTema();
+  if (!c) return '';
+  const temFoto = c.id && santoDoTema(c.id);
+  return `<section class="tema-santo-hoje"><button type="button" class="arte" data-tema="historia:dia" aria-label="${escDoTema(c.nome)}">${temFoto ? fotoDoTema(c.id, true) : arteDaCelebracao()}</button><div><small>${escDoTema(txtDoTema('igrejaCelebra'))}</small><h2 translate="no">${escDoTema(c.nome)}</h2><p translate="no">${escDoTema(c.frase)}</p><button type="button" class="ler" data-tema="${temFoto ? `santo:${escDoTema(c.id)}` : 'historia:dia'}">${escDoTema(txtDoTema(temFoto ? 'lerHistoria' : 'verResumo'))}</button></div></section>`;
+}
+
 function htmlDeHoje() {
   const doDia = temaNovo.doDia && santoDoTema(temaNovo.doDia) ? temaNovo.doDia : '';
-  const historias = [doDia].concat(HISTORIAS_DO_TEMA).filter((id, i, a) => id && a.indexOf(id) === i && santoDoTema(id)).slice(0, 9);
+  const historias = listaDeHistoriasDoTema();
   const vistos = (lerDoTema('lumina-sancti-historias-vistas') || '').split(',');
   const trilha = trilhaEmAndamento();
   const feitos = feitosDeHoje();
@@ -357,9 +379,16 @@ function htmlDeHoje() {
   if (doDia) itens.push(['santo', 'estrela', nomeDoSantoDoTema(doDia), `santo:${doDia}`, txtDoTema('santoDoDia')]);
   const n = itens.filter((i) => feitos.includes(i[0])).length;
   return `${cabecalhoDeHoje()}
-  ${rolavelDoTema(`<div class="tema-historias">${historias.map((id) => `<button type="button" class="tema-historia ${vistos.includes(id) ? 'vista' : ''}" data-tema="historia:${id}"><i>${fotoDoTema(id)}</i><span>${escDoTema(nomeDoSantoDoTema(id).replace(/^(São|Santo|Santa|Beato|Beata|A|O) /, ''))}</span></button>`).join('')}<button type="button" class="tema-historia todos" data-tema="catalogo"><i><b>${svgDoTema('santos')}</b></i><span>${escDoTema(txtDoTema('verTodos'))}</span></button></div>`)}
+  ${rolavelDoTema(`<div class="tema-historias">${historias.map((id) => {
+    const celebra = id === 'dia' ? celebracaoDoTema() : null;
+    const real = celebra ? celebra.id : id;
+    const foto = real && santoDoTema(real) ? fotoDoTema(real) : arteDaCelebracao();
+    const rotulo = celebra ? txtDoTema('hoje') : nomeDoSantoDoTema(id).replace(/^(São|Santo|Santa|Beato|Beata|A|O) /, '');
+    return `<button type="button" class="tema-historia ${vistos.includes(id) ? 'vista' : ''}${celebra ? ' do-dia' : ''}" data-tema="historia:${id}"><i>${foto}</i><span>${escDoTema(rotulo)}</span></button>`;
+  }).join('')}</div>`)}
   ${cartaoDeNatal()}
-  ${santoDoDiaNoHoje(doDia, ' tema-santo-dia-cel')}
+  ${heroiDoSantoDaIgreja()}
+  
   ${fraseDeHoje()}
   <section class="tema-cartao"><div class="tema-dia"><svg class="tema-anel" viewBox="0 0 56 56" aria-hidden="true"><circle class="f" cx="28" cy="28" r="22"/><circle class="v" cx="28" cy="28" r="22" style="stroke-dashoffset:${138 - (138 * n) / itens.length}"/></svg><div><b>${escDoTema(txtDoTema('seuDia'))}</b><span>${escDoTema(txtDoTema('deTotal', { n, total: itens.length }))}</span></div></div>
     ${itens.map((i) => `<div class="tema-item ${feitos.includes(i[0]) ? 'feito' : ''}"><button type="button" class="tema-item-abrir" data-tema="${escDoTema(i[3])}" data-dia="${i[0]}"><span class="tema-ic">${svgDoTema(i[1])}</span><p>${escDoTema(i[2])}${i[4] ? `<small>${escDoTema(i[4])}</small>` : ''}</p></button><button type="button" class="tema-marca" data-tema="marcar:${i[0]}" aria-pressed="${feitos.includes(i[0])}" aria-label="${escDoTema(i[2])}">${svgDoTema('ok')}</button></div>`).join('')}
@@ -502,13 +531,40 @@ function desenharTelaDoTema() {
 }
 
 function abrirHistoriaDoTema(id) {
+  const lista = listaDeHistoriasDoTema();
+  if (lista.indexOf(id) < 0) lista.push(id);
+  temaNovo.historia = { lista, i: lista.indexOf(id) };
+  desenharHistoriaDoTema();
+}
+
+function desenharHistoriaDoTema() {
+  const atual = temaNovo.historia;
+  if (!atual) return;
+  const item = atual.lista[atual.i];
+  const celebra = item === 'dia' ? celebracaoDoTema() : null;
+  const id = celebra ? celebra.id : item;
+  const santo = id ? santoDoTema(id) : null;
   const vistas = new Set((lerDoTema('lumina-sancti-historias-vistas') || '').split(',').filter(Boolean));
-  vistas.add(id);
+  vistas.add(item);
   gravarNoTema('lumina-sancti-historias-vistas', Array.from(vistas).join(','));
-  const santo = santoDoTema(id);
-  const texto = santo ? (typeof textoDoSanto === 'function' ? textoDoSanto(santo).resumo : santo.resumo) : '';
-  document.body.insertAdjacentHTML('beforeend', `<div class="tema-story" role="dialog" aria-modal="true">${fotoDoTema(id, true)}<span class="tempo"><i></i></span><button type="button" class="fechar" data-tema="fechar-historia" aria-label="x">${svgDoTema('fechar')}</button><div><h2>${escDoTema(nomeDoSantoDoTema(id))}</h2><p>${escDoTema(texto || '')}</p><button type="button" class="tema-botao" data-tema="santo:${escDoTema(id)}">${escDoTema(txtDoTema('conhecer'))}</button></div></div>`);
-  desenharTelaDoTema();
+  const resumo = santo ? (typeof textoDoSanto === 'function' ? textoDoSanto(santo).resumo : santo.resumo) : '';
+  const nome = celebra ? celebra.nome : nomeDoSantoDoTema(id);
+  const texto = resumo || (celebra ? celebra.frase : '');
+  const botao = santo
+    ? `<button type="button" class="tema-botao" data-tema="santo:${escDoTema(id)}">${escDoTema(txtDoTema('lerHistoria'))}</button>`
+    : `<button type="button" class="tema-botao" data-tema="perguntar">${escDoTema(txtDoTema('perguntarLumina'))}</button>`;
+  document.querySelectorAll('.tema-story').forEach((s) => s.remove());
+  document.body.insertAdjacentHTML('beforeend', `<div class="tema-story${temaNovo.historiaAberta ? ' seguindo' : ''}" role="dialog" aria-modal="true">${santo ? fotoDoTema(id, true) : arteDaCelebracao()}<span class="tempo">${atual.lista.map((_, k) => `<span class="${k < atual.i ? 'feito' : ''}${k === atual.i ? 'agora' : ''}"><i></i></span>`).join('')}</span><button type="button" class="zona ant" data-tema="historia-ant" aria-label="${escDoTema(txtDoTema('anterior'))}"></button><button type="button" class="zona prox" data-tema="historia-prox" aria-label="${escDoTema(txtDoTema('proximo'))}"></button><button type="button" class="fechar" data-tema="fechar-historia" aria-label="x">${svgDoTema('fechar')}</button><div>${celebra ? `<small>${escDoTema(txtDoTema('igrejaCelebra'))}</small>` : ''}<h2 translate="no">${escDoTema(nome)}</h2><p translate="no">${escDoTema(texto || '')}</p>${botao}</div></div>`);
+  temaNovo.historiaAberta = true;
+}
+
+function passarHistoriaDoTema(passo) {
+  const atual = temaNovo.historia;
+  if (!atual) return;
+  const proxima = atual.i + passo;
+  if (proxima >= atual.lista.length) { fecharHistoriaDoTema(); return; }
+  atual.i = Math.max(0, proxima);
+  desenharHistoriaDoTema();
 }
 
 function fogosDoTema() {
@@ -537,7 +593,11 @@ function fogosDoTema() {
 }
 
 function fecharHistoriaDoTema() {
+  const estava = !!temaNovo.historiaAberta;
+  temaNovo.historia = null;
+  temaNovo.historiaAberta = false;
   document.querySelectorAll('.tema-story').forEach((s) => s.remove());
+  if (estava) desenharTelaDoTema();
 }
 
 function clicarNoMenuDoTema(id) {
@@ -564,6 +624,13 @@ function fazerNoTema(acao) {
   else if (tipo === 'santo') { fecharHistoriaDoTema(); if (typeof showDetail === 'function') showDetail(valor); }
   else if (tipo === 'historia') abrirHistoriaDoTema(valor);
   else if (tipo === 'fechar-historia') fecharHistoriaDoTema();
+  else if (tipo === 'historia-ant' || tipo === 'historia-prox') { if (Date.now() - (temaNovo.seguradoDesde || Date.now()) < 350) passarHistoriaDoTema(tipo === 'historia-ant' ? -1 : 1); temaNovo.seguradoDesde = 0; }
+  else if (tipo === 'perguntar') {
+    const c = celebracaoDoTema();
+    fecharHistoriaDoTema();
+    mudarDeView('view-ia');
+    setTimeout(() => { const campo = document.getElementById('lumina-input'); if (campo && c) { campo.value = tr('Me conte sobre {nome}.', { nome: c.nome }); campo.focus(); } }, 500);
+  }
   else if (tipo === 'trilha') { if (typeof abrirTrilhas === 'function') abrirTrilhas(valor); }
   else if (tipo === 'jogo') { if (typeof abrirJogoDaVitrine === 'function') abrirJogoDaVitrine(valor); }
   else if (tipo === 'marcar') { marcarNoMeuDia(valor, true); desenharTelaDoTema(); }
@@ -630,7 +697,10 @@ function iniciarTemaNovo() {
     if (alvo.dataset.dia) marcarNoMeuDia(alvo.dataset.dia, false);
     fazerNoTema(alvo.dataset.tema);
   });
-  document.addEventListener('animationend', (e) => { if (e.animationName === 'tema-tempo' && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) fecharHistoriaDoTema(); });
+  document.addEventListener('animationend', (e) => { if (e.animationName === 'tema-tempo' && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) passarHistoriaDoTema.bind(null, 1)(); });
+  document.addEventListener('pointerdown', (e) => { const z = e.target.closest('.tema-story .zona'); if (!z) return; temaNovo.seguradoDesde = Date.now(); z.closest('.tema-story').classList.add('pausada'); });
+  ['pointerup', 'pointercancel'].forEach((tipo) => document.addEventListener(tipo, () => document.querySelectorAll('.tema-story.pausada').forEach((s) => s.classList.remove('pausada'))));
+  document.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' && temaNovo.historia) passarHistoriaDoTema(1); if (e.key === 'ArrowLeft' && temaNovo.historia) passarHistoriaDoTema(-1); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { fecharHistoriaDoTema(); document.querySelectorAll('.tema-ajuda').forEach((a) => a.remove()); } });
   document.addEventListener('click', (e) => {
     const alvo = e.target.closest('[data-ajuda]');

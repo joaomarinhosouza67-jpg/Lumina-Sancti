@@ -2948,8 +2948,10 @@ function sairDaLicao(perguntarAntes) {
   }
   avisarMascote('saiu');
   const slug = licaoAtual ? licaoAtual.trilha.slug : null;
+  const concluiu = !!(licaoAtual && licaoAtual.finalizada && licaoAtual.passosDoFim);
   licaoAtual = null;
   abrirTrilhas(slug);
+  if (concluiu && typeof talvezConvidarParaOPlano === 'function') setTimeout(talvezConvidarParaOPlano, 700);
 }
 
 function aoClicarBotaoDaLicao() {

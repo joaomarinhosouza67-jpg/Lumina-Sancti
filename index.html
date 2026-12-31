@@ -195,6 +195,7 @@
         <h3 id="portao-titulo">Sair do modo infantil</h3>
         <button id="portao-fechar" class="icon-btn" aria-label="Fechar"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
+      <div class="portao-quem" id="portao-quem" hidden></div>
       <p class="portao-texto" id="portao-texto"></p>
       <div class="portao-pin" id="portao-pin">
         <div class="portao-pontos" id="portao-pontos"><span></span><span></span><span></span><span></span></div>
@@ -499,6 +500,7 @@
             <button type="button" class="lumina-topo-botao" id="lumina-conversas" aria-label="Conversas" hidden><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="#icone-conversa"></use></svg><span>Conversas</span></button>
             <button type="button" class="lumina-topo-botao lumina-topo-nova" id="lumina-nova" aria-label="Nova conversa" hidden><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="#icone-mais"></use></svg><span>Nova conversa</span></button>
             <button type="button" class="lumina-topo-botao lumina-topo-quiz" id="lumina-quiz" aria-label="Quiz dos Santos"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="#icone-lampada"></use></svg><span>Quiz dos Santos</span></button>
+            <button type="button" class="lumina-topo-botao lumina-topo-ajuda" id="lumina-ajuda" aria-label="O que a Lumina faz"><span class="lumina-ajuda-rosto" aria-hidden="true"></span><span>Ajuda</span></button>
           </div>
         </div>
         <div class="lumina-historico" id="lumina-historico" hidden>
@@ -532,13 +534,13 @@
           <div id="lumina-resposta-area" class="lumina-resposta-area"></div>
 
           <div class="lumina-input-row">
-            <input type="text" id="lumina-input" class="lumina-input" data-i18n-placeholder="lumina_placeholder" placeholder="Pergunte sobre os santos, a Bíblia, as orações, a fé...">
+            <input type="text" id="lumina-input" class="lumina-input" data-i18n-placeholder="lumina_placeholder" placeholder="Pergunte à Lumina...">
             <button id="lumina-enviar" class="btn-lumina-enviar" aria-label="Enviar">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
             </button>
           </div>
           <p class="lumina-erro" id="lumina-erro" aria-live="polite"></p>
-          <p class="lumina-nota-ia">A Lumina é uma inteligência artificial e pode errar.</p>
+          <p class="lumina-nota-ia">A Lumina é uma IA e pode errar.</p>
         </div>
       </div>
     </section>
@@ -1696,7 +1698,9 @@
   <script src="suporte.js"></script>
   <script src="eventos.js"></script>
   <script src="vitrine.js"></script>
+  <script src="santos-do-dia.js"></script>
   <script src="app-novo.js"></script>
+  <script src="lumina-mais.js"></script>
   <script src="tema-app.js"></script>
 </body>
 </html>

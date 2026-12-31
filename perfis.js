@@ -299,6 +299,7 @@ function abrirPortao(opcoes) {
     ocupado: false,
   };
   avisoDoPortao('');
+  mostrarDonoNoPortao(opcoes.modo === 'entrar' ? opcoes.alvo : null);
   if (opcoes.modo === 'entrar' && !pinSalvoDoPortao()) {
     const depois = portao.aoConcluir;
     portao = null;
@@ -312,6 +313,16 @@ function abrirPortao(opcoes) {
     mostrarTecladoDoPortao(opcoes.modo, opcoes.texto);
   }
   modal.classList.add('active');
+}
+
+function mostrarDonoNoPortao(id) {
+  const lugar = document.getElementById('portao-quem');
+  if (!lugar) return;
+  const dono = id ? membrosDaConta.find((m) => m.id === id) : null;
+  lugar.hidden = !dono;
+  lugar.innerHTML = dono ? desenharAvatar(dono.avatar, dono.fotoUrl, 'grande') : '';
+  const naGrade = dono && document.querySelector(`#perfis-grade .perfil-cartao[data-membro="${dono.id}"] .avatar`);
+  if (naGrade) lugar.firstElementChild.style.background = getComputedStyle(naGrade).background;
 }
 
 function fecharPortao() {
@@ -589,8 +600,36 @@ function abrirSelecaoDePerfis(destino, liberado) {
   destinoAposEscolherPerfil = destino || 'inicio';
   perfisEmModoEdicao = false;
   if (typeof closeSidebar === 'function') closeSidebar();
+  if (!telaDePerfisAberta()) {
+    const antiga = document.getElementById('perfis-grade');
+    if (antiga) antiga.innerHTML = '';
+  }
   mudarDeView('view-perfis');
   renderizarSelecaoDePerfis();
+}
+
+function trocarPerfisNoLugar(grade, html) {
+  const molde = document.createElement('div');
+  molde.innerHTML = html;
+  const antigos = [...grade.querySelectorAll('.perfil-cartao')];
+  const novos = [...molde.querySelectorAll('.perfil-cartao')];
+  const chave = (c) => c.dataset.membro || c.id;
+  const mesmos = antigos.length > 0 && antigos.length === novos.length && antigos.every((c, i) => chave(c) === chave(novos[i]));
+  if (!mesmos) {
+    grade.classList.toggle('sem-queda', antigos.length > 0);
+    grade.innerHTML = html;
+    return false;
+  }
+  antigos.forEach((cartao, i) => {
+    const novo = novos[i];
+    cartao.className = novo.className;
+    const moldura = cartao.querySelector('.perfil-avatar-wrap');
+    const miolo = novo.querySelector('.perfil-avatar-wrap');
+    if (moldura.innerHTML !== miolo.innerHTML) moldura.innerHTML = miolo.innerHTML;
+    [...cartao.children].forEach((filho) => { if (filho !== moldura) filho.remove(); });
+    [...novo.children].forEach((filho) => { if (filho !== miolo) cartao.appendChild(filho); });
+  });
+  return true;
 }
 
 async function renderizarSelecaoDePerfis(jaCarregados) {
@@ -601,7 +640,8 @@ async function renderizarSelecaoDePerfis(jaCarregados) {
   if (titulo) titulo.textContent = perfisEmModoEdicao ? 'Gerencie os perfis' : 'Quem vai aprender agora?';
   grade.classList.toggle('editando', perfisEmModoEdicao);
 
-  if (!jaCarregados) mostrarCarregandoOsPerfis(grade);
+  const jaNaTela = !!grade.querySelector('.perfil-cartao');
+  if (!jaCarregados && !jaNaTela) mostrarCarregandoOsPerfis(grade);
   try {
     if (!jaCarregados) await carregarMembrosDaConta();
   } catch (e) {
@@ -635,9 +675,9 @@ async function renderizarSelecaoDePerfis(jaCarregados) {
     </button>`;
   }
 
-  grade.innerHTML = cartoes + adicionar;
+  const novos = trocarPerfisNoLugar(grade, cartoes + adicionar) ? [] : grade.querySelectorAll('.perfil-cartao');
 
-  grade.querySelectorAll('.perfil-cartao').forEach((cartao) => {
+  novos.forEach((cartao) => {
     if (!cartao.dataset.membro) return;
     cartao.addEventListener('click', () => {
       const membro = membrosDaConta.find((m) => m.id === cartao.dataset.membro);
@@ -654,10 +694,12 @@ async function renderizarSelecaoDePerfis(jaCarregados) {
       }
     });
   });
-  const botaoAdicionar = document.getElementById('perfil-adicionar');
-  if (botaoAdicionar) botaoAdicionar.addEventListener('click', () => abrirEditorDePerfil(null));
-  const botaoMais = document.getElementById('perfil-mais');
-  if (botaoMais) botaoMais.addEventListener('click', () => { if (typeof abrirPlanos === 'function') abrirPlanos(); });
+  if (novos.length) {
+    const botaoAdicionar = document.getElementById('perfil-adicionar');
+    if (botaoAdicionar) botaoAdicionar.addEventListener('click', () => abrirEditorDePerfil(null));
+    const botaoMais = document.getElementById('perfil-mais');
+    if (botaoMais) botaoMais.addEventListener('click', () => { if (typeof abrirPlanos === 'function') abrirPlanos(); });
+  }
 
   if (gerenciar) {
     gerenciar.textContent = perfisEmModoEdicao ? 'Concluído' : 'Gerenciar perfis';

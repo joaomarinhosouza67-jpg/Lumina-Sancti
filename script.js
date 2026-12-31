@@ -2121,7 +2121,7 @@ const TRADUCOES = {
     conta_reenviar: 'Reenviar código',
     lumina_subtitulo: 'A assistente exclusiva do Lumina Sancti — só sobre santos, beatos, veneráveis, doutores e anjos.',
     lumina_precisa_login: 'Para conversar com a Lumina, entre na sua conta (é rápido e gratuito).',
-    lumina_placeholder: 'Pergunte sobre os santos, a Bíblia, as orações, a fé...',
+    lumina_placeholder: 'Pergunte à Lumina...',
     perfil_titulo: 'Meu perfil',
     perfil_salvar: 'Salvar alterações',
     perfil_zona_perigo: 'Excluir conta',
@@ -2215,7 +2215,7 @@ const TRADUCOES = {
     conta_reenviar: 'Resend code',
     lumina_subtitulo: "Lumina Sancti's own assistant — only about saints, blesseds, venerables, doctors and angels.",
     lumina_precisa_login: 'To talk with Lumina, sign in to your account (it\'s quick and free).',
-    lumina_placeholder: 'Ask about the saints, the Bible, prayers, the faith...',
+    lumina_placeholder: 'Ask Lumina...',
     perfil_titulo: 'My profile',
     perfil_salvar: 'Save changes',
     perfil_zona_perigo: 'Delete account',
@@ -2309,7 +2309,7 @@ const TRADUCOES = {
     conta_reenviar: 'Reenviar código',
     lumina_subtitulo: 'La asistente exclusiva de Lumina Sancti — solo sobre santos, beatos, venerables, doctores y ángeles.',
     lumina_precisa_login: 'Para hablar con Lumina, entra en tu cuenta (es rápido y gratis).',
-    lumina_placeholder: 'Pregunta sobre los santos, la Biblia, las oraciones, la fe...',
+    lumina_placeholder: 'Pregunta a Lumina...',
     perfil_titulo: 'Mi perfil',
     perfil_salvar: 'Guardar cambios',
     perfil_zona_perigo: 'Eliminar cuenta',
@@ -3554,6 +3554,14 @@ async function enviarPerguntaLumina() {
   if (!pergunta) { input.focus(); return; }
   if (!sessaoAtual) { irParaLogin(); return; }
 
+  const daCasa = typeof respostaDaCasaDaLumina === 'function' ? respostaDaCasaDaLumina(pergunta) : null;
+  if (daCasa) {
+    erroEl.textContent = '';
+    input.value = '';
+    await responderDaCasaDaLumina(pergunta, daCasa);
+    return;
+  }
+
   erroEl.textContent = '';
   input.value = '';
   input.disabled = true;
@@ -3848,6 +3856,7 @@ function acrescentarAcoesDaLumina(area, resposta) {
     }
   });
   acoes.querySelector('.lumina-acao-ouvir').addEventListener('click', (evento) => ouvirRespostaDaLumina(evento.currentTarget, resposta));
+  if (typeof atalhosDaRespostaDaLumina === 'function') atalhosDaRespostaDaLumina(area, resposta);
   if (!citados.length) return;
   const seguir = document.createElement('div');
   seguir.className = 'lumina-seguir';
@@ -3873,7 +3882,8 @@ function acrescentarAcoesDaLumina(area, resposta) {
 function desenharSugestoesDaLumina() {
   const lugar = document.getElementById('lumina-sugestoes');
   if (!lugar) return;
-  lugar.innerHTML = SUGESTOES_DA_LUMINA.map((item, i) => `<button type="button" class="lumina-pronta" data-pronta="${i}" style="--i:${i}"><span class="lumina-pronta-icone"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="#icone-${item.icone}"></use></svg></span><span>${escaparTextoDeOracao(tr(item.pergunta))}</span></button>`).join('');
+  const daVez = typeof sugestoesDaVez === 'function' ? sugestoesDaVez() : [0, 1, 2, 3];
+  lugar.innerHTML = daVez.map((i) => [SUGESTOES_DA_LUMINA[i], i]).filter(([item]) => !!item).map(([item, i]) => `<button type="button" class="lumina-pronta" data-pronta="${i}" style="--i:${i}"><span class="lumina-pronta-icone"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="#icone-${item.icone}"></use></svg></span><span>${escaparTextoDeOracao(tr(item.pergunta))}</span></button>`).join('');
 }
 
 function iniciarPaginaDaLumina() {
@@ -6380,6 +6390,28 @@ function precoDoPlano(plano) {
   return `<p class="plano-preco">${plano.mensal}<small>/mês</small></p><p class="plano-preco-detalhe">Cancele quando quiser.</p>`;
 }
 
+function lumiDoPlano(x, y, escala, rosto, giro) {
+  if (typeof CORPO_DA_LUMI === 'undefined') return '';
+  return `<g transform="translate(${x} ${y}) rotate(${giro || 0} ${60 * escala} ${60 * escala}) scale(${escala})"><path d="${CORPO_DA_LUMI}" fill="#ffd96b" stroke="#b9860f" stroke-width="3" stroke-linejoin="round"/><path d="M58 16 C61 33 69 45 84 54" fill="none" stroke="#fffbe8" stroke-width="3.4" stroke-linecap="round" opacity=".75"/><ellipse cx="41.5" cy="70" rx="5.5" ry="3.2" fill="#f4978e" opacity=".7"/><ellipse cx="78.5" cy="70" rx="5.5" ry="3.2" fill="#f4978e" opacity=".7"/>${ROSTOS_DA_LUMI[rosto] || ROSTOS_DA_LUMI.sorriso}</g>`;
+}
+
+function arteDoPlano(id, desvio = 0) {
+  const brilho = (x, y, r) => `<path d="M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z" fill="#fff" opacity=".9"/>`;
+  const chao = '<path d="M0 112C50 88 100 96 150 108C210 122 260 86 320 100V140H0Z" fill="#dcecff"/><path d="M0 126C70 108 130 118 190 124C250 130 290 112 320 118V140H0Z" fill="#fff"/>';
+  const cenas = {
+    free: brilho(70, 46, 8) + brilho(262, 34, 11) + brilho(236, 84, 6) + chao + lumiDoPlano(166, 40, 0.74, 'sorriso', 0),
+    individual: brilho(84, 40, 9) + brilho(284, 56, 8) + chao + lumiDoPlano(176, 44, 0.72, 'feliz', 0)
+      + '<g transform="translate(219 46)"><path d="M-30 0L0 -13L30 0L0 13Z" fill="#1d2547" stroke="#fff" stroke-width="1.5"/><path d="M-15 6V15Q0 23 15 15V6L0 13Z" fill="#2c3766"/><path d="M26 2V18" stroke="#ffd96b" stroke-width="2.5"/><circle cx="26" cy="20" r="3.5" fill="#ffd96b"/></g>'
+      + '<g transform="translate(128 108)"><path d="M0 0Q18 -9 36 0Q54 -9 72 0V14Q54 6 36 14Q18 6 0 14Z" fill="#fff" stroke="#3b2f9e" stroke-width="2.5" stroke-linejoin="round"/><path d="M36 0V14" stroke="#3b2f9e" stroke-width="2.5"/></g>',
+    duo: brilho(92, 30, 8) + brilho(290, 42, 9) + chao + lumiDoPlano(132, 46, 0.66, 'feliz', -10) + lumiDoPlano(214, 46, 0.66, 'sorriso', 10)
+      + '<path d="M213 40c-4-10-19-6-15 4 3 7 15 14 15 14s12-7 15-14c4-10-11-14-15-4z" fill="#ff4f6d" stroke="#fff" stroke-width="2"/>',
+    familia: brilho(108, 26, 8) + brilho(296, 30, 9)
+      + `<g transform="translate(${262 + desvio} 52)">` + '<path d="M0 62V28L22 10L44 28V62Z" fill="#fff6dc"/><path d="M-4 30L22 8L48 30" fill="none" stroke="#b4532a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 -10V8M15 -4H29" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M15 62V46Q22 36 29 46V62Z" fill="#7a4a1e"/></g>'
+      + chao + `<g transform="translate(${desvio} 0)">` + lumiDoPlano(116, 44, 0.66, 'sorriso', -6) + lumiDoPlano(184, 40, 0.7, 'feliz', 5) + lumiDoPlano(156, 80, 0.42, 'feliz', 0) + lumiDoPlano(232, 82, 0.4, 'sorriso', 8) + '</g>',
+  };
+  return `<svg class="plano-arte" viewBox="0 0 320 140" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">${cenas[id] || cenas.free}</svg>`;
+}
+
 function renderizarPlanos() {
   const grade = document.getElementById('planos-grade');
   if (!grade) return;
@@ -6391,6 +6423,7 @@ function renderizarPlanos() {
     <div class="plano-cartao plano-${plano.id}${plano.destaque ? ' destaque' : ''}" data-plano-cartao="${plano.id}" style="--ordem:${ordem}">
       ${plano.destaque ? '<span class="plano-selo">Mais completo</span>' : ''}
       <div class="plano-cabeca">
+        ${arteDoPlano(plano.id)}
         <span class="plano-emblema" aria-hidden="true">${icone(plano.emblema)}</span>
         <h3 class="plano-nome">${plano.nome}</h3>
         <p class="plano-perfis">${plano.perfis}</p>
