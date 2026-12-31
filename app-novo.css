@@ -872,3 +872,6 @@ body.app-novo #view-auth.entrada-aberta .auth-feedback:empty { display: none; }
   body.app-novo #view-auth.entrada-aberta .auth-marca { top: auto; bottom: 30%; right: auto; left: 340px; }
   body.app-novo #view-auth.entrada-aberta .auth-nome { margin: 0 0 30px; }
 }
+
+.erro-do-campo { display: block; flex-basis: 100%; width: 100%; margin: 6px 0 4px; padding: 8px 12px; border-radius: 10px; background: #fbeee9; color: #8f2e1d; font-size: 0.86rem; font-weight: 600; line-height: 1.35; text-align: left; }
+.campo-com-erro { border-color: #d2553c !important; }

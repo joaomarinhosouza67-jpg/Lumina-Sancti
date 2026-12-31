@@ -107,6 +107,10 @@ let bausDaTrilha = {};
 let bausDaTrilhaDoPerfil = null;
 let trilhasParaOsBaus = null;
 
+function chaveDoBauDaLicao(licao) {
+  return licao.chaveDoBau || licao.slug;
+}
+
 function desenharBausEsperando(trilhas, estado) {
   if (trilhas) trilhasParaOsBaus = { trilhas, estado };
   const lugar = document.getElementById('trilhas-baus');
@@ -119,7 +123,7 @@ function desenharBausEsperando(trilhas, estado) {
       POSICOES_DOS_BAUS_DA_TRILHA.forEach((indice) => {
         if (!trilha || !Array.isArray(trilha.licoes) || trilha.licoes.length <= indice + 1) return;
         const licao = trilha.licoes[indice];
-        const info = bausDaTrilha[licao.slug];
+        const info = bausDaTrilha[chaveDoBauDaLicao(licao)];
         if (info && info.aberto) return;
         if (!trilha.licoes.slice(0, indice + 1).every((l) => !!feitas[l.slug])) return;
         lista.push({ trilha, licao, tipo: (info && info.tipo) || (indice === 2 ? 'madeira' : 'prata') });
@@ -134,7 +138,7 @@ function desenharBausEsperando(trilhas, estado) {
       <small>${trDoBau('Das missões que você já fez')}</small>
     </div>
     <div class="baus-esperando-lista">${lista.map((item) => `
-      <button type="button" class="bau-espera" data-bau-licao="${escaparDoBau(item.licao.slug)}" data-bau-tipo="${item.tipo}">
+      <button type="button" class="bau-espera" data-bau-licao="${escaparDoBau(chaveDoBauDaLicao(item.licao))}" data-bau-tipo="${item.tipo}">
         ${svgDoBau(item.tipo, 66)}
         <strong>${escaparDoBau(item.trilha.santo || item.trilha.titulo)}</strong>
         <span>${trDoBau('Abrir')}</span>
@@ -148,13 +152,13 @@ function htmlDoNoDeBau(trilha, indice, estado) {
   const licao = trilha.licoes[indice];
   const feitas = estado && estado.licoes ? estado.licoes : {};
   const pronto = trilha.licoes.slice(0, indice + 1).every((l) => !!feitas[l.slug]);
-  const info = bausDaTrilha[licao.slug];
+  const info = bausDaTrilha[chaveDoBauDaLicao(licao)];
   const situacao = info && info.aberto ? 'aberto' : (pronto ? 'pronto' : 'bloqueado');
   const tipo = (info && info.tipo) || (indice === 2 ? 'madeira' : 'prata');
   const selo = situacao === 'aberto' ? iconeDoBau('check') : (situacao === 'bloqueado' ? iconeDoBau('cadeado') : '');
   return `
         <div class="no-wrapper desloc-0 no-wrapper-bau">
-          <button type="button" class="no-bau ${situacao}" data-bau-licao="${escaparDoBau(licao.slug)}" data-bau-tipo="${tipo}" aria-label="${escaparDoBau(nomeDoBau(tipo))}">
+          <button type="button" class="no-bau ${situacao}" data-bau-licao="${escaparDoBau(chaveDoBauDaLicao(licao))}" data-bau-tipo="${tipo}" aria-label="${escaparDoBau(nomeDoBau(tipo))}">
             <span class="no-bau-figura">${svgDoBau(tipo, 78)}</span>
             ${selo ? `<span class="no-bau-selo">${selo}</span>` : ''}
           </button>

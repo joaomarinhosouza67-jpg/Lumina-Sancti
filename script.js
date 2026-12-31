@@ -6521,6 +6521,7 @@ function rotuloDoBotaoDaPergunta(texto) {
   const pt = (typeof idiomaAtual === 'undefined' || idiomaAtual === 'pt');
   if (/^(apagar|delete|borrar)/.test(t)) return pt ? 'Apagar' : (idiomaAtual === 'es' ? 'Borrar' : 'Delete');
   if (/^(excluir|só para confirmar|tem certeza)/.test(t)) return 'Excluir';
+  if (/^(sair da conta|sign out|¿cerrar)/.test(t)) return pt ? 'Sair' : (idiomaAtual === 'es' ? 'Salir' : 'Sign out');
   if (/^(gerar|generate|generar)/.test(t)) return pt ? 'Gerar código novo' : (idiomaAtual === 'es' ? 'Generar' : 'Generate');
   if (/^(começar|comecar|start|empezar)/.test(t)) return pt ? 'Começar de novo' : (idiomaAtual === 'es' ? 'Empezar de nuevo' : 'Start over');
   return pt ? 'Confirmar' : (idiomaAtual === 'es' ? 'Confirmar' : 'Confirm');

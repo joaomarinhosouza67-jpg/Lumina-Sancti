@@ -919,7 +919,7 @@ function iniciarPartesNovasDo140() {
   const meuPerfil = document.getElementById('conta-menu-perfil');
   if (meuPerfil) meuPerfil.addEventListener('click', () => { if (!abrindoConfiguracoes) document.body.classList.remove('vendo-config'); }, true);
   const cabecalho = document.getElementById('meu-perfil-cabecalho');
-  if (cabecalho && typeof MutationObserver !== 'undefined') new MutationObserver(() => { colocarBotaoDeConfiguracoesNoPerfil(); if (document.body.classList.contains('vendo-config')) montarMenuDasConfiguracoes(); }).observe(cabecalho, { childList: true });
+  if (cabecalho && typeof MutationObserver !== 'undefined') new MutationObserver(() => { colocarBotaoDeConfiguracoesNoPerfil(); colocarBotaoDeSairNoPerfil(); if (document.body.classList.contains('vendo-config')) montarMenuDasConfiguracoes(); }).observe(cabecalho, { childList: true });
   if (typeof MutationObserver !== 'undefined') new MutationObserver(() => {
     const vista = document.body.dataset.vista || '';
     if (vista && vista !== 'view-perfil') document.body.classList.remove('vendo-config');
@@ -1551,3 +1551,88 @@ function ligarEntradaDoLogin() {
 }
 
 ligarEntradaDoLogin();
+
+const TEXTOS_DO_SAIR = {
+  pt: { botao: 'Sair da conta', pergunta: 'Sair da conta?' },
+  en: { botao: 'Sign out', pergunta: 'Sign out?' },
+  es: { botao: 'Cerrar sesión', pergunta: '¿Cerrar sesión?' },
+};
+
+const AVISOS_DO_CAMPO = {
+  pt: { email: 'Falta o e-mail', senha: 'Falta a senha', vazio: 'Falta preencher aqui', emailErrado: 'Confira o e-mail, falta um pedaço', curto: 'Precisa ter pelo menos {n} caracteres', faixa: 'Use um número de {a} a {b}', outro: 'Confira o que foi escrito aqui' },
+  en: { email: 'Type your email', senha: 'Type your password', vazio: 'Please fill this in', emailErrado: 'Check the email, part of it is missing', curto: 'Use at least {n} characters', faixa: 'Use a number from {a} to {b}', outro: 'Check what you typed here' },
+  es: { email: 'Falta el correo', senha: 'Falta la contraseña', vazio: 'Falta completar aquí', emailErrado: 'Revisa el correo, falta una parte', curto: 'Usa al menos {n} caracteres', faixa: 'Usa un número de {a} a {b}', outro: 'Revisa lo que escribiste aquí' },
+};
+
+function textoNaLingua(tabela) {
+  const lingua = typeof idiomaAtual === 'undefined' ? 'pt' : idiomaAtual;
+  return tabela[lingua] || tabela.pt;
+}
+
+async function sairDaContaPeloPerfil() {
+  if (!(await perguntarNoSite(textoNaLingua(TEXTOS_DO_SAIR).pergunta))) return;
+  if (supabaseCliente) await supabaseCliente.auth.signOut({ scope: 'local' });
+  irParaLogin();
+}
+
+function colocarBotaoDeSairNoPerfil() {
+  const acoes = document.querySelector('#meu-perfil-cabecalho .perfil-acoes');
+  if (!acoes || acoes.querySelector('.meu-perfil-sair-botao') || document.body.classList.contains('modo-kids')) return;
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'perfil-acao meu-perfil-sair-botao';
+  b.innerHTML = '<svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><use href="#icone-sair"></use></svg><span></span>';
+  b.querySelector('span').textContent = textoNaLingua(TEXTOS_DO_SAIR).botao;
+  b.addEventListener('click', sairDaContaPeloPerfil);
+  acoes.appendChild(b);
+}
+
+function textoDoErroDoCampo(campo) {
+  const v = campo.validity;
+  const t = textoNaLingua(AVISOS_DO_CAMPO);
+  if (v.customError) return campo.validationMessage;
+  if (v.valueMissing) return campo.type === 'email' ? t.email : (campo.type === 'password' ? t.senha : t.vazio);
+  if (v.typeMismatch && campo.type === 'email') return t.emailErrado;
+  if (v.tooShort) return t.curto.replace('{n}', campo.minLength);
+  if ((v.rangeUnderflow || v.rangeOverflow) && campo.min && campo.max) return t.faixa.replace('{a}', campo.min).replace('{b}', campo.max);
+  return t.outro;
+}
+
+function limparErroDoCampo(campo) {
+  const aviso = campo.dataset.erroId ? document.getElementById(campo.dataset.erroId) : null;
+  if (aviso) aviso.remove();
+  delete campo.dataset.erroId;
+  campo.classList.remove('campo-com-erro');
+  campo.removeAttribute('aria-invalid');
+}
+
+let contadorDeErrosDeCampo = 0;
+function mostrarErroDoCampo(campo) {
+  limparErroDoCampo(campo);
+  const aviso = document.createElement('small');
+  contadorDeErrosDeCampo += 1;
+  aviso.className = 'erro-do-campo';
+  aviso.id = 'erro-do-campo-' + contadorDeErrosDeCampo;
+  aviso.setAttribute('role', 'alert');
+  aviso.textContent = textoDoErroDoCampo(campo);
+  const marcavel = campo.type === 'checkbox' || campo.type === 'radio';
+  const dono = campo.closest('.auth-senha') || (marcavel && campo.closest('label')) || campo;
+  dono.insertAdjacentElement('afterend', aviso);
+  campo.dataset.erroId = aviso.id;
+  campo.classList.add('campo-com-erro');
+  campo.setAttribute('aria-invalid', 'true');
+}
+
+let erroJaFocado = false;
+document.addEventListener('invalid', (e) => {
+  e.preventDefault();
+  mostrarErroDoCampo(e.target);
+  if (erroJaFocado) return;
+  erroJaFocado = true;
+  e.target.focus();
+  setTimeout(() => { erroJaFocado = false; }, 0);
+}, true);
+
+['input', 'change'].forEach((tipo) => document.addEventListener(tipo, (e) => {
+  if (e.target && e.target.classList && e.target.classList.contains('campo-com-erro')) limparErroDoCampo(e.target);
+}, true));

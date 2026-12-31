@@ -1596,7 +1596,7 @@ function converterTrilhaDoServidor(trilhaDoBanco) {
   const licoes = [];
   tarefas.forEach((tarefa) => {
     (tarefa.lessons || []).slice().sort((a, b) => a.sort - b.sort).forEach((licao) => {
-      licoes.push({ slug: licao.id, id: licao.id, titulo: escaparHtmlDaTrilha(textoNoIdioma(licao.title)) });
+      licoes.push({ slug: licao.id, id: licao.id, chaveDoBau: licao.slug, titulo: escaparHtmlDaTrilha(textoNoIdioma(licao.title)) });
     });
   });
   const slugDoSanto = trilhaDoBanco.saint_slug;
