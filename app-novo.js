@@ -1543,6 +1543,8 @@ function abrirEntradaDoLogin() {
 }
 
 function ligarEntradaDoLogin() {
+  const tela = document.getElementById('view-auth');
+  if (tela) tela.classList.add(Math.floor((Date.now() / 60000 - new Date().getTimezoneOffset()) / 1440) % 2 ? 'tela-dourada' : 'tela-amanhecer');
   const ligar = (id, acao) => { const botao = document.getElementById(id); if (botao) botao.addEventListener('click', acao); };
   ligar('auth-com-email', () => document.getElementById('view-auth').classList.remove('entrada-aberta'));
   ligar('auth-voltar-entrada', () => { mostrarFormularioDeLogin('entrar'); abrirEntradaDoLogin(); });

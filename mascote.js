@@ -259,7 +259,6 @@ function desenhoDaLumi() {
         <g clip-path="url(#${id}-forma)"><g transform="skewX(-22)"><rect class="lumi-passa-luz" x="0" y="-10" width="15" height="150"/></g></g>
         <path class="lumi-reflexo" d="M58 16 C61 33 69 45 84 54" fill="none" stroke="#fffbe8" stroke-width="3" stroke-linecap="round" opacity=".6"/>
         <ellipse class="lumi-reflexo" cx="41" cy="58" rx="2.4" ry="4.6" transform="rotate(-62 41 58)" fill="#fffbe8" opacity=".55"/>
-        <path class="lumi-cintilar" d="M60 -1 L61.6 4.4 L67 6 L61.6 7.6 L60 13 L58.4 7.6 L53 6 L58.4 4.4 Z"/>
         <g class="lumi-rosto">
           <ellipse class="lumi-bochecha" cx="41.5" cy="70" rx="5.5" ry="3.2"/>
           <ellipse class="lumi-bochecha" cx="78.5" cy="70" rx="5.5" ry="3.2"/>

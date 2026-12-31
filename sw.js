@@ -1,4 +1,4 @@
-const CACHE_NOME = 'lumina-sancti-1.40.10';
+const CACHE_NOME = 'lumina-sancti-1.40.11';
 const CACHE_DO_WIDGET = 'lumina-widget';
 const ETIQUETA_DO_WIDGET = 'lumina-dia';
 const ARQUIVOS_ESSENCIAIS = [
@@ -80,7 +80,8 @@ const ARQUIVOS_ESSENCIAIS = [
   './tema-app.js',
   './capas/xadrez-larga.webp',
   './capas/damas-larga.webp',
-  './capas/entrada.svg',
+  './capas/entrada-paisagem.webp',
+  './capas/entrada-noite.webp',
   './santos/chiara-luce.svg',
   './santos/albertina-berkenbrock.svg',
   './favicon.svg',

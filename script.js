@@ -2508,7 +2508,7 @@ function iniciarSeletorDeIdioma() {
 const SUPABASE_URL = 'https://upvualhciytwypmwtpye.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_l0gk1FiRoSUuuMLjylGsmQ_P5llyDPM';
 
-const LOGIN_COM_GOOGLE_ATIVO = false;
+const LOGIN_COM_GOOGLE_ATIVO = true;
 
 const TURNSTILE_SITE_KEY = '';
 
