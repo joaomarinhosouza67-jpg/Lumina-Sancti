@@ -681,6 +681,7 @@ async function abrirBau(id, tipo, opcoes) {
     const premios = fundo.querySelector('#bau-premios');
     const itens = [`<span class="bau-premio bau-premio-fe" style="--i:0">${typeof estrelaDaFe === 'function' ? estrelaDaFe('fe-grande') : iconeDoBau('estrela')}<b>+${Number(resultado.fe) || 0}</b><small>${trDoBau('de Fé')}</small></span>`]
       .concat(Number(resultado.gemas) ? [`<span class="bau-premio bau-premio-gemas" style="--i:1">${svgDaGema(46)}<b>+${Number(resultado.gemas)}</b><small>${trDoBau('gemas')}</small></span>`] : [])
+      .concat(resultado.teste_gratis && typeof PRESENTE_DO_TESTE === 'string' ? [`<span class="bau-premio bau-premio-teste" style="--i:1">${PRESENTE_DO_TESTE}<b>${trDoBau('3 dias')}</b><small>${trDoBau('de teste grátis')}</small></span>`] : [])
       .concat((resultado.frascos || []).map((t, i) => `<span class="bau-premio" style="--i:${i + 2}">${svgDoFrasco(t, 46)}<small>${escaparDoBau(trDoBau((FRASCOS_DE_AZEITE[t] || {}).nome || t))}</small></span>`));
     const itemDoBau = typeof htmlDoItemDoBau === 'function' ? htmlDoItemDoBau(resultado.item, itens.length) : '';
     if (premios) {
@@ -694,6 +695,7 @@ async function abrirBau(id, tipo, opcoes) {
     if (caixasDoDia.mochila && resultado.total_gemas !== undefined) caixasDoDia.mochila.gemas = Number(resultado.total_gemas) || 0;
     desenharGemas();
     redesenharDepoisDoBau = true;
+    if (resultado.teste_gratis && typeof carregarAssinaturaSemFalhar === 'function') carregarAssinaturaSemFalhar().then(() => aposMudarAssinatura());
   };
   await pedido;
 }

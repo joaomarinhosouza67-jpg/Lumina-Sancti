@@ -92,6 +92,7 @@ function textoDaAssinatura() {
   const nome = NOMES_DOS_PLANOS[assinatura.plano] || nomeDoPlanoAtual();
   const periodo = assinatura.periodo === 'anual' ? tr('anual') : tr('mensal');
   const fim = dataCurta(assinatura.periodo_fim);
+  if (assinatura.status === 'trialing' && assinatura.origem === 'cortesia') return tr('Teste grátis do plano {nome}, até {fim}.', { nome: tr(nome), fim });
   if (assinatura.origem === 'cortesia') return fim ? tr('Plano {nome}, um presente da equipe do Lumina Sancti, até {fim}.', { nome: tr(nome), fim }) : tr('Plano {nome}, um presente da equipe do Lumina Sancti.', { nome: tr(nome) });
   if (assinatura.status === 'past_due') return tr('Plano {nome} ({periodo}). Não conseguimos cobrar o seu cartão. Atualize a forma de pagamento para não perder o plano.', { nome: tr(nome), periodo });
   if (assinatura.cancela_no_fim) return tr('Plano {nome} ({periodo}). A assinatura foi cancelada e vale até {fim}. Depois disso, a conta volta ao plano Gratuito.', { nome: tr(nome), periodo, fim });
@@ -102,6 +103,7 @@ function resumoDoPlanoNoPerfil() {
   const assinatura = estadoDaAssinatura && estadoDaAssinatura.assinatura;
   if (assinatura && assinatura.vale) {
     const fim = dataCurta(assinatura.periodo_fim);
+    if (assinatura.status === 'trialing' && assinatura.origem === 'cortesia') return tr('Teste grátis, até {fim}', { fim });
     if (assinatura.origem === 'cortesia') return fim ? tr('Presente da equipe, até {fim}', { fim }) : 'Presente da equipe';
     if (assinatura.status === 'past_due') return 'Pagamento pendente. Toque para resolver';
     if (assinatura.cancela_no_fim) return fim ? tr('Cancelado, vale até {fim}', { fim }) : tr('Cancelado');
@@ -255,6 +257,44 @@ function abrirJanelaDaAssinatura(titulo, texto, rotuloDoBotao, aoConfirmar) {
   return modal;
 }
 
+function testeGratisNaTela() {
+  if (!estadoDaAssinatura || estadoDaAssinatura.teste_gratis_disponivel !== true) return false;
+  if (typeof contaLogada !== 'function' || !contaLogada()) return false;
+  return !(typeof perfilEhInfantil === 'function' && perfilEhInfantil());
+}
+
+const PRESENTE_DO_TESTE = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="20" width="34" height="22" rx="4" fill="#ff5a6e"/><rect x="4" y="14" width="40" height="9" rx="3" fill="#ff7c8c"/><path d="M21 14h6v28h-6z" fill="#ffd96b"/><path d="M24 14C16 14 11 11 12.5 7.5S21 6 24 14ZM24 14c8 0 13-3 11.5-6.5S27 6 24 14Z" fill="#ffd96b" stroke="#c9942f" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+
+function desenharTesteGratis() {
+  const grade = document.getElementById('planos-grade');
+  if (!grade) return;
+  let faixa = document.getElementById('planos-teste');
+  if (!faixa) {
+    grade.insertAdjacentHTML('beforebegin', '<div id="planos-teste" class="planos-teste" hidden></div>');
+    faixa = document.getElementById('planos-teste');
+  }
+  faixa.hidden = !testeGratisNaTela();
+  if (faixa.hidden) return;
+  faixa.innerHTML = `${PRESENTE_DO_TESTE}<span><b>${tr('3 dias de teste grátis')}</b><small>${tr('Sem cartão. Acaba sozinho.')}</small></span><button type="button" id="planos-teste-comecar">${tr('Começar')}</button>`;
+  faixa.querySelector('button').addEventListener('click', comecarTesteGratis);
+}
+
+async function comecarTesteGratis() {
+  const botao = document.getElementById('planos-teste-comecar');
+  if (botao) botao.disabled = true;
+  try {
+    const { data, error } = await supabaseCliente.rpc('teste_gratis_comecar');
+    if (error) throw error;
+    estadoDaAssinatura = data;
+    aposMudarAssinatura();
+    atualizarRodapeDosPlanos();
+    mostrarMensagemDosPlanos(tr('Teste grátis ligado. Aproveite!'));
+  } catch (e) {
+    if (botao) botao.disabled = false;
+    mostrarMensagemDosPlanos(tr('Não deu para ligar o teste agora.'), true);
+  }
+}
+
 const CHAVE_CONVITE_DO_PLANO = 'lumina-sancti-convite-plano';
 
 function podeConvidarParaOPlano() {
@@ -290,9 +330,15 @@ function abrirConviteDoPlano() {
   caixa.setAttribute('role', 'dialog');
   caixa.setAttribute('aria-modal', 'true');
   caixa.setAttribute('aria-label', tr('Planos'));
-  caixa.innerHTML = `<div class="convite-plano-caixa"><div class="convite-plano-arte">${typeof arteDoPlano === 'function' ? arteDoPlano('familia', -52) : ''}</div><h3>${tr('Que tal um plano?')}</h3><div class="convite-plano-lista">${pagos.map((p) => `<button type="button" class="convite-plano-item convite-${p.id}" data-convite="${p.id}"><span><b>${tr(p.nome)}</b><small>${tr(p.perfis)}</small></span><strong>${p.mensal}<small>/${tr('mês')}</small></strong></button>`).join('')}</div><button type="button" class="convite-plano-depois">${tr('Agora não')}</button></div>`;
+  caixa.innerHTML = `<div class="convite-plano-caixa"><div class="convite-plano-arte">${typeof arteDoPlano === 'function' ? arteDoPlano('familia', -52) : ''}</div><h3>${tr('Que tal um plano?')}</h3>${testeGratisNaTela() ? `<button type="button" class="convite-plano-teste">${PRESENTE_DO_TESTE}<span>${tr('Testar 3 dias grátis')}</span></button>` : ''}<div class="convite-plano-lista">${pagos.map((p) => `<button type="button" class="convite-plano-item convite-${p.id}" data-convite="${p.id}"><span><b>${tr(p.nome)}</b><small>${tr(p.perfis)}</small></span><strong>${p.mensal}<small>/${tr('mês')}</small></strong></button>`).join('')}</div><button type="button" class="convite-plano-depois">${tr('Agora não')}</button></div>`;
   document.body.appendChild(caixa);
   caixa.addEventListener('click', (evento) => {
+    if (evento.target.closest('.convite-plano-teste')) {
+      fecharConviteDoPlano();
+      if (typeof abrirPlanos === 'function') abrirPlanos();
+      comecarTesteGratis();
+      return;
+    }
     const item = evento.target.closest('[data-convite]');
     if (item) {
       fecharConviteDoPlano();

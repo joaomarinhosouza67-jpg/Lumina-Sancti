@@ -6397,7 +6397,10 @@ function lumiDoPlano(x, y, escala, rosto, giro) {
 
 function arteDoPlano(id, desvio = 0) {
   const brilho = (x, y, r) => `<path d="M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z" fill="#fff" opacity=".9"/>`;
-  const chao = '<path d="M0 112C50 88 100 96 150 108C210 122 260 86 320 100V140H0Z" fill="#dcecff"/><path d="M0 126C70 108 130 118 190 124C250 130 290 112 320 118V140H0Z" fill="#fff"/>';
+  const pinheiro = (x, y, t) => `<g transform="translate(${x} ${y}) scale(${t})"><rect x="-3" y="22" width="6" height="9" fill="#8a5a2b"/><path d="M0 -18L13 2H6L16 14H8L18 26H-18L-8 14H-16L-6 2H-13Z" fill="#2f8f5b"/><path d="M0 -18L13 2H6L0 -2L-6 2H-13Z" fill="#fff" opacity=".85"/><circle cx="-5" cy="10" r="2.2" fill="#ff5a6e"/><circle cx="6" cy="17" r="2.2" fill="#ffd96b"/><circle cx="-7" cy="21" r="2" fill="#8cc4ff"/></g>`;
+  const floco = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".75"/>`;
+  const fundo = '<path d="M0 104C34 72 66 66 104 92C140 58 190 54 232 88C262 66 296 66 320 82V140H0Z" fill="#fff" opacity=".2"/>' + floco(24, 70, 2.2) + floco(52, 92, 1.6) + floco(118, 26, 1.8) + floco(204, 18, 2.4) + floco(244, 62, 1.5) + floco(306, 66, 2) + floco(96, 72, 1.3) + pinheiro(30, 96, 0.9) + pinheiro(58, 104, 0.6) + pinheiro(298, 98, 0.75);
+  const chao = fundo + '<path d="M0 112C50 88 100 96 150 108C210 122 260 86 320 100V140H0Z" fill="#dcecff"/><path d="M0 126C70 108 130 118 190 124C250 130 290 112 320 118V140H0Z" fill="#fff"/>';
   const cenas = {
     free: brilho(70, 46, 8) + brilho(262, 34, 11) + brilho(236, 84, 6) + chao + lumiDoPlano(166, 40, 0.74, 'sorriso', 0),
     individual: brilho(84, 40, 9) + brilho(284, 56, 8) + chao + lumiDoPlano(176, 44, 0.72, 'feliz', 0)
@@ -6415,6 +6418,7 @@ function arteDoPlano(id, desvio = 0) {
 function renderizarPlanos() {
   const grade = document.getElementById('planos-grade');
   if (!grade) return;
+  if (typeof desenharTesteGratis === 'function') desenharTesteGratis();
   document.querySelectorAll('.planos-periodo-botao').forEach((botao) => {
     botao.classList.toggle('ativo', botao.dataset.periodo === periodoDosPlanos);
     botao.setAttribute('aria-pressed', botao.dataset.periodo === periodoDosPlanos ? 'true' : 'false');

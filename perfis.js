@@ -787,12 +787,44 @@ function escolherPerfil(membro) {
   if (typeof executarAcaoDoLink === 'function') executarAcaoDoLink();
 }
 
+const CHAVE_PERFIL_VISTO_EM = 'lumina-sancti-perfil-visto-em';
+const TEMPO_SEM_PERGUNTAR_O_PERFIL = 6 * 60 * 60 * 1000;
+
 function guardarPerfilEscolhido(membro) {
   try {
     localStorage.setItem(CHAVE_MEMBRO_ATIVO, membro.id);
     localStorage.setItem(CHAVE_TIPO_DO_MEMBRO, membro.tipo);
+    localStorage.setItem(CHAVE_PERFIL_VISTO_EM, String(Date.now()));
   } catch (e) {  }
 }
+
+function marcarPerfilEmUso() {
+  if (!membroAtivo) return;
+  try { localStorage.setItem(CHAVE_PERFIL_VISTO_EM, String(Date.now())); } catch (e) {  }
+}
+
+function saiuDoPerfilHaPouco() {
+  try {
+    const visto = Number(localStorage.getItem(CHAVE_PERFIL_VISTO_EM));
+    return visto > 0 && Date.now() - visto < TEMPO_SEM_PERGUNTAR_O_PERFIL;
+  } catch (e) {
+    return false;
+  }
+}
+
+function ultimoPerfilTemPin() {
+  try {
+    const id = localStorage.getItem(CHAVE_MEMBRO_ATIVO);
+    const chave = Object.keys(localStorage).find((k) => /^sb-.+-auth-token$/.test(k));
+    const pins = id && chave ? JSON.parse(localStorage.getItem(chave)).user.user_metadata.pins_perfis : null;
+    return !!(pins && pins[id]);
+  } catch (e) {
+    return false;
+  }
+}
+
+document.addEventListener('visibilitychange', marcarPerfilEmUso);
+window.addEventListener('pagehide', marcarPerfilEmUso);
 
 function temSessaoGuardada() {
   try {
@@ -813,7 +845,7 @@ function telaDePerfisAberta() {
 }
 
 function abrirPerfisJaNaEntrada() {
-  if (!temSessaoGuardada() || ultimoPerfilEraCrianca() || !aindaNaTelaInicial()) return;
+  if (!temSessaoGuardada() || ultimoPerfilEraCrianca() || saiuDoPerfilHaPouco() || ultimoPerfilTemPin() || !aindaNaTelaInicial()) return;
   destinoAposEscolherPerfil = 'inicio';
   perfisEmModoEdicao = false;
   document.querySelectorAll('.view').forEach((v) => {
@@ -865,15 +897,26 @@ async function restaurarPerfilSalvo() {
   }
   if (membroAtivo) return;
   const membro = id ? membrosDaConta.find((m) => m.id === id) : null;
-  if (membro && membro.tipo === 'crianca') {
+  const liberado = membro && !(typeof perfilGuardadoPeloPlano === 'function' && perfilGuardadoPeloPlano(membro));
+  if (membro && (membro.tipo === 'crianca' || (liberado && (perfilTrancado(membro) || saiuDoPerfilHaPouco())))) {
     membroAtivo = membro;
     guardarPerfilEscolhido(membro);
     aplicarModoKids();
     voltarAoInicio();
+    if (membro.tipo !== 'crianca') avisarQuePerfilVoltou(membro);
     return;
   }
   if (telaDePerfisAberta()) renderizarSelecaoDePerfis(true);
   else if (aindaNaTelaInicial()) abrirSelecaoDePerfis('inicio');
+}
+
+function avisarQuePerfilVoltou(membro) {
+  if (typeof aposEscolherPerfil === 'function') aposEscolherPerfil(membro);
+  if (typeof verificarPresente === 'function') setTimeout(verificarPresente, 900);
+  if (typeof verificarNovidade === 'function') setTimeout(verificarNovidade, 1800);
+  if (typeof atualizarAvisoDoSuporte === 'function') setTimeout(atualizarAvisoDoSuporte, 1200);
+  if (typeof atualizarMensagensNaoLidas === 'function') setTimeout(atualizarMensagensNaoLidas, 1500);
+  if (typeof guardarDiaDoWidget === 'function') setTimeout(guardarDiaDoWidget, 1800);
 }
 
 function aposEntrarNaConta() {
